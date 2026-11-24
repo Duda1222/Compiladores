@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Compilador Educacional</title>
   <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="css/cascata.css" />
 </head>
 <body>
   <header class="topo">
@@ -82,10 +83,49 @@ while x &gt; 0:
     </section>
   </main>
 
+  <section class="cascata" aria-labelledby="titulo-cascata">
+    <div class="cascata__cartao">
+      <h2 class="cascata__titulo" id="titulo-cascata">Impacto em Cascata</h2>
+      <p class="cascata__sub">
+        Altere o programa e acompanhe a mudança atravessar as fases: fonte → léxico → sintático → AST.
+        Cada fase mostra quantos itens ela atingiu.
+      </p>
+
+      <div class="cascata__controles">
+        <label for="experimentos">Experimentos</label>
+        <select id="experimentos">
+          <option value="">Selecione um experimento…</option>
+        </select>
+        <button type="button" id="btn-cascata" class="botao">Ver impacto</button>
+      </div>
+      <p class="cascata__repare" id="cascata-repare" aria-live="polite"></p>
+
+      <div class="cascata__editores">
+        <div class="editor-lado">
+          <label class="editor-lado__rotulo" for="cascata-antes">Antes <span>(versão original)</span></label>
+          <textarea id="cascata-antes" spellcheck="false" autocomplete="off" rows="7">x = 10
+while x &gt; 0:
+    x = x - 1
+</textarea>
+        </div>
+        <div class="editor-lado">
+          <label class="editor-lado__rotulo" for="cascata-depois">Depois <span>(sua alteração)</span></label>
+          <textarea id="cascata-depois" spellcheck="false" autocomplete="off" rows="7">x = 10
+while x &gt; 0:
+    x = x - 2
+</textarea>
+        </div>
+      </div>
+
+      <div class="palco palco--vazio" id="cascata-palco" aria-live="polite"></div>
+    </div>
+  </section>
+
   <footer class="rodape">
     <p>Compiladores · Trabalho 4 (análise sintática e AST) · Autora: Maria Eduarda Almeida Lopes</p>
   </footer>
 
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/cascata.js"></script>
 </body>
 </html>

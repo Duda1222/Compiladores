@@ -1,0 +1,1513 @@
+{
+  "arvore_destruida": {
+    "antes": "x = 1\n",
+    "depois": "x = \n",
+    "resposta": {
+      "barreira": null,
+      "fases": {
+        "ast": {
+          "afetados": 4,
+          "arvore": {
+            "atributos": {},
+            "coluna": 1,
+            "coluna_fim": 6,
+            "filhos": [
+              {
+                "atributos": {},
+                "coluna": 1,
+                "coluna_fim": 6,
+                "filhos": [
+                  {
+                    "atributos": {
+                      "nome": "x"
+                    },
+                    "coluna": 1,
+                    "coluna_fim": 2,
+                    "filhos": [],
+                    "hash": "85f711ab799ede5d",
+                    "linha": 1,
+                    "linha_fim": 1,
+                    "origem": "descendente",
+                    "papel": "alvo",
+                    "regra": "primario → IDENTIFICADOR",
+                    "situacao": "removido",
+                    "tipo": "Identificador"
+                  },
+                  {
+                    "atributos": {
+                      "lexema": "1",
+                      "tipo_numero": "inteiro"
+                    },
+                    "coluna": 5,
+                    "coluna_fim": 6,
+                    "filhos": [],
+                    "hash": "5858815d1e31bdc7",
+                    "linha": 1,
+                    "linha_fim": 1,
+                    "origem": "descendente",
+                    "papel": "valor",
+                    "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                    "situacao": "removido",
+                    "tipo": "Numero"
+                  }
+                ],
+                "hash": "90902e706ff09062",
+                "linha": 1,
+                "linha_fim": 1,
+                "origem": "descendente",
+                "papel": "comando",
+                "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+                "situacao": "removido",
+                "tipo": "Atribuicao"
+              }
+            ],
+            "hash": "c7586853469ca1a0",
+            "linha": 1,
+            "linha_fim": 1,
+            "origem": "proprio",
+            "papel": null,
+            "regra": "programa → { comando } FIM_DE_ARQUIVO",
+            "situacao": "removido",
+            "tipo": "Programa"
+          },
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 0,
+            "novo": 0,
+            "removido": 4
+          },
+          "desfecho": "destruida",
+          "disponivel": true,
+          "epicentros": 1,
+          "total_nos": 4
+        },
+        "fonte": {
+          "afetados": 1,
+          "caracteres_antes": 6,
+          "caracteres_depois": 5,
+          "contagem": {
+            "alterado": 1,
+            "deslocado": 0,
+            "igual": 0,
+            "novo": 0,
+            "removido": 1
+          },
+          "linhas": [
+            {
+              "numero": 1,
+              "situacao": "alterado",
+              "texto": "x = "
+            },
+            {
+              "numero": null,
+              "situacao": "removido",
+              "texto": "x = 1"
+            }
+          ]
+        },
+        "lexico": {
+          "afetados": 1,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 1,
+            "igual": 3,
+            "novo": 0,
+            "removido": 1
+          },
+          "deslocados": 1,
+          "erros": {
+            "afetados": 0,
+            "contagem": {
+              "alterado": 0,
+              "deslocado": 0,
+              "igual": 0,
+              "novo": 0,
+              "removido": 0
+            },
+            "erros": [],
+            "total_antes": 0,
+            "total_depois": 0
+          },
+          "tokens": [
+            {
+              "coluna": 1,
+              "indice": 0,
+              "lexema": "x",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 3,
+              "indice": 1,
+              "lexema": "=",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "OPERADOR_ATRIBUICAO"
+            },
+            {
+              "coluna": 5,
+              "indice": null,
+              "lexema": "1",
+              "linha": 1,
+              "situacao": "removido",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 5,
+              "indice": 2,
+              "lexema": "\n",
+              "linha": 1,
+              "posicao_antes": {
+                "coluna": 6,
+                "linha": 1
+              },
+              "situacao": "deslocado",
+              "tipo": "NEWLINE"
+            },
+            {
+              "coluna": 1,
+              "indice": 3,
+              "lexema": "",
+              "linha": 2,
+              "situacao": "igual",
+              "tipo": "FIM_DE_ARQUIVO"
+            }
+          ],
+          "total_antes": 5,
+          "total_depois": 4
+        },
+        "sintatico": {
+          "afetados": 1,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 0,
+            "novo": 1,
+            "removido": 0
+          },
+          "erros": [
+            {
+              "coluna": 5,
+              "encontrado": "fim da linha",
+              "esperado": [
+                "identificador",
+                "número",
+                "'('",
+                "'-'",
+                "'+'"
+              ],
+              "linha": 1,
+              "mensagem": "A expressão termina em '=', mas falta o operando à direita dele (esperava identificador, número ou '(').",
+              "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL | IDENTIFICADOR | '(' expressao ')'",
+              "situacao": "novo",
+              "tipo": "ERRO_SINTATICO"
+            }
+          ],
+          "executado_antes": true,
+          "executado_depois": true,
+          "total_antes": 0,
+          "total_depois": 1
+        }
+      },
+      "narrativa": "A alteração atingiu 1 linha → 1 token → 1 erro sintático. O programa deixou de compilar e a AST desapareceu.",
+      "ordem": [
+        "fonte",
+        "lexico",
+        "sintatico",
+        "ast"
+      ],
+      "recebido": true,
+      "resumo": {
+        "ast": 4,
+        "fonte": 1,
+        "lexico": 1,
+        "sintatico": 1
+      }
+    }
+  },
+  "barreira_lexica": {
+    "antes": "x = 1\n",
+    "depois": "x = 1 @ 2\n",
+    "resposta": {
+      "barreira": "A cascata parou na análise léxica: com erros léxicos o parser não é executado, então não há AST para comparar.",
+      "fases": {
+        "ast": {
+          "afetados": 0,
+          "arvore": null,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 0,
+            "novo": 0,
+            "removido": 0
+          },
+          "desfecho": "nao_executada",
+          "disponivel": false,
+          "epicentros": 0,
+          "total_nos": 0
+        },
+        "fonte": {
+          "afetados": 1,
+          "caracteres_antes": 6,
+          "caracteres_depois": 10,
+          "contagem": {
+            "alterado": 1,
+            "deslocado": 0,
+            "igual": 0,
+            "novo": 0,
+            "removido": 1
+          },
+          "linhas": [
+            {
+              "numero": 1,
+              "situacao": "alterado",
+              "texto": "x = 1 @ 2"
+            },
+            {
+              "numero": null,
+              "situacao": "removido",
+              "texto": "x = 1"
+            }
+          ]
+        },
+        "lexico": {
+          "afetados": 1,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 1,
+            "igual": 4,
+            "novo": 1,
+            "removido": 0
+          },
+          "deslocados": 1,
+          "erros": {
+            "afetados": 1,
+            "contagem": {
+              "alterado": 0,
+              "deslocado": 0,
+              "igual": 0,
+              "novo": 1,
+              "removido": 0
+            },
+            "erros": [
+              {
+                "coluna": 7,
+                "lexema": "@",
+                "linha": 1,
+                "mensagem": "Caractere não reconhecido: '@'. Ele existe em Python, mas ainda não faz parte do subconjunto suportado.",
+                "situacao": "novo",
+                "tipo": "ERRO_LEXICO"
+              }
+            ],
+            "total_antes": 0,
+            "total_depois": 1
+          },
+          "tokens": [
+            {
+              "coluna": 1,
+              "indice": 0,
+              "lexema": "x",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 3,
+              "indice": 1,
+              "lexema": "=",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "OPERADOR_ATRIBUICAO"
+            },
+            {
+              "coluna": 5,
+              "indice": 2,
+              "lexema": "1",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 9,
+              "indice": 3,
+              "lexema": "2",
+              "linha": 1,
+              "situacao": "novo",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 10,
+              "indice": 4,
+              "lexema": "\n",
+              "linha": 1,
+              "posicao_antes": {
+                "coluna": 6,
+                "linha": 1
+              },
+              "situacao": "deslocado",
+              "tipo": "NEWLINE"
+            },
+            {
+              "coluna": 1,
+              "indice": 5,
+              "lexema": "",
+              "linha": 2,
+              "situacao": "igual",
+              "tipo": "FIM_DE_ARQUIVO"
+            }
+          ],
+          "total_antes": 5,
+          "total_depois": 6
+        },
+        "sintatico": {
+          "afetados": 0,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 0,
+            "novo": 0,
+            "removido": 0
+          },
+          "erros": [],
+          "executado_antes": true,
+          "executado_depois": false,
+          "total_antes": 0,
+          "total_depois": 0
+        }
+      },
+      "narrativa": "A alteração atingiu 1 linha → 1 token. A cascata parou aí: com erro léxico o parser não é executado.",
+      "ordem": [
+        "fonte",
+        "lexico",
+        "sintatico",
+        "ast"
+      ],
+      "recebido": true,
+      "resumo": {
+        "ast": 0,
+        "fonte": 1,
+        "lexico": 1,
+        "sintatico": 0
+      }
+    }
+  },
+  "insercao": {
+    "antes": "x = 1\ny = 2\n",
+    "depois": "z = 0\nx = 1\ny = 2\n",
+    "resposta": {
+      "barreira": null,
+      "fases": {
+        "ast": {
+          "afetados": 4,
+          "arvore": {
+            "atributos": {},
+            "coluna": 1,
+            "coluna_fim": 6,
+            "filhos": [
+              {
+                "atributos": {},
+                "coluna": 1,
+                "coluna_fim": 6,
+                "filhos": [
+                  {
+                    "atributos": {
+                      "nome": "z"
+                    },
+                    "coluna": 1,
+                    "coluna_fim": 2,
+                    "filhos": [],
+                    "hash": "b07673ad959aed8e",
+                    "linha": 1,
+                    "linha_fim": 1,
+                    "origem": "descendente",
+                    "papel": "alvo",
+                    "regra": "primario → IDENTIFICADOR",
+                    "situacao": "novo",
+                    "tipo": "Identificador"
+                  },
+                  {
+                    "atributos": {
+                      "lexema": "0",
+                      "tipo_numero": "inteiro"
+                    },
+                    "coluna": 5,
+                    "coluna_fim": 6,
+                    "filhos": [],
+                    "hash": "866a5fd73e48e2ca",
+                    "linha": 1,
+                    "linha_fim": 1,
+                    "origem": "descendente",
+                    "papel": "valor",
+                    "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                    "situacao": "novo",
+                    "tipo": "Numero"
+                  }
+                ],
+                "hash": "9df5c39913308d1b",
+                "linha": 1,
+                "linha_fim": 1,
+                "origem": "proprio",
+                "papel": "comando",
+                "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+                "situacao": "novo",
+                "tipo": "Atribuicao"
+              },
+              {
+                "atributos": {},
+                "coluna": 1,
+                "coluna_fim": 6,
+                "filhos": [
+                  {
+                    "atributos": {
+                      "nome": "x"
+                    },
+                    "coluna": 1,
+                    "coluna_fim": 2,
+                    "filhos": [],
+                    "hash": "85f711ab799ede5d",
+                    "linha": 2,
+                    "linha_fim": 2,
+                    "origem": null,
+                    "papel": "alvo",
+                    "regra": "primario → IDENTIFICADOR",
+                    "situacao": "igual",
+                    "tipo": "Identificador"
+                  },
+                  {
+                    "atributos": {
+                      "lexema": "1",
+                      "tipo_numero": "inteiro"
+                    },
+                    "coluna": 5,
+                    "coluna_fim": 6,
+                    "filhos": [],
+                    "hash": "5858815d1e31bdc7",
+                    "linha": 2,
+                    "linha_fim": 2,
+                    "origem": null,
+                    "papel": "valor",
+                    "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                    "situacao": "igual",
+                    "tipo": "Numero"
+                  }
+                ],
+                "hash": "90902e706ff09062",
+                "linha": 2,
+                "linha_fim": 2,
+                "origem": null,
+                "papel": "comando",
+                "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+                "situacao": "igual",
+                "tipo": "Atribuicao"
+              },
+              {
+                "atributos": {},
+                "coluna": 1,
+                "coluna_fim": 6,
+                "filhos": [
+                  {
+                    "atributos": {
+                      "nome": "y"
+                    },
+                    "coluna": 1,
+                    "coluna_fim": 2,
+                    "filhos": [],
+                    "hash": "53d7f5f848b40d19",
+                    "linha": 3,
+                    "linha_fim": 3,
+                    "origem": null,
+                    "papel": "alvo",
+                    "regra": "primario → IDENTIFICADOR",
+                    "situacao": "igual",
+                    "tipo": "Identificador"
+                  },
+                  {
+                    "atributos": {
+                      "lexema": "2",
+                      "tipo_numero": "inteiro"
+                    },
+                    "coluna": 5,
+                    "coluna_fim": 6,
+                    "filhos": [],
+                    "hash": "34c468f202ca89cc",
+                    "linha": 3,
+                    "linha_fim": 3,
+                    "origem": null,
+                    "papel": "valor",
+                    "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                    "situacao": "igual",
+                    "tipo": "Numero"
+                  }
+                ],
+                "hash": "a15a490b355561fa",
+                "linha": 3,
+                "linha_fim": 3,
+                "origem": null,
+                "papel": "comando",
+                "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+                "situacao": "igual",
+                "tipo": "Atribuicao"
+              }
+            ],
+            "hash": "43afc09432fa57ed",
+            "linha": 1,
+            "linha_fim": 3,
+            "origem": "descendente",
+            "papel": null,
+            "regra": "programa → { comando } FIM_DE_ARQUIVO",
+            "situacao": "alterado",
+            "tipo": "Programa"
+          },
+          "contagem": {
+            "alterado": 1,
+            "deslocado": 0,
+            "igual": 6,
+            "novo": 3,
+            "removido": 0
+          },
+          "desfecho": "comparada",
+          "disponivel": true,
+          "epicentros": 1,
+          "total_nos": 10
+        },
+        "fonte": {
+          "afetados": 1,
+          "caracteres_antes": 12,
+          "caracteres_depois": 18,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 2,
+            "novo": 1,
+            "removido": 0
+          },
+          "linhas": [
+            {
+              "numero": 1,
+              "situacao": "novo",
+              "texto": "z = 0"
+            },
+            {
+              "numero": 2,
+              "situacao": "igual",
+              "texto": "x = 1"
+            },
+            {
+              "numero": 3,
+              "situacao": "igual",
+              "texto": "y = 2"
+            }
+          ]
+        },
+        "lexico": {
+          "afetados": 4,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 9,
+            "igual": 0,
+            "novo": 4,
+            "removido": 0
+          },
+          "deslocados": 9,
+          "erros": {
+            "afetados": 0,
+            "contagem": {
+              "alterado": 0,
+              "deslocado": 0,
+              "igual": 0,
+              "novo": 0,
+              "removido": 0
+            },
+            "erros": [],
+            "total_antes": 0,
+            "total_depois": 0
+          },
+          "tokens": [
+            {
+              "coluna": 1,
+              "indice": 0,
+              "lexema": "z",
+              "linha": 1,
+              "situacao": "novo",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 3,
+              "indice": 1,
+              "lexema": "=",
+              "linha": 1,
+              "situacao": "novo",
+              "tipo": "OPERADOR_ATRIBUICAO"
+            },
+            {
+              "coluna": 5,
+              "indice": 2,
+              "lexema": "0",
+              "linha": 1,
+              "situacao": "novo",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 6,
+              "indice": 3,
+              "lexema": "\n",
+              "linha": 1,
+              "situacao": "novo",
+              "tipo": "NEWLINE"
+            },
+            {
+              "coluna": 1,
+              "indice": 4,
+              "lexema": "x",
+              "linha": 2,
+              "posicao_antes": {
+                "coluna": 1,
+                "linha": 1
+              },
+              "situacao": "deslocado",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 3,
+              "indice": 5,
+              "lexema": "=",
+              "linha": 2,
+              "posicao_antes": {
+                "coluna": 3,
+                "linha": 1
+              },
+              "situacao": "deslocado",
+              "tipo": "OPERADOR_ATRIBUICAO"
+            },
+            {
+              "coluna": 5,
+              "indice": 6,
+              "lexema": "1",
+              "linha": 2,
+              "posicao_antes": {
+                "coluna": 5,
+                "linha": 1
+              },
+              "situacao": "deslocado",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 6,
+              "indice": 7,
+              "lexema": "\n",
+              "linha": 2,
+              "posicao_antes": {
+                "coluna": 6,
+                "linha": 1
+              },
+              "situacao": "deslocado",
+              "tipo": "NEWLINE"
+            },
+            {
+              "coluna": 1,
+              "indice": 8,
+              "lexema": "y",
+              "linha": 3,
+              "posicao_antes": {
+                "coluna": 1,
+                "linha": 2
+              },
+              "situacao": "deslocado",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 3,
+              "indice": 9,
+              "lexema": "=",
+              "linha": 3,
+              "posicao_antes": {
+                "coluna": 3,
+                "linha": 2
+              },
+              "situacao": "deslocado",
+              "tipo": "OPERADOR_ATRIBUICAO"
+            },
+            {
+              "coluna": 5,
+              "indice": 10,
+              "lexema": "2",
+              "linha": 3,
+              "posicao_antes": {
+                "coluna": 5,
+                "linha": 2
+              },
+              "situacao": "deslocado",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 6,
+              "indice": 11,
+              "lexema": "\n",
+              "linha": 3,
+              "posicao_antes": {
+                "coluna": 6,
+                "linha": 2
+              },
+              "situacao": "deslocado",
+              "tipo": "NEWLINE"
+            },
+            {
+              "coluna": 1,
+              "indice": 12,
+              "lexema": "",
+              "linha": 4,
+              "posicao_antes": {
+                "coluna": 1,
+                "linha": 3
+              },
+              "situacao": "deslocado",
+              "tipo": "FIM_DE_ARQUIVO"
+            }
+          ],
+          "total_antes": 9,
+          "total_depois": 13
+        },
+        "sintatico": {
+          "afetados": 0,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 0,
+            "novo": 0,
+            "removido": 0
+          },
+          "erros": [],
+          "executado_antes": true,
+          "executado_depois": true,
+          "total_antes": 0,
+          "total_depois": 0
+        }
+      },
+      "narrativa": "A alteração atingiu 1 linha → 4 tokens → 4 nós da AST. Na árvore, a alteração nasceu em 1 nó e arrastou 3 ancestrais junto.",
+      "ordem": [
+        "fonte",
+        "lexico",
+        "sintatico",
+        "ast"
+      ],
+      "recebido": true,
+      "resumo": {
+        "ast": 4,
+        "fonte": 1,
+        "lexico": 4,
+        "sintatico": 0
+      }
+    }
+  },
+  "propaga": {
+    "antes": "x = 10\nwhile x > 0:\n    x = x - 1\n",
+    "depois": "x = 10\nwhile x > 0:\n    x = x - 2\n",
+    "resposta": {
+      "barreira": null,
+      "fases": {
+        "ast": {
+          "afetados": 6,
+          "arvore": {
+            "atributos": {},
+            "coluna": 1,
+            "coluna_fim": 14,
+            "filhos": [
+              {
+                "atributos": {},
+                "coluna": 1,
+                "coluna_fim": 7,
+                "filhos": [
+                  {
+                    "atributos": {
+                      "nome": "x"
+                    },
+                    "coluna": 1,
+                    "coluna_fim": 2,
+                    "filhos": [],
+                    "hash": "85f711ab799ede5d",
+                    "linha": 1,
+                    "linha_fim": 1,
+                    "origem": null,
+                    "papel": "alvo",
+                    "regra": "primario → IDENTIFICADOR",
+                    "situacao": "igual",
+                    "tipo": "Identificador"
+                  },
+                  {
+                    "atributos": {
+                      "lexema": "10",
+                      "tipo_numero": "inteiro"
+                    },
+                    "coluna": 5,
+                    "coluna_fim": 7,
+                    "filhos": [],
+                    "hash": "e662704eec1375a7",
+                    "linha": 1,
+                    "linha_fim": 1,
+                    "origem": null,
+                    "papel": "valor",
+                    "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                    "situacao": "igual",
+                    "tipo": "Numero"
+                  }
+                ],
+                "hash": "6f80a56138d9630f",
+                "linha": 1,
+                "linha_fim": 1,
+                "origem": null,
+                "papel": "comando",
+                "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+                "situacao": "igual",
+                "tipo": "Atribuicao"
+              },
+              {
+                "atributos": {},
+                "coluna": 1,
+                "coluna_fim": 14,
+                "filhos": [
+                  {
+                    "atributos": {
+                      "categoria": "relacional",
+                      "operador": ">"
+                    },
+                    "coluna": 7,
+                    "coluna_fim": 12,
+                    "filhos": [
+                      {
+                        "atributos": {
+                          "nome": "x"
+                        },
+                        "coluna": 7,
+                        "coluna_fim": 8,
+                        "filhos": [],
+                        "hash": "85f711ab799ede5d",
+                        "linha": 2,
+                        "linha_fim": 2,
+                        "origem": null,
+                        "papel": "esquerda",
+                        "regra": "primario → IDENTIFICADOR",
+                        "situacao": "igual",
+                        "tipo": "Identificador"
+                      },
+                      {
+                        "atributos": {
+                          "lexema": "0",
+                          "tipo_numero": "inteiro"
+                        },
+                        "coluna": 11,
+                        "coluna_fim": 12,
+                        "filhos": [],
+                        "hash": "866a5fd73e48e2ca",
+                        "linha": 2,
+                        "linha_fim": 2,
+                        "origem": null,
+                        "papel": "direita",
+                        "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                        "situacao": "igual",
+                        "tipo": "Numero"
+                      }
+                    ],
+                    "hash": "62c14d82fcf4222f",
+                    "linha": 2,
+                    "linha_fim": 2,
+                    "origem": null,
+                    "papel": "condicao",
+                    "regra": "expressao → soma [ OPERADOR_RELACIONAL soma ]",
+                    "situacao": "igual",
+                    "tipo": "Comparacao"
+                  },
+                  {
+                    "atributos": {},
+                    "coluna": 5,
+                    "coluna_fim": 14,
+                    "filhos": [
+                      {
+                        "atributos": {},
+                        "coluna": 5,
+                        "coluna_fim": 14,
+                        "filhos": [
+                          {
+                            "atributos": {
+                              "nome": "x"
+                            },
+                            "coluna": 5,
+                            "coluna_fim": 6,
+                            "filhos": [],
+                            "hash": "85f711ab799ede5d",
+                            "linha": 3,
+                            "linha_fim": 3,
+                            "origem": null,
+                            "papel": "alvo",
+                            "regra": "primario → IDENTIFICADOR",
+                            "situacao": "igual",
+                            "tipo": "Identificador"
+                          },
+                          {
+                            "atributos": {
+                              "categoria": "aritmetica",
+                              "operador": "-"
+                            },
+                            "coluna": 9,
+                            "coluna_fim": 14,
+                            "filhos": [
+                              {
+                                "atributos": {
+                                  "nome": "x"
+                                },
+                                "coluna": 9,
+                                "coluna_fim": 10,
+                                "filhos": [],
+                                "hash": "85f711ab799ede5d",
+                                "linha": 3,
+                                "linha_fim": 3,
+                                "origem": null,
+                                "papel": "esquerda",
+                                "regra": "primario → IDENTIFICADOR",
+                                "situacao": "igual",
+                                "tipo": "Identificador"
+                              },
+                              {
+                                "antes": {
+                                  "atributos": {
+                                    "lexema": "1",
+                                    "tipo_numero": "inteiro"
+                                  },
+                                  "tipo": "Numero"
+                                },
+                                "atributos": {
+                                  "lexema": "2",
+                                  "tipo_numero": "inteiro"
+                                },
+                                "coluna": 13,
+                                "coluna_fim": 14,
+                                "filhos": [],
+                                "hash": "34c468f202ca89cc",
+                                "linha": 3,
+                                "linha_fim": 3,
+                                "origem": "proprio",
+                                "papel": "direita",
+                                "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                                "situacao": "alterado",
+                                "tipo": "Numero"
+                              }
+                            ],
+                            "hash": "a69b853c61390719",
+                            "linha": 3,
+                            "linha_fim": 3,
+                            "origem": "descendente",
+                            "papel": "valor",
+                            "regra": "soma → termo { ('+' | '-') termo }  |  termo → unario { ('*' | '/') unario }",
+                            "situacao": "alterado",
+                            "tipo": "OperacaoBinaria"
+                          }
+                        ],
+                        "hash": "60af7a074df32da3",
+                        "linha": 3,
+                        "linha_fim": 3,
+                        "origem": "descendente",
+                        "papel": "comando",
+                        "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+                        "situacao": "alterado",
+                        "tipo": "Atribuicao"
+                      }
+                    ],
+                    "hash": "7a1c1b0c7a2c525e",
+                    "linha": 3,
+                    "linha_fim": 3,
+                    "origem": "descendente",
+                    "papel": "corpo",
+                    "regra": "bloco → NEWLINE INDENT comando { comando } DEDENT",
+                    "situacao": "alterado",
+                    "tipo": "Bloco"
+                  }
+                ],
+                "hash": "af7ef4aae36efcb7",
+                "linha": 2,
+                "linha_fim": 3,
+                "origem": "descendente",
+                "papel": "comando",
+                "regra": "repeticao → 'while' expressao ':' bloco",
+                "situacao": "alterado",
+                "tipo": "Repeticao"
+              }
+            ],
+            "hash": "4cb8df922dcabfa5",
+            "linha": 1,
+            "linha_fim": 3,
+            "origem": "descendente",
+            "papel": null,
+            "regra": "programa → { comando } FIM_DE_ARQUIVO",
+            "situacao": "alterado",
+            "tipo": "Programa"
+          },
+          "contagem": {
+            "alterado": 6,
+            "deslocado": 0,
+            "igual": 8,
+            "novo": 0,
+            "removido": 0
+          },
+          "desfecho": "comparada",
+          "disponivel": true,
+          "epicentros": 1,
+          "total_nos": 14
+        },
+        "fonte": {
+          "afetados": 1,
+          "caracteres_antes": 34,
+          "caracteres_depois": 34,
+          "contagem": {
+            "alterado": 1,
+            "deslocado": 0,
+            "igual": 2,
+            "novo": 0,
+            "removido": 1
+          },
+          "linhas": [
+            {
+              "numero": 1,
+              "situacao": "igual",
+              "texto": "x = 10"
+            },
+            {
+              "numero": 2,
+              "situacao": "igual",
+              "texto": "while x > 0:"
+            },
+            {
+              "numero": 3,
+              "situacao": "alterado",
+              "texto": "    x = x - 2"
+            },
+            {
+              "numero": null,
+              "situacao": "removido",
+              "texto": "    x = x - 1"
+            }
+          ]
+        },
+        "lexico": {
+          "afetados": 2,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 18,
+            "novo": 1,
+            "removido": 1
+          },
+          "deslocados": 0,
+          "erros": {
+            "afetados": 0,
+            "contagem": {
+              "alterado": 0,
+              "deslocado": 0,
+              "igual": 0,
+              "novo": 0,
+              "removido": 0
+            },
+            "erros": [],
+            "total_antes": 0,
+            "total_depois": 0
+          },
+          "tokens": [
+            {
+              "coluna": 1,
+              "indice": 0,
+              "lexema": "x",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 3,
+              "indice": 1,
+              "lexema": "=",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "OPERADOR_ATRIBUICAO"
+            },
+            {
+              "coluna": 5,
+              "indice": 2,
+              "lexema": "10",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 7,
+              "indice": 3,
+              "lexema": "\n",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "NEWLINE"
+            },
+            {
+              "coluna": 1,
+              "indice": 4,
+              "lexema": "while",
+              "linha": 2,
+              "situacao": "igual",
+              "tipo": "PALAVRA_RESERVADA"
+            },
+            {
+              "coluna": 7,
+              "indice": 5,
+              "lexema": "x",
+              "linha": 2,
+              "situacao": "igual",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 9,
+              "indice": 6,
+              "lexema": ">",
+              "linha": 2,
+              "situacao": "igual",
+              "tipo": "OPERADOR_RELACIONAL"
+            },
+            {
+              "coluna": 11,
+              "indice": 7,
+              "lexema": "0",
+              "linha": 2,
+              "situacao": "igual",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 12,
+              "indice": 8,
+              "lexema": ":",
+              "linha": 2,
+              "situacao": "igual",
+              "tipo": "DELIMITADOR"
+            },
+            {
+              "coluna": 13,
+              "indice": 9,
+              "lexema": "\n",
+              "linha": 2,
+              "situacao": "igual",
+              "tipo": "NEWLINE"
+            },
+            {
+              "coluna": 1,
+              "indice": 10,
+              "lexema": "    ",
+              "linha": 3,
+              "situacao": "igual",
+              "tipo": "INDENT"
+            },
+            {
+              "coluna": 5,
+              "indice": 11,
+              "lexema": "x",
+              "linha": 3,
+              "situacao": "igual",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 7,
+              "indice": 12,
+              "lexema": "=",
+              "linha": 3,
+              "situacao": "igual",
+              "tipo": "OPERADOR_ATRIBUICAO"
+            },
+            {
+              "coluna": 9,
+              "indice": 13,
+              "lexema": "x",
+              "linha": 3,
+              "situacao": "igual",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 11,
+              "indice": 14,
+              "lexema": "-",
+              "linha": 3,
+              "situacao": "igual",
+              "tipo": "OPERADOR_ARITMETICO"
+            },
+            {
+              "coluna": 13,
+              "indice": 15,
+              "lexema": "2",
+              "linha": 3,
+              "situacao": "novo",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 13,
+              "indice": null,
+              "lexema": "1",
+              "linha": 3,
+              "situacao": "removido",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 14,
+              "indice": 16,
+              "lexema": "\n",
+              "linha": 3,
+              "situacao": "igual",
+              "tipo": "NEWLINE"
+            },
+            {
+              "coluna": 1,
+              "indice": 17,
+              "lexema": "",
+              "linha": 4,
+              "situacao": "igual",
+              "tipo": "DEDENT"
+            },
+            {
+              "coluna": 1,
+              "indice": 18,
+              "lexema": "",
+              "linha": 4,
+              "situacao": "igual",
+              "tipo": "FIM_DE_ARQUIVO"
+            }
+          ],
+          "total_antes": 19,
+          "total_depois": 19
+        },
+        "sintatico": {
+          "afetados": 0,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 0,
+            "novo": 0,
+            "removido": 0
+          },
+          "erros": [],
+          "executado_antes": true,
+          "executado_depois": true,
+          "total_antes": 0,
+          "total_depois": 0
+        }
+      },
+      "narrativa": "A alteração atingiu 1 linha → 2 tokens → 6 nós da AST. Na árvore, a alteração nasceu em 1 nó e arrastou 5 ancestrais junto.",
+      "ordem": [
+        "fonte",
+        "lexico",
+        "sintatico",
+        "ast"
+      ],
+      "recebido": true,
+      "resumo": {
+        "ast": 6,
+        "fonte": 1,
+        "lexico": 2,
+        "sintatico": 0
+      }
+    }
+  },
+  "sem_mudanca": {
+    "antes": "x = 1\n",
+    "depois": "x = 1\n",
+    "resposta": {
+      "barreira": null,
+      "fases": {
+        "ast": {
+          "afetados": 0,
+          "arvore": {
+            "atributos": {},
+            "coluna": 1,
+            "coluna_fim": 6,
+            "filhos": [
+              {
+                "atributos": {},
+                "coluna": 1,
+                "coluna_fim": 6,
+                "filhos": [
+                  {
+                    "atributos": {
+                      "nome": "x"
+                    },
+                    "coluna": 1,
+                    "coluna_fim": 2,
+                    "filhos": [],
+                    "hash": "85f711ab799ede5d",
+                    "linha": 1,
+                    "linha_fim": 1,
+                    "origem": null,
+                    "papel": "alvo",
+                    "regra": "primario → IDENTIFICADOR",
+                    "situacao": "igual",
+                    "tipo": "Identificador"
+                  },
+                  {
+                    "atributos": {
+                      "lexema": "1",
+                      "tipo_numero": "inteiro"
+                    },
+                    "coluna": 5,
+                    "coluna_fim": 6,
+                    "filhos": [],
+                    "hash": "5858815d1e31bdc7",
+                    "linha": 1,
+                    "linha_fim": 1,
+                    "origem": null,
+                    "papel": "valor",
+                    "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                    "situacao": "igual",
+                    "tipo": "Numero"
+                  }
+                ],
+                "hash": "90902e706ff09062",
+                "linha": 1,
+                "linha_fim": 1,
+                "origem": null,
+                "papel": "comando",
+                "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+                "situacao": "igual",
+                "tipo": "Atribuicao"
+              }
+            ],
+            "hash": "c7586853469ca1a0",
+            "linha": 1,
+            "linha_fim": 1,
+            "origem": null,
+            "papel": null,
+            "regra": "programa → { comando } FIM_DE_ARQUIVO",
+            "situacao": "igual",
+            "tipo": "Programa"
+          },
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 4,
+            "novo": 0,
+            "removido": 0
+          },
+          "desfecho": "comparada",
+          "disponivel": true,
+          "epicentros": 0,
+          "total_nos": 4
+        },
+        "fonte": {
+          "afetados": 0,
+          "caracteres_antes": 6,
+          "caracteres_depois": 6,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 1,
+            "novo": 0,
+            "removido": 0
+          },
+          "linhas": [
+            {
+              "numero": 1,
+              "situacao": "igual",
+              "texto": "x = 1"
+            }
+          ]
+        },
+        "lexico": {
+          "afetados": 0,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 5,
+            "novo": 0,
+            "removido": 0
+          },
+          "deslocados": 0,
+          "erros": {
+            "afetados": 0,
+            "contagem": {
+              "alterado": 0,
+              "deslocado": 0,
+              "igual": 0,
+              "novo": 0,
+              "removido": 0
+            },
+            "erros": [],
+            "total_antes": 0,
+            "total_depois": 0
+          },
+          "tokens": [
+            {
+              "coluna": 1,
+              "indice": 0,
+              "lexema": "x",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "IDENTIFICADOR"
+            },
+            {
+              "coluna": 3,
+              "indice": 1,
+              "lexema": "=",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "OPERADOR_ATRIBUICAO"
+            },
+            {
+              "coluna": 5,
+              "indice": 2,
+              "lexema": "1",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "LITERAL_INTEIRO"
+            },
+            {
+              "coluna": 6,
+              "indice": 3,
+              "lexema": "\n",
+              "linha": 1,
+              "situacao": "igual",
+              "tipo": "NEWLINE"
+            },
+            {
+              "coluna": 1,
+              "indice": 4,
+              "lexema": "",
+              "linha": 2,
+              "situacao": "igual",
+              "tipo": "FIM_DE_ARQUIVO"
+            }
+          ],
+          "total_antes": 5,
+          "total_depois": 5
+        },
+        "sintatico": {
+          "afetados": 0,
+          "contagem": {
+            "alterado": 0,
+            "deslocado": 0,
+            "igual": 0,
+            "novo": 0,
+            "removido": 0
+          },
+          "erros": [],
+          "executado_antes": true,
+          "executado_depois": true,
+          "total_antes": 0,
+          "total_depois": 0
+        }
+      },
+      "narrativa": "Nada mudou no código: as quatro fases produziram o mesmo resultado.",
+      "ordem": [
+        "fonte",
+        "lexico",
+        "sintatico",
+        "ast"
+      ],
+      "recebido": true,
+      "resumo": {
+        "ast": 0,
+        "fonte": 0,
+        "lexico": 0,
+        "sintatico": 0
+      }
+    }
+  }
+}

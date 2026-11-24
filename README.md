@@ -109,6 +109,7 @@ A comparação completa (11 ferramentas, 14 critérios, com a página ou seção
 │   ├── scanner.py            # analisador léxico (Etapa 3)
 │   ├── sintatico.py          # analisador sintático / parser (Etapa 4)
 │   ├── arvore.py             # nós e formato da AST (Etapa 4)
+│   ├── cascata.py            # comparação de duas execuções (Impacto em Cascata)
 │   ├── tests/                # testes do scanner, dos endpoints e das validações (pytest)
 │   ├── requirements.txt
 │   ├── requirements-dev.txt
@@ -116,6 +117,7 @@ A comparação completa (11 ferramentas, 14 critérios, com a página ou seção
 ├── frontend/                 # Interface web estática servida pelo Nginx
 │   ├── index.html            # estrutura da tela
 │   ├── css/estilo.css        # estilos
+│   ├── css/cascata.css       # estilos do Impacto em Cascata
 │   ├── js/
 │   │   ├── app.js            # ligação entre a tela e os módulos
 │   │   ├── api.js            # comunicação com o backend
@@ -123,7 +125,9 @@ A comparação completa (11 ferramentas, 14 critérios, com a página ou seção
 │   │   ├── exemplos.js       # programas de exemplo
 │   │   ├── tokens.js         # categorias, explicações e realce (funções puras)
 │   │   ├── resultado.js      # tabela, código colorido e passo a passo
-│   │   └── sintatico.js      # AST, árvore de derivação e erros sintáticos (Etapa 4)
+│   │   ├── sintatico.js      # AST, árvore de derivação e erros sintáticos (Etapa 4)
+│   │   ├── cascata.js        # régua de fases e árvore do Impacto em Cascata
+│   │   └── experimentos.js   # pares antes/depois prontos da cascata
 │   ├── tests/                # testes de unidade, interface e integração
 │   ├── package.json
 │   ├── nginx.conf
@@ -136,6 +140,7 @@ A comparação completa (11 ferramentas, 14 critérios, com a página ou seção
 │   ├── gramatica.md          # gramática EBNF, precedência, FIRST/FOLLOW (Etapa 4)
 │   ├── ast.md                # tipos de nó e formato JSON da AST (Etapa 4)
 │   ├── sintatico.md          # estratégia do parser, erros, decisões, fluxograma (Etapa 4)
+│   ├── cascata.md            # Impacto em Cascata: identidade estável, barreira, contrato
 │   ├── fluxo.mmd             # fluxograma em Mermaid (fonte)
 │   ├── tutorial.md           # tutorial inicial para estudantes
 │   ├── testes.md             # registro dos testes
@@ -201,7 +206,9 @@ docker compose down --rmi local
 4. Os blocos "O que é um token? E um lexema?" e "O que é análise sintática? E uma AST?" explicam os conceitos na própria tela. O limite de entrada (100.000 caracteres) aparece sob o editor.
 5. **Mensagens de entrada** (vazio, só espaços, falha de comunicação, erro inesperado) continuam como na Etapa 2.
 
-O layout é responsivo (usa uma coluna em telas estreitas, a tabela rola para os lados e os botões têm área de toque confortável), então pode ser aberto no navegador do celular. Não é um aplicativo móvel nativo.
+6. **Impacto em Cascata:** abaixo da análise há uma segunda seção, com dois editores lado a lado — a versão **antes** e a versão **depois** do mesmo programa. Escolha um dos sete experimentos prontos (ou escreva os dois lados) e clique em **Ver impacto**: a tela mostra até onde aquela edição chegou, fase por fase (`fonte → léxico → sintático → AST`), e desenha a árvore sintática com o nó que mudou em si (o epicentro) separado dos ancestrais arrastados junto. Detalhes e decisões em [`docs/cascata.md`](docs/cascata.md).
+
+O layout é responsivo (usa uma coluna em telas estreitas, a tabela e a árvore da cascata rolam para os lados e os botões têm área de toque confortável), então pode ser aberto no navegador do celular. Não é um aplicativo móvel nativo.
 
 O código **não é presumido válido**: um programa com erros é aceito e analisado normalmente.
 
@@ -338,6 +345,8 @@ O parser relata **vários erros** por análise (modo pânico: descarta o resto d
 
 Também existem `GET /api/health` (`{"status":"ok"}`, usado pelo healthcheck do Compose) e `GET /api/hello` (mantido da Etapa 1).
 
+Há ainda `POST /api/cascata`, que recebe `{"codigo_antes": "...", "codigo_depois": "..."}` e devolve a comparação das duas execuções fase a fase (resumo, narrativa e o detalhe de fonte, tokens, erros e AST). Os dois campos passam pelas mesmas regras de validação de `/api/analisar`, e a mensagem de erro nomeia o campo com problema. O contrato completo está em [`docs/cascata.md`](docs/cascata.md).
+
 A validação ocorre **nos dois lados**. O scanner nunca expõe stack traces: qualquer falha inesperada vira `erro_interno` genérico.
 
 ### Exemplos de entrada e saída do parser
@@ -400,12 +409,12 @@ docker compose up --build -d
 
 **Resultados relevantes** (detalhes, falhas corrigidas e pendências em [`docs/testes.md`](docs/testes.md); executados em cópia limpa do repositório):
 
-- backend: **668** testes aprovados, 0 reprovados, 2 ignorados (398 do parser/AST, 21 do endpoint com análise sintática, 126 do scanner, 42 de verificação cruzada com o `tokenize`, 40 do endpoint da Etapa 3, 22 de validação, 1 de fixtures, 18 dos casos de teste documentados em [`docs/casos-de-teste.md`](docs/casos-de-teste.md); os 2 ignorados são casos semânticos da Etapa 5);
+- backend: **698** testes aprovados, 0 reprovados, 2 ignorados (398 do parser/AST, 30 do Impacto em Cascata, 21 do endpoint com análise sintática, 126 do scanner, 42 de verificação cruzada com o `tokenize`, 40 do endpoint da Etapa 3, 22 de validação, 1 de fixtures, 18 dos casos de teste documentados em [`docs/casos-de-teste.md`](docs/casos-de-teste.md); os 2 ignorados são casos semânticos da Etapa 5);
 - a AST foi comparada com a do módulo `ast` do Python: estrutura em **200** programas aleatórios e posições (início e fim de cada nó) em **100**;
-- frontend: **161** aprovados, 0 reprovados (20 de integração ignorados sem `BACKEND_URL`);
-- integração frontend ↔ backend real: **181** aprovados, 0 reprovados;
+- frontend: **184** aprovados, 0 reprovados (20 de integração ignorados sem `BACKEND_URL`), dos quais 23 do Impacto em Cascata;
+- integração frontend ↔ backend real: **204** aprovados, 0 reprovados;
 - regressão das Etapas 1 a 3: todos os testes anteriores continuam passando, **sem alterá-los**;
-- smoke test: **33 de 33** verificações aprovadas, em clone limpo deste repositório, com a aplicação de pé em `http://localhost:8080` (página inicial, arquivos estáticos, `/api/health`, `/api/hello`, scanner, parser e entradas inválidas). **Ressalva:** o ambiente de desenvolvimento não tem acesso ao Docker Hub, então o frontend foi servido por um equivalente ao `frontend/nginx.conf` em vez do contêiner Nginx; o `docker compose up --build` continua pendente de uma execução em máquina com Docker Hub liberado (na Etapa 3 isso foi feito com Docker real: 24/24).
+- smoke test: **43** verificações — as 33 anteriores (página inicial, arquivos estáticos, `/api/health`, `/api/hello`, scanner, parser e entradas inválidas), aprovadas em clone limpo em 18/11/2026, mais 10 do Impacto em Cascata (três arquivos estáticos e sete do contrato de `/api/cascata`), que foram executadas e aprovadas contra o backend real. **Ressalva:** o ambiente de desenvolvimento não tem acesso ao Docker Hub, então o frontend foi servido por um equivalente ao `frontend/nginx.conf` em vez do contêiner Nginx; o `docker compose up --build` continua pendente de uma execução em máquina com Docker Hub liberado (na Etapa 3 isso foi feito com Docker real: 24/24).
 
 ## Solução de problemas
 

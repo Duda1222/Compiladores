@@ -67,3 +67,16 @@ O scanner só entende **palavras**. Quem confere a **frase** é o **parser** (an
 4. Abra **Árvore de derivação** e compare: ela mostra todas as regras usadas (soma, termo, unário...), por isso é bem maior que a AST.
 5. Escolha o exemplo *11. Com erros sintáticos*. Cada erro traz linha, coluna, o que foi encontrado, o que era esperado e a regra violada. **Corrija sempre o primeiro**: os seguintes podem ser consequência dele.
 6. No exemplo *9. Com erros léxicos* o parser **não roda**, pois a lista de tokens está incompleta. Corrija os erros léxicos primeiro.
+
+## Último passo: veja o estrago que uma letra faz (Impacto em Cascata)
+
+As duas seções acima mostram o compilador rodando **uma vez**. A seção **Impacto em Cascata**, no fim da página, mostra o que muda **entre duas execuções**: o mesmo programa antes e depois de uma edição sua.
+
+1. Escolha o experimento *1. Um dígito, uma onda inteira* e clique em **Ver impacto**. Uma linha, dois tokens, alguns nós: a régua de fases mostra o tamanho do estrago crescendo da esquerda para a direita.
+2. Na árvore, o nó **rosa** é o que mudou em si — o epicentro. Os nós **âmbar** não mudaram de conteúdo próprio: eles apenas contêm o que mudou, e por isso o compilador precisa reconstruí-los. É a cascata.
+3. Agora *2. Parênteses reescrevem a árvore*: trocar `2 + 3 * 4` por `(2 + 3) * 4` não muda um valor, muda o **formato** da árvore. Repare quantos epicentros aparecem.
+4. *3. Linha nova não é linha alterada*: inserir uma linha no topo desloca quase todos os tokens, mas o número em destaque continua pequeno. Deslocar não é alterar — o total de deslocados aparece à parte, de propósito.
+5. *6. A cascata para na barreira*: com um `@` no código, a cascata **para** na análise léxica. Sem tokens válidos não há parser, e sem parser não há AST para comparar. A tela diz isso em vez de mostrar a árvore antiga.
+6. *5. Um caractere derruba o parser*: aqui o léxico passa, o parser falha e a árvore inteira desaparece. Compare com *7. Indentação é token em Python*, em que o erro é de estrutura de bloco.
+
+**Desafio:** escreva você mesmo dois lados que atinjam **uma** linha, **um** token e **um** nó da AST. Depois tente o contrário: mudar um caractere só e atingir a árvore inteira.

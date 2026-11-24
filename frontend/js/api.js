@@ -25,6 +25,22 @@ export const MSG_INESPERADO =
  * Nunca lança exceção.
  */
 export async function enviarCodigo(codigo, opcoes = {}) {
+  return postar({ codigo }, { url: "/api/analisar", ...opcoes });
+}
+
+/**
+ * Envia as duas versões do código ao endpoint do Impacto em Cascata.
+ * Devolve os mesmos tipos de resultado de ``enviarCodigo``.
+ */
+export async function compararCodigos(codigoAntes, codigoDepois, opcoes = {}) {
+  const { url = "/api/cascata", ...resto } = opcoes;
+  return postar(
+    { codigo_antes: codigoAntes, codigo_depois: codigoDepois },
+    { url, ...resto },
+  );
+}
+
+async function postar(corpo, opcoes = {}) {
   const {
     fetchFn = globalThis.fetch,
     url = "/api/analisar",
@@ -39,7 +55,7 @@ export async function enviarCodigo(codigo, opcoes = {}) {
     resposta = await fetchFn(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ codigo }),
+      body: JSON.stringify(corpo),
       signal: controlador.signal,
     });
   } catch {

@@ -59,3 +59,34 @@ def validar_corpo(corpo) -> ResultadoValidacao:
         return ResultadoValidacao(False, 413, "entrada_muito_grande", MSG_MUITO_GRANDE)
 
     return ResultadoValidacao(True)
+
+
+MSG_CAMPOS_CASCATA = (
+    "A requisição deve conter um corpo JSON no formato "
+    "{\"codigo_antes\": \"...\", \"codigo_depois\": \"...\"}."
+)
+
+
+def validar_corpo_cascata(corpo) -> ResultadoValidacao:
+    """Valida o corpo do endpoint de comparação, que traz dois códigos.
+
+    Reaproveita as mesmas regras de ``validar_corpo`` em cada um dos campos,
+    para que os dois endpoints tenham o mesmo comportamento de entrada.
+    """
+    if not isinstance(corpo, dict):
+        return ResultadoValidacao(False, 400, "corpo_invalido", MSG_CAMPOS_CASCATA)
+
+    for campo in ("codigo_antes", "codigo_depois"):
+        if campo not in corpo:
+            return ResultadoValidacao(False, 400, "campo_ausente", MSG_CAMPOS_CASCATA)
+
+        resultado = validar_corpo({"codigo": corpo[campo]})
+        if not resultado.ok:
+            return ResultadoValidacao(
+                False,
+                resultado.status,
+                resultado.erro,
+                f"Campo \"{campo}\": {resultado.mensagem}",
+            )
+
+    return ResultadoValidacao(True)

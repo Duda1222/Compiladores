@@ -13,6 +13,7 @@ Os testes das Etapas 1 a 3 foram **mantidos e continuam rodando** (regressão). 
 | Backend completo (scanner + parser + endpoints) | `python -m pytest -q` | `backend/` |
 | Só o parser e a AST | `python -m pytest -q tests/test_sintatico.py` | `backend/` |
 | Só o endpoint com análise sintática | `python -m pytest -q tests/test_api_sintatico.py` | `backend/` |
+| Só o Impacto em Cascata | `python -m pytest -q tests/test_cascata.py` | `backend/` |
 | Frontend (unitários e interface) | `npm test` | `frontend/` |
 | Frontend + backend real | `BACKEND_URL=http://localhost:5000 npm test` | `frontend/` com o backend em execução |
 | Tudo sem Docker | `./scripts/testar_tudo.sh` | raiz |
@@ -33,12 +34,14 @@ Executada em **cópia limpa** do repositório (sem `node_modules`, `.venv`, `__p
 | Regressão: validação de entrada | `test_validacao.py` | 22 | 0 |
 | Fixtures do frontend = resposta real do backend | `test_fixtures.py` | 1 | 0 |
 | **Casos de teste documentados** (CT-01 a CT-18; CT-S01 e CT-S02 ignorados até a Etapa 5) | `test_casos_etapa4.py` | 18 (2 ignorados) | 0 |
-| **Total backend** | `python -m pytest -q` | **668** (2 ignorados) | **0** |
+| **Impacto em Cascata** (motor, funcionalidade extra): diferença de fonte, tokens, erros e AST; identidade estável entre execuções; deslocamento separado de alteração; epicentro × onda; barreira léxica; os cinco desfechos da AST; contrato e validação de `/api/cascata` | `test_cascata.py` | 30 | 0 |
+| **Total backend** | `python -m pytest -q` | **698** (2 ignorados) | **0** |
 | Funções puras da tela sintática (rótulos, texto indentado, posição, realce, JSON) | `sintatico.test.js` | 9 | 0 |
 | Interface sintática (árvore, expandir/recolher, realce, filtro, exportar JSON, erros, parser não executado, programa vazio, HTML hostil, consistência tokens × derivação) | `sintatico-ui.test.js` | 22 | 0 |
 | Regressão do frontend (Etapas 2 e 3) | demais arquivos | 130 (7 ignorados) | 0 |
-| **Total frontend sem backend** | `npm test` | **161** (20 ignorados) | **0** |
-| Frontend ↔ backend **real** (inclui os 11 exemplos da tela) | `BACKEND_URL=... npm test` | **181** | **0** |
+| Impacto em Cascata na tela: layout da árvore (folha por coluna, pai centrado), contagem de grupos no SVG, régua de fases, troca de fase, barreira anunciada, deslocamento mostrado à parte, aviso de rolagem, envio ao endpoint e falha de comunicação | `cascata.test.js` | 23 | 0 |
+| **Total frontend sem backend** | `npm test` | **184** (20 ignorados) | **0** |
+| Frontend ↔ backend **real** (inclui os 11 exemplos da tela) | `BACKEND_URL=... npm test` | **204** | **0** |
 
 Os testes `tokens`, `ui` e `exemplos` das Etapas 2 e 3 têm casos gerados a partir das fixtures e da lista de exemplos; por isso a contagem deles subiu (24, 37 e 14) sem que nenhum teste fosse editado.
 
@@ -46,6 +49,8 @@ Os testes `tokens`, `ui` e `exemplos` das Etapas 2 e 3 têm casos gerados a part
 
 - **Smoke test completo:** executado em 18/11/2026 contra a aplicação de pé em `http://localhost:8080`, a partir de um **clone limpo** do repositório no GitHub: **33 aprovadas, 0 reprovadas** (inclui a página inicial, os arquivos estáticos `css/` e `js/`, `/api/health`, `/api/hello`, o scanner, o parser e as entradas inválidas). **Ressalva honesta:** o ambiente usado não tem acesso ao Docker Hub (o `docker build` falha ao baixar `nginx:1.27-alpine` e `python:3.12-slim`), então a aplicação foi servida por Gunicorn na porta 5000 e por um servidor estático na 8080 que reproduz o `frontend/nginx.conf` (arquivos estáticos + encaminhamento de `/api/`). O que **falta validar** é só a construção das imagens e o Nginx em si: rode `docker compose up --build -d && ./scripts/smoke_test.sh` numa máquina com Docker Hub liberado.
 - **Interface em navegador real:** conferida em Chromium (Playwright) contra o backend real: exemplos 9, 10 e 11 e o 8 em largura de celular (390 px). Sem erros no console e sem rolagem horizontal. Capturas em `docs/img/`.
+- **Impacto em Cascata no smoke test:** 10 verificações novas (os três arquivos estáticos da funcionalidade e sete do contrato de `/api/cascata`, incluindo a barreira léxica e as duas entradas inválidas), executadas e aprovadas contra o backend real. O total do script passou de 33 para 43.
+- **Impacto em Cascata em navegador real:** conferido em Chromium (Playwright) em 1280 px e em 390 px, com os experimentos `precedencia`, `um-digito` e `indentacao`. Sem erros no console e sem rolagem horizontal da página. Três defeitos foram achados só nessa conferência e corrigidos: a revelação da árvore animava `transform`, que em SVG sobrepõe o atributo `transform` e empilhava todos os nós na origem; uma árvore pequena era esticada até a largura do painel; e, em 390 px, quatro molduras aninhadas comiam 156 px e sobravam 231 px para a árvore (agora 316 px, com a borda esmaecida e o aviso de arrastar quando ela não cabe).
 
 ## O que os testes cobrem (checklist do enunciado, seção 7)
 

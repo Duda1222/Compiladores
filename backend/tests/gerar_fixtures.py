@@ -30,6 +30,18 @@ CASOS = {
 }
 
 
+# Pares (antes, depois) para o Impacto em Cascata. Cobrem os quatro desfechos
+# possíveis da cascata: propagação até a AST, barreira léxica, árvore destruída
+# e nenhuma alteração.
+CASOS_CASCATA = {
+    "propaga": ("x = 10\nwhile x > 0:\n    x = x - 1\n", "x = 10\nwhile x > 0:\n    x = x - 2\n"),
+    "insercao": ("x = 1\ny = 2\n", "z = 0\nx = 1\ny = 2\n"),
+    "barreira_lexica": ("x = 1\n", "x = 1 @ 2\n"),
+    "arvore_destruida": ("x = 1\n", "x = \n"),
+    "sem_mudanca": ("x = 1\n", "x = 1\n"),
+}
+
+
 def gerar() -> dict:
     cliente = app.test_client()
     saida = {}
@@ -40,13 +52,26 @@ def gerar() -> dict:
     return saida
 
 
+def gerar_cascatas() -> dict:
+    cliente = app.test_client()
+    saida = {}
+    for nome, (antes, depois) in CASOS_CASCATA.items():
+        resposta = cliente.post(
+            "/api/cascata", json={"codigo_antes": antes, "codigo_depois": depois}
+        )
+        assert resposta.status_code == 200, nome
+        saida[nome] = {"antes": antes, "depois": depois, "resposta": resposta.get_json()}
+    return saida
+
+
 def serializar(dados: dict) -> str:
     return json.dumps(dados, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
 if __name__ == "__main__":
     os.makedirs(DESTINO, exist_ok=True)
-    caminho = os.path.join(DESTINO, "respostas.json")
-    with open(caminho, "w", encoding="utf-8") as f:
-        f.write(serializar(gerar()))
-    print("Fixtures gravadas em", caminho)
+    for nome_arquivo, dados in (("respostas.json", gerar()), ("cascatas.json", gerar_cascatas())):
+        caminho = os.path.join(DESTINO, nome_arquivo)
+        with open(caminho, "w", encoding="utf-8") as f:
+            f.write(serializar(dados))
+        print("Fixtures gravadas em", caminho)

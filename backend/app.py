@@ -4,6 +4,8 @@ Endpoints:
   GET  /api/health    -> verificação de saúde (usada pelo Docker Compose)
   GET  /api/hello     -> mensagem da Etapa 1 (mantida para regressão)
   POST /api/analisar  -> recebe o código-fonte e devolve uma resposta estruturada
+  POST /api/cascata   -> recebe duas versões do código e descreve, fase a fase,
+                         como a alteração se propagou (Impacto em Cascata)
 
 Fluxo: entrada -> validação -> scanner (Etapa 3) -> parser (Etapa 4) -> resposta.
 Se o scanner encontrar erros léxicos, o parser NÃO é executado (decisão
@@ -16,9 +18,10 @@ import logging
 from flask import Flask, jsonify, request
 from werkzeug.exceptions import HTTPException
 
+from cascata import analisar_cascata
 from scanner import analisar_lexico
 from sintatico import analisar_sintatico, resultado_nao_executado
-from validacao import validar_corpo
+from validacao import validar_corpo, validar_corpo_cascata
 
 app = Flask(__name__)
 log = logging.getLogger("compilador")
@@ -79,6 +82,18 @@ def analisar():
         sintatico=sintatico,
         **resposta,
     )
+
+
+@app.post("/api/cascata")
+def cascata():
+    """Impacto em Cascata: compara duas versões do programa fase a fase."""
+    corpo = request.get_json(silent=True)
+    resultado = validar_corpo_cascata(corpo)
+    if not resultado.ok:
+        return erro(resultado.status, resultado.erro, resultado.mensagem)
+
+    comparacao = analisar_cascata(corpo["codigo_antes"], corpo["codigo_depois"])
+    return jsonify(recebido=True, **comparacao)
 
 
 def _executar_parser(lexico) -> dict:

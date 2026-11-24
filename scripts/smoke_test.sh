@@ -52,6 +52,9 @@ verificar_status "js/exemplos.js disponível" 200 "$BASE_URL/js/exemplos.js"
 verificar_status "js/tokens.js disponível" 200 "$BASE_URL/js/tokens.js"
 verificar_status "js/resultado.js disponível" 200 "$BASE_URL/js/resultado.js"
 verificar_status "js/sintatico.js disponível (Etapa 4)" 200 "$BASE_URL/js/sintatico.js"
+verificar_status "js/cascata.js disponível" 200 "$BASE_URL/js/cascata.js"
+verificar_status "js/experimentos.js disponível" 200 "$BASE_URL/js/experimentos.js"
+verificar_status "css/cascata.css disponível" 200 "$BASE_URL/css/cascata.css"
 
 echo
 echo "Backend via proxy do Nginx (comunicação entre contêineres)"
@@ -84,6 +87,18 @@ verificar_status "somente espaços" 422 -X POST "${JSON[@]}" -d '{"codigo":"   \
 verificar_status "campo ausente" 400 -X POST "${JSON[@]}" -d '{"outro":"x"}' "$BASE_URL/api/analisar"
 verificar_status "JSON malformado" 400 -X POST "${JSON[@]}" -d '{codigo: x' "$BASE_URL/api/analisar"
 verificar_status "método não permitido" 405 "$BASE_URL/api/analisar"
+
+echo
+echo "Contrato de POST /api/cascata (Impacto em Cascata)"
+CASCATA_OK='{"codigo_antes":"x = 1\n","codigo_depois":"x = 2\n"}'
+CASCATA_BARREIRA='{"codigo_antes":"x = 1\n","codigo_depois":"x = 1 @ 2\n"}'
+verificar_status "duas versões válidas" 200 -X POST "${JSON[@]}" -d "$CASCATA_OK" "$BASE_URL/api/cascata"
+verificar_corpo  "resumo das quatro fases" '"resumo":{' -X POST "${JSON[@]}" -d "$CASCATA_OK" "$BASE_URL/api/cascata"
+verificar_corpo  "narrativa da cascata" '"narrativa":' -X POST "${JSON[@]}" -d "$CASCATA_OK" "$BASE_URL/api/cascata"
+verificar_corpo  "AST comparada nó a nó" '"desfecho":"comparada"' -X POST "${JSON[@]}" -d "$CASCATA_OK" "$BASE_URL/api/cascata"
+verificar_corpo  "erro léxico barra a cascata" '"desfecho":"nao_executada"' -X POST "${JSON[@]}" -d "$CASCATA_BARREIRA" "$BASE_URL/api/cascata"
+verificar_status "um dos lados vazio" 422 -X POST "${JSON[@]}" -d '{"codigo_antes":"x = 1","codigo_depois":""}' "$BASE_URL/api/cascata"
+verificar_status "campo ausente na cascata" 400 -X POST "${JSON[@]}" -d '{"codigo_antes":"x = 1"}' "$BASE_URL/api/cascata"
 
 echo
 echo "Resumo: $aprovados aprovados, $reprovados reprovados."

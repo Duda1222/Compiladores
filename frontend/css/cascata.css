@@ -1,0 +1,652 @@
+/* Impacto em Cascata.
+ *
+ * O palco é escuro de propósito: brilho, pulso e rastro só funcionam sobre
+ * fundo escuro, e o contraste com o resto da página (clara) marca que ali
+ * acontece outra coisa. As cores dizem o que houve com cada item, e a mesma
+ * escala vale nas quatro fases — token, linha e nó da árvore usam o mesmo
+ * vocabulário visual.
+ */
+
+.cascata {
+  max-width: 1200px;
+  margin: 1.5rem auto 2.5rem;
+  padding: 0 1.25rem;
+}
+
+.cascata__cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem 1.6rem;
+}
+
+.cascata__titulo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cascata__sub {
+  margin: 0.25rem 0 1.1rem;
+  color: var(--suave);
+}
+
+.cascata__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.cascata__controles label {
+  font-weight: 600;
+}
+
+.cascata__controles select {
+  flex: 1 1 18rem;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+.cascata__repare {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--primaria);
+  background: #eef0ff;
+  border-radius: 0 8px 8px 0;
+  color: #2a3050;
+  min-height: 1.2rem;
+}
+.cascata__repare:empty {
+  display: none;
+}
+
+.cascata__editores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 780px) {
+  .cascata__editores {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editor-lado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.editor-lado__rotulo {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.editor-lado__rotulo span {
+  font-weight: 400;
+  color: var(--suave);
+}
+
+.cascata textarea {
+  width: 100%;
+  min-height: 9rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--codigo-bg);
+  color: var(--codigo-fg);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  resize: vertical;
+  tab-size: 4;
+}
+.cascata textarea:focus-visible {
+  outline: 2px solid var(--primaria);
+  outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------------ palco */
+
+.palco {
+  --flow: #44d9e8;
+  --epicentro: #ff4d9d;
+  --onda: #ffb547;
+  --novo: #35d6a4;
+  --sumiu: #ff6b6b;
+  --neutro: #8a93bd;
+  --contorno: #333b63;
+
+  position: relative;
+  margin-top: 1.2rem;
+  padding: 1.4rem 1.3rem 1.6rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 90% at 12% -10%, #253056 0%, rgba(37, 48, 86, 0) 60%),
+    radial-gradient(90% 80% at 100% 0%, #2a2350 0%, rgba(42, 35, 80, 0) 55%),
+    #11142a;
+  color: #e9ecff;
+  overflow: hidden;
+}
+
+.palco--vazio,
+.palco--carregando,
+.palco--erro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 7rem;
+  text-align: center;
+}
+
+.palco__mensagem {
+  margin: 0;
+  color: #aab2dd;
+}
+.palco--erro .palco__mensagem {
+  color: #ffb4b4;
+}
+
+.palco__narrativa {
+  margin: 0 0 0.4rem;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.palco__barreira {
+  margin: 0 0 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-left: 3px solid var(--onda);
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 181, 71, 0.1);
+  color: #ffd79a;
+  font-size: 0.92rem;
+}
+
+/* ------------------------------------------------------------- régua de fases */
+
+.fluxo {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 1.1rem 0 1.2rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+
+.fase {
+  flex: 1 1 0;
+  min-width: 7.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--contorno);
+  border-radius: 12px;
+  background: rgba(22, 27, 55, 0.75);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1.2, 0.4, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.fase--revelada {
+  opacity: 1;
+  transform: none;
+}
+
+.fase:hover {
+  border-color: var(--flow);
+}
+.fase:focus-visible {
+  outline: 2px solid var(--flow);
+  outline-offset: 2px;
+}
+
+.fase__nome {
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #9aa3d0;
+}
+
+.fase__numero {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: #6f78a8;
+}
+
+.fase__unidade {
+  font-size: 0.82rem;
+  color: #9aa3d0;
+}
+
+.fase__extra {
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  color: #7f88b8;
+}
+
+.fase--atingida .fase__numero {
+  color: var(--onda);
+}
+
+.fase--ativa {
+  border-color: var(--flow);
+  background: rgba(68, 217, 232, 0.09);
+  box-shadow: 0 0 0 1px rgba(68, 217, 232, 0.35), 0 6px 24px -12px var(--flow);
+}
+
+.conduto {
+  position: relative;
+  flex: 0 0 2.2rem;
+  align-self: center;
+  height: 3px;
+  margin: 0 0.3rem;
+  border-radius: 2px;
+  background: var(--contorno);
+  overflow: hidden;
+}
+
+.conduto__fluxo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--flow), #7a6bff);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease-out;
+}
+
+.conduto--cheio .conduto__fluxo {
+  transform: scaleX(1);
+  box-shadow: 0 0 10px var(--flow);
+}
+
+/* ------------------------------------------------------------- detalhe */
+
+.detalhe__titulo {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #c3c9f0;
+}
+
+.detalhe__area {
+  border: 1px solid var(--contorno);
+  border-radius: 12px;
+  background: rgba(10, 13, 30, 0.6);
+  padding: 0.9rem;
+}
+
+.detalhe__nota,
+.detalhe__aviso {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  color: #a8b0dc;
+}
+.detalhe__aviso {
+  color: #ffd79a;
+}
+
+/* --------------------------------------------------------- fase: fonte */
+
+.codigo-diff {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.codigo-diff__linha {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.05rem 0.4rem;
+  border-left: 3px solid transparent;
+  border-radius: 0 4px 4px 0;
+  white-space: pre;
+}
+
+.codigo-diff__numero {
+  flex: 0 0 2rem;
+  text-align: right;
+  color: #5d6698;
+  user-select: none;
+}
+
+.codigo-diff__texto {
+  white-space: pre;
+}
+
+.codigo-diff__linha--igual {
+  color: #99a2cf;
+}
+.codigo-diff__linha--alterado {
+  border-left-color: var(--onda);
+  background: rgba(255, 181, 71, 0.12);
+  color: #ffe0b4;
+}
+.codigo-diff__linha--novo {
+  border-left-color: var(--novo);
+  background: rgba(53, 214, 164, 0.12);
+  color: #bdf4e2;
+}
+.codigo-diff__linha--removido {
+  border-left-color: var(--sumiu);
+  background: rgba(255, 107, 107, 0.1);
+  color: #ffc2c2;
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+/* -------------------------------------------------------- fase: léxico */
+
+.tokens-diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.token-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--contorno);
+  border-radius: 7px;
+  background: rgba(24, 29, 58, 0.8);
+  line-height: 1.25;
+  cursor: help;
+}
+
+.token-chip__lexema {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  color: #dfe4ff;
+}
+
+.token-chip__tipo {
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  color: #767fae;
+}
+
+.token-chip--igual {
+  opacity: 0.6;
+}
+.token-chip--deslocado {
+  border-color: #4b5590;
+  border-style: dashed;
+}
+.token-chip--alterado,
+.token-chip--novo {
+  border-color: var(--novo);
+  background: rgba(53, 214, 164, 0.13);
+  box-shadow: 0 0 14px -6px var(--novo);
+}
+.token-chip--novo .token-chip__lexema {
+  color: #c6f6e7;
+}
+.token-chip--removido {
+  border-color: var(--sumiu);
+  background: rgba(255, 107, 107, 0.1);
+  opacity: 0.8;
+}
+.token-chip--removido .token-chip__lexema {
+  color: #ffc9c9;
+  text-decoration: line-through;
+}
+
+/* ----------------------------------------------------- fase: sintático */
+
+.erros-diff {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+.erros-diff__item {
+  margin-bottom: 0.3rem;
+}
+.erros-diff__item--novo {
+  color: #ffc9c9;
+}
+.erros-diff__item--removido {
+  color: #bdf4e2;
+}
+
+/* ----------------------------------------------------------- fase: AST */
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  color: #9aa3d0;
+}
+.legenda__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.legenda__cor {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+.legenda__cor--epicentro {
+  background: var(--epicentro);
+  border-color: var(--epicentro);
+}
+.legenda__cor--alterado {
+  background: var(--onda);
+  border-color: var(--onda);
+}
+.legenda__cor--novo {
+  background: var(--novo);
+  border-color: var(--novo);
+}
+.legenda__cor--removido {
+  background: var(--sumiu);
+  border-color: var(--sumiu);
+}
+.legenda__cor--igual {
+  background: transparent;
+  border-color: var(--neutro);
+}
+
+.arvore__rolagem {
+  overflow-x: auto;
+  padding-bottom: 0.3rem;
+}
+
+.arvore {
+  display: block;
+  max-width: none;
+}
+
+.aresta {
+  fill: none;
+  stroke: var(--contorno);
+  stroke-width: 1.6;
+}
+.aresta--alterado {
+  stroke: var(--onda);
+  stroke-width: 2.1;
+}
+.aresta--novo {
+  stroke: var(--novo);
+  stroke-width: 2.1;
+}
+.aresta--removido {
+  stroke: var(--sumiu);
+  stroke-dasharray: 5 4;
+}
+
+.no__caixa {
+  fill: rgba(24, 29, 58, 0.92);
+  stroke: var(--contorno);
+  stroke-width: 1.4;
+}
+.no__tipo {
+  fill: #cbd2ff;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+}
+.no__valor {
+  fill: #8b94c4;
+  font-size: 11px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.no--igual .no__caixa {
+  opacity: 0.55;
+}
+.no--alterado .no__caixa {
+  stroke: var(--onda);
+  fill: rgba(255, 181, 71, 0.1);
+}
+.no--alterado .no__tipo {
+  fill: #ffe0b4;
+}
+.no--novo .no__caixa {
+  stroke: var(--novo);
+  fill: rgba(53, 214, 164, 0.1);
+}
+.no--novo .no__tipo {
+  fill: #c6f6e7;
+}
+.no--removido .no__caixa {
+  stroke: var(--sumiu);
+  fill: rgba(255, 107, 107, 0.08);
+  stroke-dasharray: 5 4;
+}
+.no--removido .no__tipo {
+  fill: #ffc9c9;
+}
+
+/* O epicentro é o nó que mudou em si: tudo mais é a onda que ele provocou. */
+.no--epicentro .no__caixa {
+  stroke: var(--epicentro);
+  stroke-width: 2.2;
+  fill: rgba(255, 77, 157, 0.16);
+  animation: pulso-epicentro 2.4s ease-in-out infinite;
+}
+.no--epicentro .no__tipo {
+  fill: #ffd3e6;
+}
+.no--epicentro .no__valor {
+  fill: #ffa8cd;
+}
+
+@keyframes pulso-epicentro {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(255, 77, 157, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(255, 77, 157, 0.95));
+  }
+}
+
+/* Revelação por profundidade: a onda sobe das folhas para a raiz.
+ *
+ * Só a opacidade é animada. Em SVG a propriedade CSS `transform` sobrepõe o
+ * atributo `transform` do elemento, então animar transform aqui jogaria todos
+ * os nós para a origem do viewBox. */
+.por-revelar {
+  opacity: 0;
+}
+.por-revelar.revelado {
+  opacity: 1;
+  transition: opacity 0.45s ease var(--atraso, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fase,
+  .conduto__fluxo,
+  .por-revelar,
+  .por-revelar.revelado {
+    transition: none;
+  }
+  .fase {
+    opacity: 1;
+    transform: none;
+  }
+  .por-revelar {
+    opacity: 1;
+  }
+  .no--epicentro .no__caixa {
+    animation: none;
+    filter: drop-shadow(0 0 6px rgba(255, 77, 157, 0.8));
+  }
+}
+
+/* ------------------------------------------------------------ tela estreita */
+
+.arvore__rolagem--rolavel {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+}
+
+.arvore__dica {
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  color: var(--neutro);
+}
+
+/* Quatro molduras aninhadas (seção, cartão, palco e painel de detalhe) comiam
+ * 156px dos 390px de um celular: sobrava menos da metade da tela para a
+ * árvore. Aqui as bordas internas encolhem e a área de rolagem sangra até a
+ * borda do painel. */
+@media (max-width: 640px) {
+  .cascata {
+    padding: 0 0.6rem;
+  }
+  .cascata__cartao {
+    padding: 1rem 0.85rem 1.2rem;
+  }
+  .palco {
+    padding: 1.1rem 0.75rem 1.2rem;
+  }
+  .detalhe__area {
+    padding: 0.75rem 0.55rem;
+  }
+  .arvore__rolagem {
+    margin-inline: -0.55rem;
+    padding-inline: 0.55rem;
+  }
+}
