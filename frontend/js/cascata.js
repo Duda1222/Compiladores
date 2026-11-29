@@ -72,6 +72,30 @@ export function detalheDoNo(no) {
   return "";
 }
 
+// ------------------------------------------------------ antes e depois
+
+/**
+ * Projeta a árvore anotada (que mistura as duas versões) em uma das duas
+ * versões reais do programa. "antes" esconde o que nasceu na alteração e
+ * devolve aos nós alterados o conteúdo que tinham; "depois" esconde o que
+ * sumiu. Devolve null quando o nó inteiro não existe naquele lado.
+ */
+export function projetarArvore(no, lado) {
+  if (!no) return null;
+  if (lado === "antes" && no.situacao === "novo") return null;
+  if (lado === "depois" && no.situacao === "removido") return null;
+  const copia = { ...no };
+  if (lado === "antes" && no.antes) {
+    copia.tipo = no.antes.tipo;
+    copia.atributos = no.antes.atributos;
+    delete copia.antes;
+  }
+  copia.filhos = (no.filhos ?? [])
+    .map((f) => projetarArvore(f, lado))
+    .filter((f) => f !== null);
+  return copia;
+}
+
 // ----------------------------------------------------------------- layout
 
 /**
@@ -252,7 +276,50 @@ function detalheAst(doc, fase) {
   if (aviso) caixa.appendChild(cria(doc, "p", "detalhe__aviso", aviso));
 
   caixa.appendChild(legendaDaArvore(doc));
-  caixa.appendChild(desenharArvore(doc, fase.arvore));
+
+  const barra = cria(doc, "div", "arvore__modos");
+  const btnLado = cria(doc, "button", "arvore__modo", "Antes e depois");
+  const btnUnida = cria(doc, "button", "arvore__modo", "Árvore única");
+  btnLado.type = "button";
+  btnUnida.type = "button";
+  barra.append(btnLado, btnUnida);
+  caixa.appendChild(barra);
+
+  const vista = cria(doc, "div", "arvore__vista");
+  caixa.appendChild(vista);
+
+  function painel(lado, titulo) {
+    const raiz = projetarArvore(fase.arvore, lado);
+    const col = cria(doc, "figure", `arvore__painel arvore__painel--${lado}`);
+    col.appendChild(cria(doc, "figcaption", "arvore__legenda", titulo));
+    if (raiz) {
+      col.appendChild(desenharArvore(doc, raiz, `Árvore sintática ${titulo.toLowerCase()}`));
+    } else {
+      col.appendChild(
+        cria(doc, "p", "detalhe__aviso", lado === "antes"
+          ? "Antes da alteração não havia árvore: o programa não compilava."
+          : "Depois da alteração não há árvore: o programa deixou de compilar.")
+      );
+    }
+    return col;
+  }
+
+  function mostrar(modo) {
+    btnLado.setAttribute("aria-pressed", modo === "lado" ? "true" : "false");
+    btnUnida.setAttribute("aria-pressed", modo === "unica" ? "true" : "false");
+    btnLado.classList.toggle("arvore__modo--ativo", modo === "lado");
+    btnUnida.classList.toggle("arvore__modo--ativo", modo === "unica");
+    vista.dataset.modo = modo;
+    if (modo === "lado") {
+      vista.replaceChildren(painel("antes", "Antes"), painel("depois", "Depois"));
+    } else {
+      vista.replaceChildren(desenharArvore(doc, fase.arvore));
+    }
+    vista.dispatchEvent(new doc.defaultView.CustomEvent("arvore-trocada", { bubbles: true }));
+  }
+  btnLado.addEventListener("click", () => mostrar("lado"));
+  btnUnida.addEventListener("click", () => mostrar("unica"));
+  mostrar("lado");
   return caixa;
 }
 
@@ -281,12 +348,12 @@ function classeDoNo(no) {
 }
 
 /** Desenha a AST anotada como SVG, com um grupo por nó e por aresta. */
-export function desenharArvore(doc, raiz) {
+export function desenharArvore(doc, raiz, rotulo = "Árvore sintática com os nós afetados destacados") {
   const layout = calcularLayout(raiz);
   const svg = criaSvg(doc, "svg", "arvore");
   svg.setAttribute("viewBox", `0 0 ${layout.largura} ${layout.altura}`);
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Árvore sintática com os nós afetados destacados");
+  svg.setAttribute("aria-label", rotulo);
   // Tamanho natural, sempre: sem isso uma árvore de quatro nós seria esticada
   // até a largura do painel e os nós ficariam gigantes. Árvore larga rola.
   svg.setAttribute("width", String(layout.largura));
@@ -407,6 +474,11 @@ export function renderizarCascata(doc, palco, dados, opcoes = {}) {
       marcarRolavel(corpo);
       centralizarEpicentro(corpo);
       if (animar) revelarArvore(corpo);
+      // Ao alternar entre "antes e depois" e "árvore única" o desenho é refeito.
+      corpo.addEventListener("arvore-trocada", () => {
+        marcarRolavel(corpo);
+        centralizarEpicentro(corpo);
+      });
     }
   }
 
@@ -421,23 +493,27 @@ export function renderizarCascata(doc, palco, dados, opcoes = {}) {
   // Numa tela estreita a árvore não cabe inteira. Sem aviso o aluno acha que
   // ela foi cortada, então a borda esmaecida e a dica dizem que há mais ao lado.
   function marcarRolavel(area) {
-    const rolagem = area.querySelector(".arvore__rolagem");
-    if (!rolagem) return;
-    if (rolagem.scrollWidth <= rolagem.clientWidth + FOLGA_ROLAGEM) return;
-    rolagem.classList.add("arvore__rolagem--rolavel");
-    const dica = cria(doc, "p", "arvore__dica", "Arraste a árvore para os lados para ver o resto.");
-    area.appendChild(dica);
+    area.querySelector(".arvore__dica")?.remove();
+    let algumaRola = false;
+    for (const rolagem of area.querySelectorAll(".arvore__rolagem")) {
+      const rola = rolagem.scrollWidth > rolagem.clientWidth + FOLGA_ROLAGEM;
+      rolagem.classList.toggle("arvore__rolagem--rolavel", rola);
+      algumaRola = algumaRola || rola;
+    }
+    if (!algumaRola) return;
+    area.appendChild(cria(doc, "p", "arvore__dica", "Arraste a árvore para os lados para ver o resto."));
   }
 
   // Numa árvore larga o epicentro pode nascer fora da área visível, e o aluno
   // veria um painel de nós intactos. A rolagem vai até ele.
   function centralizarEpicentro(area) {
-    const rolagem = area.querySelector(".arvore__rolagem");
-    const epicentro = area.querySelector(".no--epicentro");
-    if (!rolagem || !epicentro) return;
-    const x = Number(epicentro.dataset.x ?? 0);
-    const largura = rolagem.clientWidth || 0;
-    rolagem.scrollLeft = Math.max(0, x + NO_LARGURA / 2 - largura / 2);
+    for (const rolagem of area.querySelectorAll(".arvore__rolagem")) {
+      const epicentro = rolagem.querySelector(".no--epicentro");
+      if (!epicentro) continue;
+      const x = Number(epicentro.dataset.x ?? 0);
+      const largura = rolagem.clientWidth || 0;
+      rolagem.scrollLeft = Math.max(0, x + NO_LARGURA / 2 - largura / 2);
+    }
   }
 
   function revelarArvore(area) {

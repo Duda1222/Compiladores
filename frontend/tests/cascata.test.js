@@ -13,6 +13,7 @@ import {
   desenharArvore,
   detalheDoNo,
   iniciarCascata,
+  projetarArvore,
   renderizarCascata,
 } from "../js/cascata.js";
 import { EXPERIMENTOS, buscarExperimento } from "../js/experimentos.js";
@@ -261,4 +262,68 @@ test("o seletor lista todos os experimentos", () => {
   const ctx = montar();
   // +1 pela opção de placeholder já presente no HTML.
   assert.equal(ctx.experimentos.options.length, EXPERIMENTOS.length + 1);
+});
+
+// ------------------------------------------------------------ antes e depois
+function contar(no, filtro) {
+  return (filtro(no) ? 1 : 0) + (no.filhos ?? []).reduce((a, f) => a + contar(f, filtro), 0);
+}
+
+test("a projeção 'antes' não contém nós novos e a 'depois' não contém removidos", () => {
+  for (const nome of Object.keys(CASCATAS)) {
+    const arvore = CASCATAS[nome].resposta.fases.ast.arvore;
+    if (!arvore) continue;
+    const antes = projetarArvore(arvore, "antes");
+    const depois = projetarArvore(arvore, "depois");
+    if (antes) assert.equal(contar(antes, (n) => n.situacao === "novo"), 0, nome);
+    if (depois) assert.equal(contar(depois, (n) => n.situacao === "removido"), 0, nome);
+  }
+});
+
+test("projetar 'antes' devolve o conteúdo antigo dos nós alterados", () => {
+  const raiz = {
+    tipo: "Programa", situacao: "alterado", origem: "descendente",
+    filhos: [{ tipo: "Numero", atributos: { lexema: "2" }, situacao: "alterado",
+      origem: "proprio", antes: { tipo: "Numero", atributos: { lexema: "1" } }, filhos: [] }],
+  };
+  assert.equal(projetarArvore(raiz, "antes").filhos[0].atributos.lexema, "1");
+  assert.equal(projetarArvore(raiz, "depois").filhos[0].atributos.lexema, "2");
+  assert.equal(raiz.filhos[0].atributos.lexema, "2", "não altera a árvore original");
+});
+
+test("inserção: a árvore 'antes' tem menos nós que a 'depois'", () => {
+  const arvore = CASCATAS.insercao.resposta.fases.ast.arvore;
+  const n = (t) => contar(t, () => true);
+  assert.ok(n(projetarArvore(arvore, "antes")) < n(projetarArvore(arvore, "depois")));
+});
+
+test("o detalhe da AST mostra dois painéis, antes e depois, por padrão", () => {
+  const { palco, controle } = renderizar("propaga");
+  controle.mostrarFase("ast");
+  const paineis = palco.querySelectorAll(".arvore__painel");
+  assert.equal(paineis.length, 2);
+  assert.match(textoDe(paineis[0].querySelector("figcaption")), /Antes/);
+  assert.match(textoDe(paineis[1].querySelector("figcaption")), /Depois/);
+  assert.equal(palco.querySelectorAll(".arvore").length, 2);
+});
+
+test("o botão 'Árvore única' troca para um só desenho e volta", () => {
+  const { palco, controle } = renderizar("propaga");
+  controle.mostrarFase("ast");
+  const [lado, unica] = palco.querySelectorAll(".arvore__modo");
+  unica.click();
+  assert.equal(palco.querySelectorAll(".arvore").length, 1);
+  assert.equal(unica.getAttribute("aria-pressed"), "true");
+  lado.click();
+  assert.equal(palco.querySelectorAll(".arvore").length, 2);
+  assert.equal(lado.getAttribute("aria-pressed"), "true");
+});
+
+test("árvore destruída: o painel 'depois' explica que não há árvore", () => {
+  const { palco, controle } = renderizar("arvore_destruida");
+  controle.mostrarFase("ast");
+  const depois = palco.querySelector(".arvore__painel--depois");
+  assert.equal(depois.querySelector(".arvore"), null);
+  assert.match(textoDe(depois), /deixou de compilar/);
+  assert.ok(palco.querySelector(".arvore__painel--antes .arvore"));
 });

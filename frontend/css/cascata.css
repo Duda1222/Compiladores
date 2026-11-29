@@ -650,3 +650,25 @@
     padding-inline: 0.55rem;
   }
 }
+
+/* --- Árvore em antes e depois ------------------------------------------ */
+.arvore__modos { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.arvore__modo {
+  font: inherit; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid currentColor; background: transparent; color: inherit;
+}
+.arvore__modo--ativo { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.arvore__modo[aria-pressed="true"]::before { content: "✓ "; }
+.arvore__vista[data-modo="lado"] {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+}
+.arvore__painel { margin: 0; min-width: 0; }
+.arvore__legenda {
+  font-weight: 700; margin-bottom: 6px; padding-bottom: 4px;
+  border-bottom: 2px solid currentColor;
+}
+.arvore__painel--antes .arvore__legenda::before { content: "◀ "; }
+.arvore__painel--depois .arvore__legenda::after { content: " ▶"; }
+@media (max-width: 760px) {
+  .arvore__vista[data-modo="lado"] { grid-template-columns: 1fr; }
+}
