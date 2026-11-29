@@ -26,6 +26,9 @@ CASOS = {
     "tabulacao": "if x:\n\ty = 1\n",
     "decimais": "a = 2.5\nb = 3 >= a\n",
     "sintatico_valido": "x = 10 + 5 * 2\nif x > 3:\n    y = (x - 1) / 2\nelse:\n    y = -x\n",
+    "semantico_valido": "total = 0\npreco = 2.5\nwhile total < 3:\n    total = total + 1\nmedia = total / 2\nacima = preco > media\n",
+    "semantico_erros": "contador = 1\nx = contadro + 1\ny = 10 / 0\nok = contador < 3\nz = ok + 1\n",
+    "semantico_aviso": "n = 5\nif n > 3:\n    grande = 1\nresultado = grande + 1\n",
     "sintatico_erro": "x = 10 +\ny = (3 * 4\nif x = 3:\n    z = 1\n",
 }
 

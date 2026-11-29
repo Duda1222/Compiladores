@@ -384,3 +384,21 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 .bloco-texto { background: #f7f8fd; border: 1px solid var(--borda); border-radius: 8px; padding: 0.6rem; overflow: auto; max-height: 22rem; font-size: 0.88rem; }
 .alternativa { margin: 0.6rem 0; }
 .lista-erros__item--sintatico { display: block; }
+
+/* --- Etapa 5: análise semântica ---------------------------------------- */
+.bloco--semantico { border-left: 4px solid var(--primaria); }
+.bloco--semantico.bloco--sucesso { border-left-color: var(--sucesso-bd); }
+.bloco--semantico.bloco--erro { border-left-color: var(--erro-bd); }
+.bloco--semantico.bloco--aviso { border-left-color: var(--aviso-bd); }
+.bloco__subtitulo { margin: 1rem 0 0.4rem; font-size: 1rem; }
+.lista-erros__item--semantico { display: block; }
+.lista-erros__item--semantico .posicao { display: block; margin-bottom: 0.15rem; }
+.lista-erros__item--aviso { background: var(--aviso-bg); border-left-color: var(--aviso-bd); border-left-style: dashed; }
+.diag__mensagem { margin: 0.3rem 0; }
+.diag__codigo { margin: 0.4rem 0; padding: 0.45rem 0.6rem; background: #f4f5fb; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; }
+.diag__linha { color: var(--suave); user-select: none; }
+.botao-pequeno { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; margin-top: 0.4rem; }
+.no--referenciado { outline: 3px solid var(--primaria); outline-offset: 2px; border-radius: 6px; }
+.no--referenciado::before { content: "➜ "; }
+.tabela-simbolos td { white-space: normal; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

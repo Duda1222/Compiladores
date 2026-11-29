@@ -5,6 +5,7 @@ import { validarEntrada } from "./validacao.js";
 import { enviarCodigo } from "./api.js";
 import { renderizarLexico } from "./resultado.js";
 import { renderizarSintatico } from "./sintatico.js";
+import { renderizarSemantico } from "./semantico.js";
 
 const MSG_PLACEHOLDER = "Os resultados da análise aparecerão aqui.";
 
@@ -97,6 +98,7 @@ export function iniciar(doc = document, opcoes = {}) {
         controlePasso?.parar();
         controlePasso = renderizarLexico(doc, el.resultado, r.dados, codigo, opcoes);
         renderizarSintatico(doc, el.resultado, r.dados, codigo, opcoes);
+        renderizarSemantico(doc, el.resultado, r.dados, codigo);
       } else if (r.tipo === "entrada") {
         mostrar("erro-entrada", "Entrada inválida", [r.mensagem]);
       } else if (r.tipo === "comunicacao") {

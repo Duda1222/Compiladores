@@ -78,6 +78,27 @@ export const EXEMPLOS = [
     codigo:
       "x = 10 +\nif x = 3:\n    y = 1\nw = 2 * * 3\nelse:\n    v = 1\n",
   },
+  {
+    id: "semantico-valido",
+    titulo: "12. Semântica: programa correto",
+    demonstra:
+      "Tabela de símbolos com tipos inferidos (inteiro, decimal, lógico) e nenhum erro semântico.",
+    codigo: "total = 0\npreco = 2.5\nwhile total < 3:\n    total = total + 1\nmedia = total / 2\nacima = preco > media\n",
+  },
+  {
+    id: "semantico-erros",
+    titulo: "13. Semântica: erros de significado",
+    demonstra:
+      "Sintaxe válida, significado inválido: variável não definida (com sugestão 'você quis dizer'), divisão por zero e soma com valor lógico.",
+    codigo: "contador = 1\nx = contadro + 1\ny = 10 / 0\nok = contador < 3\nz = ok + 1\n",
+  },
+  {
+    id: "semantico-caminhos",
+    titulo: "14. Semântica: variável definida só em um caminho",
+    demonstra:
+      "Aviso (e não erro) quando a variável recebe valor apenas em um ramo do if: o programa pode falhar dependendo da condição.",
+    codigo: "n = 5\nif n > 3:\n    grande = 1\nresultado = grande + 1\n",
+  },
 ];
 
 export function buscarExemplo(id) {

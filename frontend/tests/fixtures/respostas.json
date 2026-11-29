@@ -1271,6 +1271,4054 @@
       ]
     }
   },
+  "semantico_aviso": {
+    "codigo": "n = 5\nif n > 3:\n    grande = 1\nresultado = grande + 1\n",
+    "resposta": {
+      "avisos": [],
+      "caracteres": 54,
+      "erros": [],
+      "lexico": {
+        "avisos": [],
+        "erros": [],
+        "resumo": {
+          "erros_omitidos": 0,
+          "por_tipo": {
+            "DEDENT": 1,
+            "DELIMITADOR": 1,
+            "FIM_DE_ARQUIVO": 1,
+            "IDENTIFICADOR": 5,
+            "INDENT": 1,
+            "LITERAL_INTEIRO": 4,
+            "NEWLINE": 4,
+            "OPERADOR_ARITMETICO": 1,
+            "OPERADOR_ATRIBUICAO": 3,
+            "OPERADOR_RELACIONAL": 1,
+            "PALAVRA_RESERVADA": 1
+          },
+          "total_erros": 0,
+          "total_tokens": 23
+        },
+        "sucesso": true,
+        "tokens": [
+          {
+            "coluna": 1,
+            "lexema": "n",
+            "linha": 1,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 3,
+            "lexema": "=",
+            "linha": 1,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 5,
+            "lexema": "5",
+            "linha": 1,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 6,
+            "lexema": "\n",
+            "linha": 1,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "if",
+            "linha": 2,
+            "tipo": "PALAVRA_RESERVADA"
+          },
+          {
+            "coluna": 4,
+            "lexema": "n",
+            "linha": 2,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 6,
+            "lexema": ">",
+            "linha": 2,
+            "tipo": "OPERADOR_RELACIONAL"
+          },
+          {
+            "coluna": 8,
+            "lexema": "3",
+            "linha": 2,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 9,
+            "lexema": ":",
+            "linha": 2,
+            "tipo": "DELIMITADOR"
+          },
+          {
+            "coluna": 10,
+            "lexema": "\n",
+            "linha": 2,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "    ",
+            "linha": 3,
+            "tipo": "INDENT"
+          },
+          {
+            "coluna": 5,
+            "lexema": "grande",
+            "linha": 3,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 12,
+            "lexema": "=",
+            "linha": 3,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 14,
+            "lexema": "1",
+            "linha": 3,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 15,
+            "lexema": "\n",
+            "linha": 3,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "",
+            "linha": 4,
+            "tipo": "DEDENT"
+          },
+          {
+            "coluna": 1,
+            "lexema": "resultado",
+            "linha": 4,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 11,
+            "lexema": "=",
+            "linha": 4,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 13,
+            "lexema": "grande",
+            "linha": 4,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 20,
+            "lexema": "+",
+            "linha": 4,
+            "tipo": "OPERADOR_ARITMETICO"
+          },
+          {
+            "coluna": 22,
+            "lexema": "1",
+            "linha": 4,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 23,
+            "lexema": "\n",
+            "linha": 4,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "",
+            "linha": 5,
+            "tipo": "FIM_DE_ARQUIVO"
+          }
+        ]
+      },
+      "linhas": 4,
+      "mensagem": "Análise léxica concluída sem erros.",
+      "recebido": true,
+      "resumo": {
+        "erros_omitidos": 0,
+        "por_tipo": {
+          "DEDENT": 1,
+          "DELIMITADOR": 1,
+          "FIM_DE_ARQUIVO": 1,
+          "IDENTIFICADOR": 5,
+          "INDENT": 1,
+          "LITERAL_INTEIRO": 4,
+          "NEWLINE": 4,
+          "OPERADOR_ARITMETICO": 1,
+          "OPERADOR_ATRIBUICAO": 3,
+          "OPERADOR_RELACIONAL": 1,
+          "PALAVRA_RESERVADA": 1
+        },
+        "total_erros": 0,
+        "total_tokens": 23
+      },
+      "semantico": {
+        "avisos": [
+          {
+            "coluna": 13,
+            "coluna_fim": 19,
+            "explicacao": "A variável só recebe valor em alguns caminhos do programa (dentro de um if sem else ou dentro de um while, que pode não executar nenhuma vez). Se o programa seguir por outro caminho, ela ainda não existirá no momento do uso.",
+            "gravidade": "aviso",
+            "linha": 4,
+            "linha_fim": 4,
+            "mensagem": "A variável 'grande' pode não ter valor na linha 4, coluna 13: ela só é definida em alguns caminhos do programa.",
+            "no": {
+              "caminho": [
+                2,
+                1,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "nome": "grande",
+            "regra": "VARIAVEL_POSSIVELMENTE_NAO_DEFINIDA",
+            "sugestao": "Atribua um valor inicial a 'grande' antes do if ou do while, para que ela exista em todos os caminhos.",
+            "tipo": "AVISO_SEMANTICO",
+            "titulo": "Variável que pode não ter valor"
+          }
+        ],
+        "erros": [],
+        "executado": true,
+        "mensagem": "Análise semântica concluída sem erros, com 1 aviso.",
+        "resumo": {
+          "por_regra": {
+            "VARIAVEL_POSSIVELMENTE_NAO_DEFINIDA": 1
+          },
+          "total_avisos": 1,
+          "total_erros": 0,
+          "total_simbolos": 3
+        },
+        "sucesso": true,
+        "tabelaSimbolos": [
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                0,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 1,
+            "nome": "n",
+            "sempre_definida": true,
+            "tipo": "inteiro",
+            "tipos": [
+              "inteiro"
+            ],
+            "usado": true,
+            "usos": 1
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 5,
+            "declaracao": {
+              "caminho": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 3,
+            "nome": "grande",
+            "sempre_definida": false,
+            "tipo": "inteiro",
+            "tipos": [
+              "inteiro"
+            ],
+            "usado": true,
+            "usos": 1
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                2,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 4,
+            "nome": "resultado",
+            "sempre_definida": true,
+            "tipo": "inteiro",
+            "tipos": [
+              "inteiro"
+            ],
+            "usado": false,
+            "usos": 0
+          }
+        ]
+      },
+      "sintatico": {
+        "ast": {
+          "atributos": {},
+          "coluna": 1,
+          "coluna_fim": 23,
+          "filhos": [
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 6,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "n"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 2,
+                  "filhos": [],
+                  "linha": 1,
+                  "linha_fim": 1,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "lexema": "5",
+                    "tipo_numero": "inteiro"
+                  },
+                  "coluna": 5,
+                  "coluna_fim": 6,
+                  "filhos": [],
+                  "linha": 1,
+                  "linha_fim": 1,
+                  "papel": "valor",
+                  "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                  "tipo": "Numero"
+                }
+              ],
+              "linha": 1,
+              "linha_fim": 1,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 15,
+              "filhos": [
+                {
+                  "atributos": {
+                    "categoria": "relacional",
+                    "operador": ">"
+                  },
+                  "coluna": 4,
+                  "coluna_fim": 9,
+                  "filhos": [
+                    {
+                      "atributos": {
+                        "nome": "n"
+                      },
+                      "coluna": 4,
+                      "coluna_fim": 5,
+                      "filhos": [],
+                      "linha": 2,
+                      "linha_fim": 2,
+                      "papel": "esquerda",
+                      "regra": "primario → IDENTIFICADOR",
+                      "tipo": "Identificador"
+                    },
+                    {
+                      "atributos": {
+                        "lexema": "3",
+                        "tipo_numero": "inteiro"
+                      },
+                      "coluna": 8,
+                      "coluna_fim": 9,
+                      "filhos": [],
+                      "linha": 2,
+                      "linha_fim": 2,
+                      "papel": "direita",
+                      "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                      "tipo": "Numero"
+                    }
+                  ],
+                  "linha": 2,
+                  "linha_fim": 2,
+                  "papel": "condicao",
+                  "regra": "expressao → soma [ OPERADOR_RELACIONAL soma ]",
+                  "tipo": "Comparacao"
+                },
+                {
+                  "atributos": {},
+                  "coluna": 5,
+                  "coluna_fim": 15,
+                  "filhos": [
+                    {
+                      "atributos": {},
+                      "coluna": 5,
+                      "coluna_fim": 15,
+                      "filhos": [
+                        {
+                          "atributos": {
+                            "nome": "grande"
+                          },
+                          "coluna": 5,
+                          "coluna_fim": 11,
+                          "filhos": [],
+                          "linha": 3,
+                          "linha_fim": 3,
+                          "papel": "alvo",
+                          "regra": "primario → IDENTIFICADOR",
+                          "tipo": "Identificador"
+                        },
+                        {
+                          "atributos": {
+                            "lexema": "1",
+                            "tipo_numero": "inteiro"
+                          },
+                          "coluna": 14,
+                          "coluna_fim": 15,
+                          "filhos": [],
+                          "linha": 3,
+                          "linha_fim": 3,
+                          "papel": "valor",
+                          "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                          "tipo": "Numero"
+                        }
+                      ],
+                      "linha": 3,
+                      "linha_fim": 3,
+                      "papel": "comando",
+                      "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+                      "tipo": "Atribuicao"
+                    }
+                  ],
+                  "linha": 3,
+                  "linha_fim": 3,
+                  "papel": "entao",
+                  "regra": "bloco → NEWLINE INDENT comando { comando } DEDENT",
+                  "tipo": "Bloco"
+                }
+              ],
+              "linha": 2,
+              "linha_fim": 3,
+              "papel": "comando",
+              "regra": "condicional → 'if' expressao ':' bloco [ 'else' ':' bloco ]",
+              "tipo": "Condicional"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 23,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "resultado"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 10,
+                  "filhos": [],
+                  "linha": 4,
+                  "linha_fim": 4,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "categoria": "aritmetica",
+                    "operador": "+"
+                  },
+                  "coluna": 13,
+                  "coluna_fim": 23,
+                  "filhos": [
+                    {
+                      "atributos": {
+                        "nome": "grande"
+                      },
+                      "coluna": 13,
+                      "coluna_fim": 19,
+                      "filhos": [],
+                      "linha": 4,
+                      "linha_fim": 4,
+                      "papel": "esquerda",
+                      "regra": "primario → IDENTIFICADOR",
+                      "tipo": "Identificador"
+                    },
+                    {
+                      "atributos": {
+                        "lexema": "1",
+                        "tipo_numero": "inteiro"
+                      },
+                      "coluna": 22,
+                      "coluna_fim": 23,
+                      "filhos": [],
+                      "linha": 4,
+                      "linha_fim": 4,
+                      "papel": "direita",
+                      "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                      "tipo": "Numero"
+                    }
+                  ],
+                  "linha": 4,
+                  "linha_fim": 4,
+                  "papel": "valor",
+                  "regra": "soma → termo { ('+' | '-') termo }  |  termo → unario { ('*' | '/') unario }",
+                  "tipo": "OperacaoBinaria"
+                }
+              ],
+              "linha": 4,
+              "linha_fim": 4,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            }
+          ],
+          "linha": 1,
+          "linha_fim": 4,
+          "papel": null,
+          "regra": "programa → { comando } FIM_DE_ARQUIVO",
+          "tipo": "Programa"
+        },
+        "derivacao": {
+          "filhos": [
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "n",
+                          "linha": 1,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 3,
+                          "lexema": "=",
+                          "linha": 1,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 5,
+                                              "lexema": "5",
+                                              "linha": 1,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 6,
+                      "lexema": "\n",
+                      "linha": 1,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "coluna": 1,
+                      "lexema": "if",
+                      "linha": 2,
+                      "simbolo": "if",
+                      "terminal": true,
+                      "tipo": "PALAVRA_RESERVADA"
+                    },
+                    {
+                      "filhos": [
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "coluna": 4,
+                                          "lexema": "n",
+                                          "linha": 2,
+                                          "simbolo": "IDENTIFICADOR",
+                                          "terminal": true,
+                                          "tipo": "IDENTIFICADOR"
+                                        }
+                                      ],
+                                      "simbolo": "primario"
+                                    }
+                                  ],
+                                  "simbolo": "unario"
+                                }
+                              ],
+                              "simbolo": "termo"
+                            }
+                          ],
+                          "simbolo": "soma"
+                        },
+                        {
+                          "coluna": 6,
+                          "lexema": ">",
+                          "linha": 2,
+                          "simbolo": "OPERADOR_RELACIONAL",
+                          "terminal": true,
+                          "tipo": "OPERADOR_RELACIONAL"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "coluna": 8,
+                                          "lexema": "3",
+                                          "linha": 2,
+                                          "simbolo": "LITERAL_INTEIRO",
+                                          "terminal": true,
+                                          "tipo": "LITERAL_INTEIRO"
+                                        }
+                                      ],
+                                      "simbolo": "primario"
+                                    }
+                                  ],
+                                  "simbolo": "unario"
+                                }
+                              ],
+                              "simbolo": "termo"
+                            }
+                          ],
+                          "simbolo": "soma"
+                        }
+                      ],
+                      "simbolo": "expressao"
+                    },
+                    {
+                      "coluna": 9,
+                      "lexema": ":",
+                      "linha": 2,
+                      "simbolo": ":",
+                      "terminal": true,
+                      "tipo": "DELIMITADOR"
+                    },
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 10,
+                          "lexema": "\n",
+                          "linha": 2,
+                          "simbolo": "NEWLINE",
+                          "terminal": true,
+                          "tipo": "NEWLINE"
+                        },
+                        {
+                          "coluna": 1,
+                          "lexema": "    ",
+                          "linha": 3,
+                          "simbolo": "INDENT",
+                          "terminal": true,
+                          "tipo": "INDENT"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "coluna": 5,
+                                      "lexema": "grande",
+                                      "linha": 3,
+                                      "simbolo": "IDENTIFICADOR",
+                                      "terminal": true,
+                                      "tipo": "IDENTIFICADOR"
+                                    },
+                                    {
+                                      "coluna": 12,
+                                      "lexema": "=",
+                                      "linha": 3,
+                                      "simbolo": "=",
+                                      "terminal": true,
+                                      "tipo": "OPERADOR_ATRIBUICAO"
+                                    },
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "filhos": [
+                                                {
+                                                  "filhos": [
+                                                    {
+                                                      "filhos": [
+                                                        {
+                                                          "coluna": 14,
+                                                          "lexema": "1",
+                                                          "linha": 3,
+                                                          "simbolo": "LITERAL_INTEIRO",
+                                                          "terminal": true,
+                                                          "tipo": "LITERAL_INTEIRO"
+                                                        }
+                                                      ],
+                                                      "simbolo": "primario"
+                                                    }
+                                                  ],
+                                                  "simbolo": "unario"
+                                                }
+                                              ],
+                                              "simbolo": "termo"
+                                            }
+                                          ],
+                                          "simbolo": "soma"
+                                        }
+                                      ],
+                                      "simbolo": "expressao"
+                                    }
+                                  ],
+                                  "simbolo": "atribuicao"
+                                },
+                                {
+                                  "coluna": 15,
+                                  "lexema": "\n",
+                                  "linha": 3,
+                                  "simbolo": "NEWLINE",
+                                  "terminal": true,
+                                  "tipo": "NEWLINE"
+                                }
+                              ],
+                              "simbolo": "comando_simples"
+                            }
+                          ],
+                          "simbolo": "comando"
+                        },
+                        {
+                          "coluna": 1,
+                          "lexema": "",
+                          "linha": 4,
+                          "simbolo": "DEDENT",
+                          "terminal": true,
+                          "tipo": "DEDENT"
+                        }
+                      ],
+                      "simbolo": "bloco"
+                    }
+                  ],
+                  "simbolo": "condicional"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "resultado",
+                          "linha": 4,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 11,
+                          "lexema": "=",
+                          "linha": 4,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 13,
+                                              "lexema": "grande",
+                                              "linha": 4,
+                                              "simbolo": "IDENTIFICADOR",
+                                              "terminal": true,
+                                              "tipo": "IDENTIFICADOR"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                },
+                                {
+                                  "coluna": 20,
+                                  "lexema": "+",
+                                  "linha": 4,
+                                  "simbolo": "+",
+                                  "terminal": true,
+                                  "tipo": "OPERADOR_ARITMETICO"
+                                },
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 22,
+                                              "lexema": "1",
+                                              "linha": 4,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 23,
+                      "lexema": "\n",
+                      "linha": 4,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "coluna": 1,
+              "lexema": "",
+              "linha": 5,
+              "simbolo": "FIM_DE_ARQUIVO",
+              "terminal": true,
+              "tipo": "FIM_DE_ARQUIVO"
+            }
+          ],
+          "simbolo": "programa"
+        },
+        "erros": [],
+        "executado": true,
+        "mensagem": "Análise sintática concluída sem erros.",
+        "resumo": {
+          "altura": 5,
+          "erros_omitidos": 0,
+          "por_tipo": {
+            "Atribuicao": 3,
+            "Bloco": 1,
+            "Comparacao": 1,
+            "Condicional": 1,
+            "Identificador": 5,
+            "Numero": 4,
+            "OperacaoBinaria": 1,
+            "Programa": 1
+          },
+          "total_erros": 0,
+          "total_nos": 17
+        },
+        "sucesso": true
+      },
+      "sucesso": true,
+      "tokens": [
+        {
+          "coluna": 1,
+          "lexema": "n",
+          "linha": 1,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 3,
+          "lexema": "=",
+          "linha": 1,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 5,
+          "lexema": "5",
+          "linha": 1,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 6,
+          "lexema": "\n",
+          "linha": 1,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "if",
+          "linha": 2,
+          "tipo": "PALAVRA_RESERVADA"
+        },
+        {
+          "coluna": 4,
+          "lexema": "n",
+          "linha": 2,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 6,
+          "lexema": ">",
+          "linha": 2,
+          "tipo": "OPERADOR_RELACIONAL"
+        },
+        {
+          "coluna": 8,
+          "lexema": "3",
+          "linha": 2,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 9,
+          "lexema": ":",
+          "linha": 2,
+          "tipo": "DELIMITADOR"
+        },
+        {
+          "coluna": 10,
+          "lexema": "\n",
+          "linha": 2,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "    ",
+          "linha": 3,
+          "tipo": "INDENT"
+        },
+        {
+          "coluna": 5,
+          "lexema": "grande",
+          "linha": 3,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 12,
+          "lexema": "=",
+          "linha": 3,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 14,
+          "lexema": "1",
+          "linha": 3,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 15,
+          "lexema": "\n",
+          "linha": 3,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "",
+          "linha": 4,
+          "tipo": "DEDENT"
+        },
+        {
+          "coluna": 1,
+          "lexema": "resultado",
+          "linha": 4,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 11,
+          "lexema": "=",
+          "linha": 4,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 13,
+          "lexema": "grande",
+          "linha": 4,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 20,
+          "lexema": "+",
+          "linha": 4,
+          "tipo": "OPERADOR_ARITMETICO"
+        },
+        {
+          "coluna": 22,
+          "lexema": "1",
+          "linha": 4,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 23,
+          "lexema": "\n",
+          "linha": 4,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "",
+          "linha": 5,
+          "tipo": "FIM_DE_ARQUIVO"
+        }
+      ]
+    }
+  },
+  "semantico_erros": {
+    "codigo": "contador = 1\nx = contadro + 1\ny = 10 / 0\nok = contador < 3\nz = ok + 1\n",
+    "resposta": {
+      "avisos": [],
+      "caracteres": 70,
+      "erros": [],
+      "lexico": {
+        "avisos": [],
+        "erros": [],
+        "resumo": {
+          "erros_omitidos": 0,
+          "por_tipo": {
+            "FIM_DE_ARQUIVO": 1,
+            "IDENTIFICADOR": 8,
+            "LITERAL_INTEIRO": 6,
+            "NEWLINE": 5,
+            "OPERADOR_ARITMETICO": 3,
+            "OPERADOR_ATRIBUICAO": 5,
+            "OPERADOR_RELACIONAL": 1
+          },
+          "total_erros": 0,
+          "total_tokens": 29
+        },
+        "sucesso": true,
+        "tokens": [
+          {
+            "coluna": 1,
+            "lexema": "contador",
+            "linha": 1,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 10,
+            "lexema": "=",
+            "linha": 1,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 12,
+            "lexema": "1",
+            "linha": 1,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 13,
+            "lexema": "\n",
+            "linha": 1,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "x",
+            "linha": 2,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 3,
+            "lexema": "=",
+            "linha": 2,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 5,
+            "lexema": "contadro",
+            "linha": 2,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 14,
+            "lexema": "+",
+            "linha": 2,
+            "tipo": "OPERADOR_ARITMETICO"
+          },
+          {
+            "coluna": 16,
+            "lexema": "1",
+            "linha": 2,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 17,
+            "lexema": "\n",
+            "linha": 2,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "y",
+            "linha": 3,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 3,
+            "lexema": "=",
+            "linha": 3,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 5,
+            "lexema": "10",
+            "linha": 3,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 8,
+            "lexema": "/",
+            "linha": 3,
+            "tipo": "OPERADOR_ARITMETICO"
+          },
+          {
+            "coluna": 10,
+            "lexema": "0",
+            "linha": 3,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 11,
+            "lexema": "\n",
+            "linha": 3,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "ok",
+            "linha": 4,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 4,
+            "lexema": "=",
+            "linha": 4,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 6,
+            "lexema": "contador",
+            "linha": 4,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 15,
+            "lexema": "<",
+            "linha": 4,
+            "tipo": "OPERADOR_RELACIONAL"
+          },
+          {
+            "coluna": 17,
+            "lexema": "3",
+            "linha": 4,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 18,
+            "lexema": "\n",
+            "linha": 4,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "z",
+            "linha": 5,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 3,
+            "lexema": "=",
+            "linha": 5,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 5,
+            "lexema": "ok",
+            "linha": 5,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 8,
+            "lexema": "+",
+            "linha": 5,
+            "tipo": "OPERADOR_ARITMETICO"
+          },
+          {
+            "coluna": 10,
+            "lexema": "1",
+            "linha": 5,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 11,
+            "lexema": "\n",
+            "linha": 5,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "",
+            "linha": 6,
+            "tipo": "FIM_DE_ARQUIVO"
+          }
+        ]
+      },
+      "linhas": 5,
+      "mensagem": "Análise léxica concluída sem erros.",
+      "recebido": true,
+      "resumo": {
+        "erros_omitidos": 0,
+        "por_tipo": {
+          "FIM_DE_ARQUIVO": 1,
+          "IDENTIFICADOR": 8,
+          "LITERAL_INTEIRO": 6,
+          "NEWLINE": 5,
+          "OPERADOR_ARITMETICO": 3,
+          "OPERADOR_ATRIBUICAO": 5,
+          "OPERADOR_RELACIONAL": 1
+        },
+        "total_erros": 0,
+        "total_tokens": 29
+      },
+      "semantico": {
+        "avisos": [],
+        "erros": [
+          {
+            "coluna": 5,
+            "coluna_fim": 13,
+            "explicacao": "Em Python não existe declaração: uma variável passa a existir na primeira atribuição (nome = valor). Usá-la antes disso é um erro, porque ela ainda não tem valor.",
+            "gravidade": "erro",
+            "linha": 2,
+            "linha_fim": 2,
+            "mensagem": "O identificador 'contadro' foi usado na linha 2, coluna 5, mas nenhum valor foi atribuído a ele antes desse ponto.",
+            "no": {
+              "caminho": [
+                1,
+                1,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "nome": "contadro",
+            "regra": "IDENTIFICADOR_NAO_DEFINIDO",
+            "sugestao": "Você quis dizer 'contador'? Se não, atribua um valor a 'contadro' antes de usá-la.",
+            "tipo": "ERRO_SEMANTICO",
+            "titulo": "Identificador usado antes de receber valor"
+          },
+          {
+            "coluna": 10,
+            "coluna_fim": 11,
+            "explicacao": "Dividir por zero não tem resultado definido; em Python provocaria um ZeroDivisionError durante a execução. Como o divisor é uma constante, o erro pode ser achado antes de executar.",
+            "gravidade": "erro",
+            "linha": 3,
+            "linha_fim": 3,
+            "mensagem": "Na linha 3, coluna 10: divisão por zero, o divisor desta expressão vale sempre 0.",
+            "no": {
+              "caminho": [
+                2,
+                1,
+                1
+              ],
+              "tipo": "Numero"
+            },
+            "regra": "DIVISAO_POR_ZERO",
+            "sugestao": "Troque o divisor por um valor diferente de zero ou teste-o antes com um if.",
+            "tipo": "ERRO_SEMANTICO",
+            "titulo": "Divisão por zero"
+          },
+          {
+            "coluna": 5,
+            "coluna_fim": 7,
+            "explicacao": "Uma comparação (<, >, ==...) produz um valor lógico, não um número. Neste subconjunto o valor lógico só pode ser usado como condição ou comparado com outro valor lógico. O Python converteria True em 1 automaticamente, mas essa conversão implícita não foi implementada, para o erro ficar visível.",
+            "gravidade": "erro",
+            "linha": 5,
+            "linha_fim": 5,
+            "mensagem": "Na linha 5, coluna 5: o operador '+' precisa de números, mas este operando é a variável 'ok' (que guarda um valor lógico).",
+            "no": {
+              "caminho": [
+                4,
+                1,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "regra": "OPERANDO_NAO_NUMERICO",
+            "sugestao": "Use a comparação apenas em um if ou while, ou calcule o número em outra variável.",
+            "tipo": "ERRO_SEMANTICO",
+            "titulo": "Operador aritmético com valor lógico"
+          }
+        ],
+        "executado": true,
+        "mensagem": "Análise semântica concluída com 3 erros semânticos.",
+        "resumo": {
+          "por_regra": {
+            "DIVISAO_POR_ZERO": 1,
+            "IDENTIFICADOR_NAO_DEFINIDO": 1,
+            "OPERANDO_NAO_NUMERICO": 1
+          },
+          "total_avisos": 0,
+          "total_erros": 3,
+          "total_simbolos": 5
+        },
+        "sucesso": false,
+        "tabelaSimbolos": [
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                0,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 1,
+            "nome": "contador",
+            "sempre_definida": true,
+            "tipo": "inteiro",
+            "tipos": [
+              "inteiro"
+            ],
+            "usado": true,
+            "usos": 1
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                1,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 2,
+            "nome": "x",
+            "sempre_definida": true,
+            "tipo": "desconhecido",
+            "tipos": [
+              "desconhecido"
+            ],
+            "usado": false,
+            "usos": 0
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                2,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 3,
+            "nome": "y",
+            "sempre_definida": true,
+            "tipo": "decimal",
+            "tipos": [
+              "decimal"
+            ],
+            "usado": false,
+            "usos": 0
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                3,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 4,
+            "nome": "ok",
+            "sempre_definida": true,
+            "tipo": "logico",
+            "tipos": [
+              "logico"
+            ],
+            "usado": true,
+            "usos": 1
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                4,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 5,
+            "nome": "z",
+            "sempre_definida": true,
+            "tipo": "desconhecido",
+            "tipos": [
+              "desconhecido"
+            ],
+            "usado": false,
+            "usos": 0
+          }
+        ]
+      },
+      "sintatico": {
+        "ast": {
+          "atributos": {},
+          "coluna": 1,
+          "coluna_fim": 11,
+          "filhos": [
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 13,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "contador"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 9,
+                  "filhos": [],
+                  "linha": 1,
+                  "linha_fim": 1,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "lexema": "1",
+                    "tipo_numero": "inteiro"
+                  },
+                  "coluna": 12,
+                  "coluna_fim": 13,
+                  "filhos": [],
+                  "linha": 1,
+                  "linha_fim": 1,
+                  "papel": "valor",
+                  "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                  "tipo": "Numero"
+                }
+              ],
+              "linha": 1,
+              "linha_fim": 1,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 17,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "x"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 2,
+                  "filhos": [],
+                  "linha": 2,
+                  "linha_fim": 2,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "categoria": "aritmetica",
+                    "operador": "+"
+                  },
+                  "coluna": 5,
+                  "coluna_fim": 17,
+                  "filhos": [
+                    {
+                      "atributos": {
+                        "nome": "contadro"
+                      },
+                      "coluna": 5,
+                      "coluna_fim": 13,
+                      "filhos": [],
+                      "linha": 2,
+                      "linha_fim": 2,
+                      "papel": "esquerda",
+                      "regra": "primario → IDENTIFICADOR",
+                      "tipo": "Identificador"
+                    },
+                    {
+                      "atributos": {
+                        "lexema": "1",
+                        "tipo_numero": "inteiro"
+                      },
+                      "coluna": 16,
+                      "coluna_fim": 17,
+                      "filhos": [],
+                      "linha": 2,
+                      "linha_fim": 2,
+                      "papel": "direita",
+                      "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                      "tipo": "Numero"
+                    }
+                  ],
+                  "linha": 2,
+                  "linha_fim": 2,
+                  "papel": "valor",
+                  "regra": "soma → termo { ('+' | '-') termo }  |  termo → unario { ('*' | '/') unario }",
+                  "tipo": "OperacaoBinaria"
+                }
+              ],
+              "linha": 2,
+              "linha_fim": 2,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 11,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "y"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 2,
+                  "filhos": [],
+                  "linha": 3,
+                  "linha_fim": 3,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "categoria": "aritmetica",
+                    "operador": "/"
+                  },
+                  "coluna": 5,
+                  "coluna_fim": 11,
+                  "filhos": [
+                    {
+                      "atributos": {
+                        "lexema": "10",
+                        "tipo_numero": "inteiro"
+                      },
+                      "coluna": 5,
+                      "coluna_fim": 7,
+                      "filhos": [],
+                      "linha": 3,
+                      "linha_fim": 3,
+                      "papel": "esquerda",
+                      "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                      "tipo": "Numero"
+                    },
+                    {
+                      "atributos": {
+                        "lexema": "0",
+                        "tipo_numero": "inteiro"
+                      },
+                      "coluna": 10,
+                      "coluna_fim": 11,
+                      "filhos": [],
+                      "linha": 3,
+                      "linha_fim": 3,
+                      "papel": "direita",
+                      "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                      "tipo": "Numero"
+                    }
+                  ],
+                  "linha": 3,
+                  "linha_fim": 3,
+                  "papel": "valor",
+                  "regra": "soma → termo { ('+' | '-') termo }  |  termo → unario { ('*' | '/') unario }",
+                  "tipo": "OperacaoBinaria"
+                }
+              ],
+              "linha": 3,
+              "linha_fim": 3,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 18,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "ok"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 3,
+                  "filhos": [],
+                  "linha": 4,
+                  "linha_fim": 4,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "categoria": "relacional",
+                    "operador": "<"
+                  },
+                  "coluna": 6,
+                  "coluna_fim": 18,
+                  "filhos": [
+                    {
+                      "atributos": {
+                        "nome": "contador"
+                      },
+                      "coluna": 6,
+                      "coluna_fim": 14,
+                      "filhos": [],
+                      "linha": 4,
+                      "linha_fim": 4,
+                      "papel": "esquerda",
+                      "regra": "primario → IDENTIFICADOR",
+                      "tipo": "Identificador"
+                    },
+                    {
+                      "atributos": {
+                        "lexema": "3",
+                        "tipo_numero": "inteiro"
+                      },
+                      "coluna": 17,
+                      "coluna_fim": 18,
+                      "filhos": [],
+                      "linha": 4,
+                      "linha_fim": 4,
+                      "papel": "direita",
+                      "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                      "tipo": "Numero"
+                    }
+                  ],
+                  "linha": 4,
+                  "linha_fim": 4,
+                  "papel": "valor",
+                  "regra": "expressao → soma [ OPERADOR_RELACIONAL soma ]",
+                  "tipo": "Comparacao"
+                }
+              ],
+              "linha": 4,
+              "linha_fim": 4,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 11,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "z"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 2,
+                  "filhos": [],
+                  "linha": 5,
+                  "linha_fim": 5,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "categoria": "aritmetica",
+                    "operador": "+"
+                  },
+                  "coluna": 5,
+                  "coluna_fim": 11,
+                  "filhos": [
+                    {
+                      "atributos": {
+                        "nome": "ok"
+                      },
+                      "coluna": 5,
+                      "coluna_fim": 7,
+                      "filhos": [],
+                      "linha": 5,
+                      "linha_fim": 5,
+                      "papel": "esquerda",
+                      "regra": "primario → IDENTIFICADOR",
+                      "tipo": "Identificador"
+                    },
+                    {
+                      "atributos": {
+                        "lexema": "1",
+                        "tipo_numero": "inteiro"
+                      },
+                      "coluna": 10,
+                      "coluna_fim": 11,
+                      "filhos": [],
+                      "linha": 5,
+                      "linha_fim": 5,
+                      "papel": "direita",
+                      "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                      "tipo": "Numero"
+                    }
+                  ],
+                  "linha": 5,
+                  "linha_fim": 5,
+                  "papel": "valor",
+                  "regra": "soma → termo { ('+' | '-') termo }  |  termo → unario { ('*' | '/') unario }",
+                  "tipo": "OperacaoBinaria"
+                }
+              ],
+              "linha": 5,
+              "linha_fim": 5,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            }
+          ],
+          "linha": 1,
+          "linha_fim": 5,
+          "papel": null,
+          "regra": "programa → { comando } FIM_DE_ARQUIVO",
+          "tipo": "Programa"
+        },
+        "derivacao": {
+          "filhos": [
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "contador",
+                          "linha": 1,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 10,
+                          "lexema": "=",
+                          "linha": 1,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 12,
+                                              "lexema": "1",
+                                              "linha": 1,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 13,
+                      "lexema": "\n",
+                      "linha": 1,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "x",
+                          "linha": 2,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 3,
+                          "lexema": "=",
+                          "linha": 2,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 5,
+                                              "lexema": "contadro",
+                                              "linha": 2,
+                                              "simbolo": "IDENTIFICADOR",
+                                              "terminal": true,
+                                              "tipo": "IDENTIFICADOR"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                },
+                                {
+                                  "coluna": 14,
+                                  "lexema": "+",
+                                  "linha": 2,
+                                  "simbolo": "+",
+                                  "terminal": true,
+                                  "tipo": "OPERADOR_ARITMETICO"
+                                },
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 16,
+                                              "lexema": "1",
+                                              "linha": 2,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 17,
+                      "lexema": "\n",
+                      "linha": 2,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "y",
+                          "linha": 3,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 3,
+                          "lexema": "=",
+                          "linha": 3,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 5,
+                                              "lexema": "10",
+                                              "linha": 3,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    },
+                                    {
+                                      "coluna": 8,
+                                      "lexema": "/",
+                                      "linha": 3,
+                                      "simbolo": "/",
+                                      "terminal": true,
+                                      "tipo": "OPERADOR_ARITMETICO"
+                                    },
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 10,
+                                              "lexema": "0",
+                                              "linha": 3,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 11,
+                      "lexema": "\n",
+                      "linha": 3,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "ok",
+                          "linha": 4,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 4,
+                          "lexema": "=",
+                          "linha": 4,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 6,
+                                              "lexema": "contador",
+                                              "linha": 4,
+                                              "simbolo": "IDENTIFICADOR",
+                                              "terminal": true,
+                                              "tipo": "IDENTIFICADOR"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            },
+                            {
+                              "coluna": 15,
+                              "lexema": "<",
+                              "linha": 4,
+                              "simbolo": "OPERADOR_RELACIONAL",
+                              "terminal": true,
+                              "tipo": "OPERADOR_RELACIONAL"
+                            },
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 17,
+                                              "lexema": "3",
+                                              "linha": 4,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 18,
+                      "lexema": "\n",
+                      "linha": 4,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "z",
+                          "linha": 5,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 3,
+                          "lexema": "=",
+                          "linha": 5,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 5,
+                                              "lexema": "ok",
+                                              "linha": 5,
+                                              "simbolo": "IDENTIFICADOR",
+                                              "terminal": true,
+                                              "tipo": "IDENTIFICADOR"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                },
+                                {
+                                  "coluna": 8,
+                                  "lexema": "+",
+                                  "linha": 5,
+                                  "simbolo": "+",
+                                  "terminal": true,
+                                  "tipo": "OPERADOR_ARITMETICO"
+                                },
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 10,
+                                              "lexema": "1",
+                                              "linha": 5,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 11,
+                      "lexema": "\n",
+                      "linha": 5,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "coluna": 1,
+              "lexema": "",
+              "linha": 6,
+              "simbolo": "FIM_DE_ARQUIVO",
+              "terminal": true,
+              "tipo": "FIM_DE_ARQUIVO"
+            }
+          ],
+          "simbolo": "programa"
+        },
+        "erros": [],
+        "executado": true,
+        "mensagem": "Análise sintática concluída sem erros.",
+        "resumo": {
+          "altura": 4,
+          "erros_omitidos": 0,
+          "por_tipo": {
+            "Atribuicao": 5,
+            "Comparacao": 1,
+            "Identificador": 8,
+            "Numero": 6,
+            "OperacaoBinaria": 3,
+            "Programa": 1
+          },
+          "total_erros": 0,
+          "total_nos": 24
+        },
+        "sucesso": true
+      },
+      "sucesso": true,
+      "tokens": [
+        {
+          "coluna": 1,
+          "lexema": "contador",
+          "linha": 1,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 10,
+          "lexema": "=",
+          "linha": 1,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 12,
+          "lexema": "1",
+          "linha": 1,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 13,
+          "lexema": "\n",
+          "linha": 1,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "x",
+          "linha": 2,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 3,
+          "lexema": "=",
+          "linha": 2,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 5,
+          "lexema": "contadro",
+          "linha": 2,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 14,
+          "lexema": "+",
+          "linha": 2,
+          "tipo": "OPERADOR_ARITMETICO"
+        },
+        {
+          "coluna": 16,
+          "lexema": "1",
+          "linha": 2,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 17,
+          "lexema": "\n",
+          "linha": 2,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "y",
+          "linha": 3,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 3,
+          "lexema": "=",
+          "linha": 3,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 5,
+          "lexema": "10",
+          "linha": 3,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 8,
+          "lexema": "/",
+          "linha": 3,
+          "tipo": "OPERADOR_ARITMETICO"
+        },
+        {
+          "coluna": 10,
+          "lexema": "0",
+          "linha": 3,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 11,
+          "lexema": "\n",
+          "linha": 3,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "ok",
+          "linha": 4,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 4,
+          "lexema": "=",
+          "linha": 4,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 6,
+          "lexema": "contador",
+          "linha": 4,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 15,
+          "lexema": "<",
+          "linha": 4,
+          "tipo": "OPERADOR_RELACIONAL"
+        },
+        {
+          "coluna": 17,
+          "lexema": "3",
+          "linha": 4,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 18,
+          "lexema": "\n",
+          "linha": 4,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "z",
+          "linha": 5,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 3,
+          "lexema": "=",
+          "linha": 5,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 5,
+          "lexema": "ok",
+          "linha": 5,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 8,
+          "lexema": "+",
+          "linha": 5,
+          "tipo": "OPERADOR_ARITMETICO"
+        },
+        {
+          "coluna": 10,
+          "lexema": "1",
+          "linha": 5,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 11,
+          "lexema": "\n",
+          "linha": 5,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "",
+          "linha": 6,
+          "tipo": "FIM_DE_ARQUIVO"
+        }
+      ]
+    }
+  },
+  "semantico_valido": {
+    "codigo": "total = 0\npreco = 2.5\nwhile total < 3:\n    total = total + 1\nmedia = total / 2\nacima = preco > media\n",
+    "resposta": {
+      "avisos": [],
+      "caracteres": 101,
+      "erros": [],
+      "lexico": {
+        "avisos": [],
+        "erros": [],
+        "resumo": {
+          "erros_omitidos": 0,
+          "por_tipo": {
+            "DEDENT": 1,
+            "DELIMITADOR": 1,
+            "FIM_DE_ARQUIVO": 1,
+            "IDENTIFICADOR": 10,
+            "INDENT": 1,
+            "LITERAL_DECIMAL": 1,
+            "LITERAL_INTEIRO": 4,
+            "NEWLINE": 6,
+            "OPERADOR_ARITMETICO": 2,
+            "OPERADOR_ATRIBUICAO": 5,
+            "OPERADOR_RELACIONAL": 2,
+            "PALAVRA_RESERVADA": 1
+          },
+          "total_erros": 0,
+          "total_tokens": 35
+        },
+        "sucesso": true,
+        "tokens": [
+          {
+            "coluna": 1,
+            "lexema": "total",
+            "linha": 1,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 7,
+            "lexema": "=",
+            "linha": 1,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 9,
+            "lexema": "0",
+            "linha": 1,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 10,
+            "lexema": "\n",
+            "linha": 1,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "preco",
+            "linha": 2,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 7,
+            "lexema": "=",
+            "linha": 2,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 9,
+            "lexema": "2.5",
+            "linha": 2,
+            "tipo": "LITERAL_DECIMAL"
+          },
+          {
+            "coluna": 12,
+            "lexema": "\n",
+            "linha": 2,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "while",
+            "linha": 3,
+            "tipo": "PALAVRA_RESERVADA"
+          },
+          {
+            "coluna": 7,
+            "lexema": "total",
+            "linha": 3,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 13,
+            "lexema": "<",
+            "linha": 3,
+            "tipo": "OPERADOR_RELACIONAL"
+          },
+          {
+            "coluna": 15,
+            "lexema": "3",
+            "linha": 3,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 16,
+            "lexema": ":",
+            "linha": 3,
+            "tipo": "DELIMITADOR"
+          },
+          {
+            "coluna": 17,
+            "lexema": "\n",
+            "linha": 3,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "    ",
+            "linha": 4,
+            "tipo": "INDENT"
+          },
+          {
+            "coluna": 5,
+            "lexema": "total",
+            "linha": 4,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 11,
+            "lexema": "=",
+            "linha": 4,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 13,
+            "lexema": "total",
+            "linha": 4,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 19,
+            "lexema": "+",
+            "linha": 4,
+            "tipo": "OPERADOR_ARITMETICO"
+          },
+          {
+            "coluna": 21,
+            "lexema": "1",
+            "linha": 4,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 22,
+            "lexema": "\n",
+            "linha": 4,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "",
+            "linha": 5,
+            "tipo": "DEDENT"
+          },
+          {
+            "coluna": 1,
+            "lexema": "media",
+            "linha": 5,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 7,
+            "lexema": "=",
+            "linha": 5,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 9,
+            "lexema": "total",
+            "linha": 5,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 15,
+            "lexema": "/",
+            "linha": 5,
+            "tipo": "OPERADOR_ARITMETICO"
+          },
+          {
+            "coluna": 17,
+            "lexema": "2",
+            "linha": 5,
+            "tipo": "LITERAL_INTEIRO"
+          },
+          {
+            "coluna": 18,
+            "lexema": "\n",
+            "linha": 5,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "acima",
+            "linha": 6,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 7,
+            "lexema": "=",
+            "linha": 6,
+            "tipo": "OPERADOR_ATRIBUICAO"
+          },
+          {
+            "coluna": 9,
+            "lexema": "preco",
+            "linha": 6,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 15,
+            "lexema": ">",
+            "linha": 6,
+            "tipo": "OPERADOR_RELACIONAL"
+          },
+          {
+            "coluna": 17,
+            "lexema": "media",
+            "linha": 6,
+            "tipo": "IDENTIFICADOR"
+          },
+          {
+            "coluna": 22,
+            "lexema": "\n",
+            "linha": 6,
+            "tipo": "NEWLINE"
+          },
+          {
+            "coluna": 1,
+            "lexema": "",
+            "linha": 7,
+            "tipo": "FIM_DE_ARQUIVO"
+          }
+        ]
+      },
+      "linhas": 6,
+      "mensagem": "Análise léxica concluída sem erros.",
+      "recebido": true,
+      "resumo": {
+        "erros_omitidos": 0,
+        "por_tipo": {
+          "DEDENT": 1,
+          "DELIMITADOR": 1,
+          "FIM_DE_ARQUIVO": 1,
+          "IDENTIFICADOR": 10,
+          "INDENT": 1,
+          "LITERAL_DECIMAL": 1,
+          "LITERAL_INTEIRO": 4,
+          "NEWLINE": 6,
+          "OPERADOR_ARITMETICO": 2,
+          "OPERADOR_ATRIBUICAO": 5,
+          "OPERADOR_RELACIONAL": 2,
+          "PALAVRA_RESERVADA": 1
+        },
+        "total_erros": 0,
+        "total_tokens": 35
+      },
+      "semantico": {
+        "avisos": [],
+        "erros": [],
+        "executado": true,
+        "mensagem": "Análise semântica concluída sem erros.",
+        "resumo": {
+          "por_regra": {},
+          "total_avisos": 0,
+          "total_erros": 0,
+          "total_simbolos": 4
+        },
+        "sucesso": true,
+        "tabelaSimbolos": [
+          {
+            "atribuicoes": 2,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                0,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 1,
+            "nome": "total",
+            "sempre_definida": true,
+            "tipo": "inteiro",
+            "tipos": [
+              "inteiro"
+            ],
+            "usado": true,
+            "usos": 3
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                1,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 2,
+            "nome": "preco",
+            "sempre_definida": true,
+            "tipo": "decimal",
+            "tipos": [
+              "decimal"
+            ],
+            "usado": true,
+            "usos": 1
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                3,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 5,
+            "nome": "media",
+            "sempre_definida": true,
+            "tipo": "decimal",
+            "tipos": [
+              "decimal"
+            ],
+            "usado": true,
+            "usos": 1
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                4,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 6,
+            "nome": "acima",
+            "sempre_definida": true,
+            "tipo": "logico",
+            "tipos": [
+              "logico"
+            ],
+            "usado": false,
+            "usos": 0
+          }
+        ]
+      },
+      "sintatico": {
+        "ast": {
+          "atributos": {},
+          "coluna": 1,
+          "coluna_fim": 22,
+          "filhos": [
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 10,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "total"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 6,
+                  "filhos": [],
+                  "linha": 1,
+                  "linha_fim": 1,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "lexema": "0",
+                    "tipo_numero": "inteiro"
+                  },
+                  "coluna": 9,
+                  "coluna_fim": 10,
+                  "filhos": [],
+                  "linha": 1,
+                  "linha_fim": 1,
+                  "papel": "valor",
+                  "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                  "tipo": "Numero"
+                }
+              ],
+              "linha": 1,
+              "linha_fim": 1,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 12,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "preco"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 6,
+                  "filhos": [],
+                  "linha": 2,
+                  "linha_fim": 2,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "lexema": "2.5",
+                    "tipo_numero": "decimal"
+                  },
+                  "coluna": 9,
+                  "coluna_fim": 12,
+                  "filhos": [],
+                  "linha": 2,
+                  "linha_fim": 2,
+                  "papel": "valor",
+                  "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                  "tipo": "Numero"
+                }
+              ],
+              "linha": 2,
+              "linha_fim": 2,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 22,
+              "filhos": [
+                {
+                  "atributos": {
+                    "categoria": "relacional",
+                    "operador": "<"
+                  },
+                  "coluna": 7,
+                  "coluna_fim": 16,
+                  "filhos": [
+                    {
+                      "atributos": {
+                        "nome": "total"
+                      },
+                      "coluna": 7,
+                      "coluna_fim": 12,
+                      "filhos": [],
+                      "linha": 3,
+                      "linha_fim": 3,
+                      "papel": "esquerda",
+                      "regra": "primario → IDENTIFICADOR",
+                      "tipo": "Identificador"
+                    },
+                    {
+                      "atributos": {
+                        "lexema": "3",
+                        "tipo_numero": "inteiro"
+                      },
+                      "coluna": 15,
+                      "coluna_fim": 16,
+                      "filhos": [],
+                      "linha": 3,
+                      "linha_fim": 3,
+                      "papel": "direita",
+                      "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                      "tipo": "Numero"
+                    }
+                  ],
+                  "linha": 3,
+                  "linha_fim": 3,
+                  "papel": "condicao",
+                  "regra": "expressao → soma [ OPERADOR_RELACIONAL soma ]",
+                  "tipo": "Comparacao"
+                },
+                {
+                  "atributos": {},
+                  "coluna": 5,
+                  "coluna_fim": 22,
+                  "filhos": [
+                    {
+                      "atributos": {},
+                      "coluna": 5,
+                      "coluna_fim": 22,
+                      "filhos": [
+                        {
+                          "atributos": {
+                            "nome": "total"
+                          },
+                          "coluna": 5,
+                          "coluna_fim": 10,
+                          "filhos": [],
+                          "linha": 4,
+                          "linha_fim": 4,
+                          "papel": "alvo",
+                          "regra": "primario → IDENTIFICADOR",
+                          "tipo": "Identificador"
+                        },
+                        {
+                          "atributos": {
+                            "categoria": "aritmetica",
+                            "operador": "+"
+                          },
+                          "coluna": 13,
+                          "coluna_fim": 22,
+                          "filhos": [
+                            {
+                              "atributos": {
+                                "nome": "total"
+                              },
+                              "coluna": 13,
+                              "coluna_fim": 18,
+                              "filhos": [],
+                              "linha": 4,
+                              "linha_fim": 4,
+                              "papel": "esquerda",
+                              "regra": "primario → IDENTIFICADOR",
+                              "tipo": "Identificador"
+                            },
+                            {
+                              "atributos": {
+                                "lexema": "1",
+                                "tipo_numero": "inteiro"
+                              },
+                              "coluna": 21,
+                              "coluna_fim": 22,
+                              "filhos": [],
+                              "linha": 4,
+                              "linha_fim": 4,
+                              "papel": "direita",
+                              "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                              "tipo": "Numero"
+                            }
+                          ],
+                          "linha": 4,
+                          "linha_fim": 4,
+                          "papel": "valor",
+                          "regra": "soma → termo { ('+' | '-') termo }  |  termo → unario { ('*' | '/') unario }",
+                          "tipo": "OperacaoBinaria"
+                        }
+                      ],
+                      "linha": 4,
+                      "linha_fim": 4,
+                      "papel": "comando",
+                      "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+                      "tipo": "Atribuicao"
+                    }
+                  ],
+                  "linha": 4,
+                  "linha_fim": 4,
+                  "papel": "corpo",
+                  "regra": "bloco → NEWLINE INDENT comando { comando } DEDENT",
+                  "tipo": "Bloco"
+                }
+              ],
+              "linha": 3,
+              "linha_fim": 4,
+              "papel": "comando",
+              "regra": "repeticao → 'while' expressao ':' bloco",
+              "tipo": "Repeticao"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 18,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "media"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 6,
+                  "filhos": [],
+                  "linha": 5,
+                  "linha_fim": 5,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "categoria": "aritmetica",
+                    "operador": "/"
+                  },
+                  "coluna": 9,
+                  "coluna_fim": 18,
+                  "filhos": [
+                    {
+                      "atributos": {
+                        "nome": "total"
+                      },
+                      "coluna": 9,
+                      "coluna_fim": 14,
+                      "filhos": [],
+                      "linha": 5,
+                      "linha_fim": 5,
+                      "papel": "esquerda",
+                      "regra": "primario → IDENTIFICADOR",
+                      "tipo": "Identificador"
+                    },
+                    {
+                      "atributos": {
+                        "lexema": "2",
+                        "tipo_numero": "inteiro"
+                      },
+                      "coluna": 17,
+                      "coluna_fim": 18,
+                      "filhos": [],
+                      "linha": 5,
+                      "linha_fim": 5,
+                      "papel": "direita",
+                      "regra": "primario → LITERAL_INTEIRO | LITERAL_DECIMAL",
+                      "tipo": "Numero"
+                    }
+                  ],
+                  "linha": 5,
+                  "linha_fim": 5,
+                  "papel": "valor",
+                  "regra": "soma → termo { ('+' | '-') termo }  |  termo → unario { ('*' | '/') unario }",
+                  "tipo": "OperacaoBinaria"
+                }
+              ],
+              "linha": 5,
+              "linha_fim": 5,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            },
+            {
+              "atributos": {},
+              "coluna": 1,
+              "coluna_fim": 22,
+              "filhos": [
+                {
+                  "atributos": {
+                    "nome": "acima"
+                  },
+                  "coluna": 1,
+                  "coluna_fim": 6,
+                  "filhos": [],
+                  "linha": 6,
+                  "linha_fim": 6,
+                  "papel": "alvo",
+                  "regra": "primario → IDENTIFICADOR",
+                  "tipo": "Identificador"
+                },
+                {
+                  "atributos": {
+                    "categoria": "relacional",
+                    "operador": ">"
+                  },
+                  "coluna": 9,
+                  "coluna_fim": 22,
+                  "filhos": [
+                    {
+                      "atributos": {
+                        "nome": "preco"
+                      },
+                      "coluna": 9,
+                      "coluna_fim": 14,
+                      "filhos": [],
+                      "linha": 6,
+                      "linha_fim": 6,
+                      "papel": "esquerda",
+                      "regra": "primario → IDENTIFICADOR",
+                      "tipo": "Identificador"
+                    },
+                    {
+                      "atributos": {
+                        "nome": "media"
+                      },
+                      "coluna": 17,
+                      "coluna_fim": 22,
+                      "filhos": [],
+                      "linha": 6,
+                      "linha_fim": 6,
+                      "papel": "direita",
+                      "regra": "primario → IDENTIFICADOR",
+                      "tipo": "Identificador"
+                    }
+                  ],
+                  "linha": 6,
+                  "linha_fim": 6,
+                  "papel": "valor",
+                  "regra": "expressao → soma [ OPERADOR_RELACIONAL soma ]",
+                  "tipo": "Comparacao"
+                }
+              ],
+              "linha": 6,
+              "linha_fim": 6,
+              "papel": "comando",
+              "regra": "atribuicao → IDENTIFICADOR '=' expressao",
+              "tipo": "Atribuicao"
+            }
+          ],
+          "linha": 1,
+          "linha_fim": 6,
+          "papel": null,
+          "regra": "programa → { comando } FIM_DE_ARQUIVO",
+          "tipo": "Programa"
+        },
+        "derivacao": {
+          "filhos": [
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "total",
+                          "linha": 1,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 7,
+                          "lexema": "=",
+                          "linha": 1,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 9,
+                                              "lexema": "0",
+                                              "linha": 1,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 10,
+                      "lexema": "\n",
+                      "linha": 1,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "preco",
+                          "linha": 2,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 7,
+                          "lexema": "=",
+                          "linha": 2,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 9,
+                                              "lexema": "2.5",
+                                              "linha": 2,
+                                              "simbolo": "LITERAL_DECIMAL",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_DECIMAL"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 12,
+                      "lexema": "\n",
+                      "linha": 2,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "coluna": 1,
+                      "lexema": "while",
+                      "linha": 3,
+                      "simbolo": "while",
+                      "terminal": true,
+                      "tipo": "PALAVRA_RESERVADA"
+                    },
+                    {
+                      "filhos": [
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "coluna": 7,
+                                          "lexema": "total",
+                                          "linha": 3,
+                                          "simbolo": "IDENTIFICADOR",
+                                          "terminal": true,
+                                          "tipo": "IDENTIFICADOR"
+                                        }
+                                      ],
+                                      "simbolo": "primario"
+                                    }
+                                  ],
+                                  "simbolo": "unario"
+                                }
+                              ],
+                              "simbolo": "termo"
+                            }
+                          ],
+                          "simbolo": "soma"
+                        },
+                        {
+                          "coluna": 13,
+                          "lexema": "<",
+                          "linha": 3,
+                          "simbolo": "OPERADOR_RELACIONAL",
+                          "terminal": true,
+                          "tipo": "OPERADOR_RELACIONAL"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "coluna": 15,
+                                          "lexema": "3",
+                                          "linha": 3,
+                                          "simbolo": "LITERAL_INTEIRO",
+                                          "terminal": true,
+                                          "tipo": "LITERAL_INTEIRO"
+                                        }
+                                      ],
+                                      "simbolo": "primario"
+                                    }
+                                  ],
+                                  "simbolo": "unario"
+                                }
+                              ],
+                              "simbolo": "termo"
+                            }
+                          ],
+                          "simbolo": "soma"
+                        }
+                      ],
+                      "simbolo": "expressao"
+                    },
+                    {
+                      "coluna": 16,
+                      "lexema": ":",
+                      "linha": 3,
+                      "simbolo": ":",
+                      "terminal": true,
+                      "tipo": "DELIMITADOR"
+                    },
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 17,
+                          "lexema": "\n",
+                          "linha": 3,
+                          "simbolo": "NEWLINE",
+                          "terminal": true,
+                          "tipo": "NEWLINE"
+                        },
+                        {
+                          "coluna": 1,
+                          "lexema": "    ",
+                          "linha": 4,
+                          "simbolo": "INDENT",
+                          "terminal": true,
+                          "tipo": "INDENT"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "coluna": 5,
+                                      "lexema": "total",
+                                      "linha": 4,
+                                      "simbolo": "IDENTIFICADOR",
+                                      "terminal": true,
+                                      "tipo": "IDENTIFICADOR"
+                                    },
+                                    {
+                                      "coluna": 11,
+                                      "lexema": "=",
+                                      "linha": 4,
+                                      "simbolo": "=",
+                                      "terminal": true,
+                                      "tipo": "OPERADOR_ATRIBUICAO"
+                                    },
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "filhos": [
+                                                {
+                                                  "filhos": [
+                                                    {
+                                                      "filhos": [
+                                                        {
+                                                          "coluna": 13,
+                                                          "lexema": "total",
+                                                          "linha": 4,
+                                                          "simbolo": "IDENTIFICADOR",
+                                                          "terminal": true,
+                                                          "tipo": "IDENTIFICADOR"
+                                                        }
+                                                      ],
+                                                      "simbolo": "primario"
+                                                    }
+                                                  ],
+                                                  "simbolo": "unario"
+                                                }
+                                              ],
+                                              "simbolo": "termo"
+                                            },
+                                            {
+                                              "coluna": 19,
+                                              "lexema": "+",
+                                              "linha": 4,
+                                              "simbolo": "+",
+                                              "terminal": true,
+                                              "tipo": "OPERADOR_ARITMETICO"
+                                            },
+                                            {
+                                              "filhos": [
+                                                {
+                                                  "filhos": [
+                                                    {
+                                                      "filhos": [
+                                                        {
+                                                          "coluna": 21,
+                                                          "lexema": "1",
+                                                          "linha": 4,
+                                                          "simbolo": "LITERAL_INTEIRO",
+                                                          "terminal": true,
+                                                          "tipo": "LITERAL_INTEIRO"
+                                                        }
+                                                      ],
+                                                      "simbolo": "primario"
+                                                    }
+                                                  ],
+                                                  "simbolo": "unario"
+                                                }
+                                              ],
+                                              "simbolo": "termo"
+                                            }
+                                          ],
+                                          "simbolo": "soma"
+                                        }
+                                      ],
+                                      "simbolo": "expressao"
+                                    }
+                                  ],
+                                  "simbolo": "atribuicao"
+                                },
+                                {
+                                  "coluna": 22,
+                                  "lexema": "\n",
+                                  "linha": 4,
+                                  "simbolo": "NEWLINE",
+                                  "terminal": true,
+                                  "tipo": "NEWLINE"
+                                }
+                              ],
+                              "simbolo": "comando_simples"
+                            }
+                          ],
+                          "simbolo": "comando"
+                        },
+                        {
+                          "coluna": 1,
+                          "lexema": "",
+                          "linha": 5,
+                          "simbolo": "DEDENT",
+                          "terminal": true,
+                          "tipo": "DEDENT"
+                        }
+                      ],
+                      "simbolo": "bloco"
+                    }
+                  ],
+                  "simbolo": "repeticao"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "media",
+                          "linha": 5,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 7,
+                          "lexema": "=",
+                          "linha": 5,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 9,
+                                              "lexema": "total",
+                                              "linha": 5,
+                                              "simbolo": "IDENTIFICADOR",
+                                              "terminal": true,
+                                              "tipo": "IDENTIFICADOR"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    },
+                                    {
+                                      "coluna": 15,
+                                      "lexema": "/",
+                                      "linha": 5,
+                                      "simbolo": "/",
+                                      "terminal": true,
+                                      "tipo": "OPERADOR_ARITMETICO"
+                                    },
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 17,
+                                              "lexema": "2",
+                                              "linha": 5,
+                                              "simbolo": "LITERAL_INTEIRO",
+                                              "terminal": true,
+                                              "tipo": "LITERAL_INTEIRO"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 18,
+                      "lexema": "\n",
+                      "linha": 5,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "filhos": [
+                {
+                  "filhos": [
+                    {
+                      "filhos": [
+                        {
+                          "coluna": 1,
+                          "lexema": "acima",
+                          "linha": 6,
+                          "simbolo": "IDENTIFICADOR",
+                          "terminal": true,
+                          "tipo": "IDENTIFICADOR"
+                        },
+                        {
+                          "coluna": 7,
+                          "lexema": "=",
+                          "linha": 6,
+                          "simbolo": "=",
+                          "terminal": true,
+                          "tipo": "OPERADOR_ATRIBUICAO"
+                        },
+                        {
+                          "filhos": [
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 9,
+                                              "lexema": "preco",
+                                              "linha": 6,
+                                              "simbolo": "IDENTIFICADOR",
+                                              "terminal": true,
+                                              "tipo": "IDENTIFICADOR"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            },
+                            {
+                              "coluna": 15,
+                              "lexema": ">",
+                              "linha": 6,
+                              "simbolo": "OPERADOR_RELACIONAL",
+                              "terminal": true,
+                              "tipo": "OPERADOR_RELACIONAL"
+                            },
+                            {
+                              "filhos": [
+                                {
+                                  "filhos": [
+                                    {
+                                      "filhos": [
+                                        {
+                                          "filhos": [
+                                            {
+                                              "coluna": 17,
+                                              "lexema": "media",
+                                              "linha": 6,
+                                              "simbolo": "IDENTIFICADOR",
+                                              "terminal": true,
+                                              "tipo": "IDENTIFICADOR"
+                                            }
+                                          ],
+                                          "simbolo": "primario"
+                                        }
+                                      ],
+                                      "simbolo": "unario"
+                                    }
+                                  ],
+                                  "simbolo": "termo"
+                                }
+                              ],
+                              "simbolo": "soma"
+                            }
+                          ],
+                          "simbolo": "expressao"
+                        }
+                      ],
+                      "simbolo": "atribuicao"
+                    },
+                    {
+                      "coluna": 22,
+                      "lexema": "\n",
+                      "linha": 6,
+                      "simbolo": "NEWLINE",
+                      "terminal": true,
+                      "tipo": "NEWLINE"
+                    }
+                  ],
+                  "simbolo": "comando_simples"
+                }
+              ],
+              "simbolo": "comando"
+            },
+            {
+              "coluna": 1,
+              "lexema": "",
+              "linha": 7,
+              "simbolo": "FIM_DE_ARQUIVO",
+              "terminal": true,
+              "tipo": "FIM_DE_ARQUIVO"
+            }
+          ],
+          "simbolo": "programa"
+        },
+        "erros": [],
+        "executado": true,
+        "mensagem": "Análise sintática concluída sem erros.",
+        "resumo": {
+          "altura": 6,
+          "erros_omitidos": 0,
+          "por_tipo": {
+            "Atribuicao": 5,
+            "Bloco": 1,
+            "Comparacao": 2,
+            "Identificador": 10,
+            "Numero": 5,
+            "OperacaoBinaria": 2,
+            "Programa": 1,
+            "Repeticao": 1
+          },
+          "total_erros": 0,
+          "total_nos": 27
+        },
+        "sucesso": true
+      },
+      "sucesso": true,
+      "tokens": [
+        {
+          "coluna": 1,
+          "lexema": "total",
+          "linha": 1,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 7,
+          "lexema": "=",
+          "linha": 1,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 9,
+          "lexema": "0",
+          "linha": 1,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 10,
+          "lexema": "\n",
+          "linha": 1,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "preco",
+          "linha": 2,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 7,
+          "lexema": "=",
+          "linha": 2,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 9,
+          "lexema": "2.5",
+          "linha": 2,
+          "tipo": "LITERAL_DECIMAL"
+        },
+        {
+          "coluna": 12,
+          "lexema": "\n",
+          "linha": 2,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "while",
+          "linha": 3,
+          "tipo": "PALAVRA_RESERVADA"
+        },
+        {
+          "coluna": 7,
+          "lexema": "total",
+          "linha": 3,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 13,
+          "lexema": "<",
+          "linha": 3,
+          "tipo": "OPERADOR_RELACIONAL"
+        },
+        {
+          "coluna": 15,
+          "lexema": "3",
+          "linha": 3,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 16,
+          "lexema": ":",
+          "linha": 3,
+          "tipo": "DELIMITADOR"
+        },
+        {
+          "coluna": 17,
+          "lexema": "\n",
+          "linha": 3,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "    ",
+          "linha": 4,
+          "tipo": "INDENT"
+        },
+        {
+          "coluna": 5,
+          "lexema": "total",
+          "linha": 4,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 11,
+          "lexema": "=",
+          "linha": 4,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 13,
+          "lexema": "total",
+          "linha": 4,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 19,
+          "lexema": "+",
+          "linha": 4,
+          "tipo": "OPERADOR_ARITMETICO"
+        },
+        {
+          "coluna": 21,
+          "lexema": "1",
+          "linha": 4,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 22,
+          "lexema": "\n",
+          "linha": 4,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "",
+          "linha": 5,
+          "tipo": "DEDENT"
+        },
+        {
+          "coluna": 1,
+          "lexema": "media",
+          "linha": 5,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 7,
+          "lexema": "=",
+          "linha": 5,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 9,
+          "lexema": "total",
+          "linha": 5,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 15,
+          "lexema": "/",
+          "linha": 5,
+          "tipo": "OPERADOR_ARITMETICO"
+        },
+        {
+          "coluna": 17,
+          "lexema": "2",
+          "linha": 5,
+          "tipo": "LITERAL_INTEIRO"
+        },
+        {
+          "coluna": 18,
+          "lexema": "\n",
+          "linha": 5,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "acima",
+          "linha": 6,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 7,
+          "lexema": "=",
+          "linha": 6,
+          "tipo": "OPERADOR_ATRIBUICAO"
+        },
+        {
+          "coluna": 9,
+          "lexema": "preco",
+          "linha": 6,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 15,
+          "lexema": ">",
+          "linha": 6,
+          "tipo": "OPERADOR_RELACIONAL"
+        },
+        {
+          "coluna": 17,
+          "lexema": "media",
+          "linha": 6,
+          "tipo": "IDENTIFICADOR"
+        },
+        {
+          "coluna": 22,
+          "lexema": "\n",
+          "linha": 6,
+          "tipo": "NEWLINE"
+        },
+        {
+          "coluna": 1,
+          "lexema": "",
+          "linha": 7,
+          "tipo": "FIM_DE_ARQUIVO"
+        }
+      ]
+    }
+  },
   "sintatico_erro": {
     "codigo": "x = 10 +\ny = (3 * 4\nif x = 3:\n    z = 1\n",
     "resposta": {
