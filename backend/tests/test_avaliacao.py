@@ -33,18 +33,29 @@ def test_sus_exige_dez_respostas_validas():
         aa.pontuar_sus([3] * 9 + [6])
 
 
-@pytest.mark.parametrize("media,faixa", [(10, "pior imaginável"), (30, "ruim"), (45, "média"),
+@pytest.mark.parametrize("media,faixa", [(10, "pior imaginável"), (30, "pobre"), (45, "média"),
                                           (60, "boa"), (80, "excelente"), (90, "melhor imaginável")])
 def test_faixas_da_versao_brasileira(media, faixa):
     assert aa.faixa_sus(media) == faixa
 
 
-def test_ic_bootstrap_contem_a_media_e_e_deterministico():
-    v = [70, 75, 80, 85, 90]
-    ic = aa.ic95_bootstrap(v)
-    assert ic[0] <= sum(v) / 5 <= ic[1]
-    assert ic == aa.ic95_bootstrap(v)
-    assert aa.ic95_bootstrap([70]) is None
+def test_ic_nao_e_calculado_com_5_ou_menos_respondentes():
+    assert aa.intervalo_confianca([70, 75, 80, 85, 90]) is None
+
+
+def test_ic_n_6_a_8_usa_bootstrap_expandido_dentro_de_0_a_100():
+    v = [60, 70, 75, 80, 85, 90, 100]
+    lo, hi, metodo = aa.intervalo_confianca(v)
+    assert "expandido" in metodo
+    assert 0 <= lo <= sum(v) / 7 <= hi <= 100
+    assert (lo, hi, metodo) == aa.intervalo_confianca(v)  # determinístico
+
+
+def test_ic_n_9_ou_mais_usa_t_e_respeita_os_limites():
+    v = [95, 100, 97.5, 100, 92.5, 100, 97.5, 100, 95, 100]
+    lo, hi, metodo = aa.intervalo_confianca(v)
+    assert metodo == "distribuição t"
+    assert hi <= 100 and lo < hi
 
 
 def test_analise_completa_de_csv_sintetico(tmp_path):

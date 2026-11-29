@@ -41,21 +41,49 @@ def pontuar_sus(respostas: list[int]) -> float:
 
 
 def faixa_sus(media: float) -> str:
-    """Faixas da versão brasileira (Lourenço et al., 2022)."""
-    for limite, nome in [(20.5, "pior imaginável"), (38.5, "ruim"), (52.5, "média"),
+    """Faixas da versão brasileira (Lourenço et al., 2022): pior imaginável, pobre, média, boa, excelente, melhor imaginável."""
+    for limite, nome in [(20.5, "pior imaginável"), (38.5, "pobre"), (52.5, "média"),
                          (73.5, "boa"), (85.5, "excelente")]:
         if media <= limite:
             return nome
     return "melhor imaginável"
 
 
-def ic95_bootstrap(valores: list[float], n: int = 5000, semente: int = 7):
-    """Intervalo de confiança de 95% da média por bootstrap (amostras pequenas)."""
-    if len(valores) < 2:
+# Valores críticos t (95%, bilateral) por graus de liberdade.
+_T95 = {5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179,
+        13: 2.160, 14: 2.145, 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093, 20: 2.086,
+        21: 2.080, 22: 2.074, 23: 2.069, 24: 2.064, 25: 2.060, 26: 2.056, 27: 2.052, 28: 2.048,
+        29: 2.045, 30: 2.042}
+
+
+def _t95(gl: int) -> float:
+    return _T95.get(gl, 2.0 if gl > 30 else 3.0)
+
+
+def intervalo_confianca(valores: list[float], n_boot: int = 10000, semente: int = 7):
+    """IC de 95% da média do SUS, escolhido pelo tamanho da amostra.
+
+    Segue as regras de decisão de Clark et al. (2021): com 5 ou menos
+    respondentes nenhum método simples é confiável (não se calcula IC); com 6 a 8,
+    bootstrap percentil expandido (corrige o estreitamento do bootstrap comum em
+    amostras pequenas); com 9 ou mais, IC pela distribuição t. O resultado é
+    limitado ao intervalo possível do SUS (0 a 100).
+    Devolve (inferior, superior, método) ou None.
+    """
+    n = len(valores)
+    if n <= 5:
         return None
+    media = statistics.fmean(valores)
+    if n >= 9:
+        meia = _t95(n - 1) * statistics.stdev(valores) / n ** 0.5
+        return max(0.0, media - meia), min(100.0, media + meia), "distribuição t"
+    nd = statistics.NormalDist()
+    alfa2 = nd.cdf(-((n / (n - 1)) ** 0.5) * _t95(n - 1))
     rng = random.Random(semente)
-    medias = sorted(statistics.fmean(rng.choices(valores, k=len(valores))) for _ in range(n))
-    return medias[int(0.025 * n)], medias[int(0.975 * n) - 1]
+    medias = sorted(statistics.fmean(rng.choices(valores, k=n)) for _ in range(n_boot))
+    lo = medias[max(0, int(alfa2 * n_boot))]
+    hi = medias[min(n_boot - 1, int((1 - alfa2) * n_boot) - 1)]
+    return max(0.0, lo), min(100.0, hi), "bootstrap percentil expandido"
 
 
 def _coluna(cabecalho: list[str], prefixo: str) -> int:
@@ -84,11 +112,12 @@ def analisar(caminho: Path) -> str:
     for linha in dados:
         escores.append(pontuar_sus([int(linha[i]) for i in idx]))
     media = statistics.fmean(escores)
-    ic = ic95_bootstrap(escores)
+    ic = intervalo_confianca(escores)
     out += ["## Usabilidade (SUS)", "",
             f"- Média: **{media:.1f}** (faixa: {faixa_sus(media)}); mediana {statistics.median(escores):.1f}; "
             f"mínimo {min(escores):.1f}; máximo {max(escores):.1f}.",
-            (f"- IC 95% da média (bootstrap): {ic[0]:.1f} a {ic[1]:.1f}." if ic else "- IC não calculável com 1 resposta."),
+            (f"- IC 95% da média ({ic[2]}): {ic[0]:.1f} a {ic[1]:.1f}." if ic else
+             "- IC 95% não calculado: com 5 respostas ou menos nenhum método simples é confiável (Clark et al., 2021). Relate média e valores individuais."),
             f"- Atenção: com n = {n}, os resultados descrevem este grupo e não permitem generalizar.", ""]
 
     # Likert da novidade
