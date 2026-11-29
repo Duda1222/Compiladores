@@ -21,3 +21,8 @@ echo "== Frontend (node:test + jsdom) =="
 cd "$raiz/frontend"
 [ -d node_modules ] || npm install --no-audit --no-fund --silent
 npm test
+
+echo
+echo "== Testes funcionais (Tarefa 5) =="
+cd "$raiz"
+backend/.venv/bin/python scripts/testes_funcionais.py

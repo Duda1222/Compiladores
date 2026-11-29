@@ -1,0 +1,62 @@
+"""Testes do script de análise da avaliação (fórmula do SUS e faixas).
+Os dados abaixo são sintéticos e servem só para testar o cálculo; não são
+resultados de avaliação com pessoas."""
+
+import csv
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("analisar_avaliacao", RAIZ / "scripts" / "analisar_avaliacao.py")
+aa = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(aa)
+
+
+def test_sus_melhor_resposta_possivel_e_100():
+    assert aa.pontuar_sus([5, 1, 5, 1, 5, 1, 5, 1, 5, 1]) == 100
+
+
+def test_sus_pior_resposta_possivel_e_0():
+    assert aa.pontuar_sus([1, 5, 1, 5, 1, 5, 1, 5, 1, 5]) == 0
+
+
+def test_sus_tudo_neutro_e_50():
+    assert aa.pontuar_sus([3] * 10) == 50
+
+
+def test_sus_exige_dez_respostas_validas():
+    with pytest.raises(ValueError):
+        aa.pontuar_sus([3] * 9)
+    with pytest.raises(ValueError):
+        aa.pontuar_sus([3] * 9 + [6])
+
+
+@pytest.mark.parametrize("media,faixa", [(10, "pior imaginável"), (30, "ruim"), (45, "média"),
+                                          (60, "boa"), (80, "excelente"), (90, "melhor imaginável")])
+def test_faixas_da_versao_brasileira(media, faixa):
+    assert aa.faixa_sus(media) == faixa
+
+
+def test_ic_bootstrap_contem_a_media_e_e_deterministico():
+    v = [70, 75, 80, 85, 90]
+    ic = aa.ic95_bootstrap(v)
+    assert ic[0] <= sum(v) / 5 <= ic[1]
+    assert ic == aa.ic95_bootstrap(v)
+    assert aa.ic95_bootstrap([70]) is None
+
+
+def test_analise_completa_de_csv_sintetico(tmp_path):
+    cab = [f"SUS{i}. item" for i in range(1, 11)] + ["N1. a", "N2. b", "N3. c", "N4. d", "T1. x", "A1. o que ajudou", "A2. o que confundiu"]
+    linhas = [[5, 1, 5, 1, 5, 1, 5, 1, 5, 1, 5, 4, 4, 5, "Erro semântico", "ok", ""],
+              [4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 4, 3, 4, "Erro sintático", "", "tabela"]]
+    p = tmp_path / "r.csv"
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(cab)
+        w.writerows(linhas)
+    texto = aa.analisar(p)
+    assert "Respondentes: **2**" in texto
+    assert "Média: **87.5**" in texto
+    assert "1 de 2" in texto
