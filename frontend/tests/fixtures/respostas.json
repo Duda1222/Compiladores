@@ -37,6 +37,20 @@
         "total_erros": 0,
         "total_tokens": 1
       },
+      "semantico": {
+        "avisos": [],
+        "erros": [],
+        "executado": true,
+        "mensagem": "Análise semântica concluída sem erros.",
+        "resumo": {
+          "por_regra": {},
+          "total_avisos": 0,
+          "total_erros": 0,
+          "total_simbolos": 0
+        },
+        "sucesso": true,
+        "tabelaSimbolos": []
+      },
       "sintatico": {
         "ast": {
           "atributos": {},
@@ -196,6 +210,65 @@
         },
         "total_erros": 0,
         "total_tokens": 11
+      },
+      "semantico": {
+        "avisos": [],
+        "erros": [],
+        "executado": true,
+        "mensagem": "Análise semântica concluída sem erros.",
+        "resumo": {
+          "por_regra": {},
+          "total_avisos": 0,
+          "total_erros": 0,
+          "total_simbolos": 2
+        },
+        "sucesso": true,
+        "tabelaSimbolos": [
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                0,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 1,
+            "nome": "a",
+            "sempre_definida": true,
+            "tipo": "decimal",
+            "tipos": [
+              "decimal"
+            ],
+            "usado": true,
+            "usos": 1
+          },
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                1,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 2,
+            "nome": "b",
+            "sempre_definida": true,
+            "tipo": "logico",
+            "tipos": [
+              "logico"
+            ],
+            "usado": false,
+            "usos": 0
+          }
+        ]
       },
       "sintatico": {
         "ast": {
@@ -822,6 +895,21 @@
         "total_erros": 4,
         "total_tokens": 18
       },
+      "semantico": {
+        "avisos": [],
+        "erros": [],
+        "executado": false,
+        "mensagem": "A análise semântica não foi executada porque há erros léxicos. Corrija-os primeiro: sem tokens válidos não há AST, e sem AST não há o que verificar.",
+        "motivo": "lexico",
+        "resumo": {
+          "por_regra": {},
+          "total_avisos": 0,
+          "total_erros": 0,
+          "total_simbolos": 0
+        },
+        "sucesso": false,
+        "tabelaSimbolos": []
+      },
       "sintatico": {
         "ast": null,
         "derivacao": null,
@@ -1062,6 +1150,21 @@
         },
         "total_erros": 0,
         "total_tokens": 12
+      },
+      "semantico": {
+        "avisos": [],
+        "erros": [],
+        "executado": false,
+        "mensagem": "A análise semântica não foi executada porque há erros sintáticos. Corrija-os primeiro: uma AST incompleta geraria diagnósticos sem sentido.",
+        "motivo": "sintatico",
+        "resumo": {
+          "por_regra": {},
+          "total_avisos": 0,
+          "total_erros": 0,
+          "total_simbolos": 0
+        },
+        "sucesso": false,
+        "tabelaSimbolos": []
       },
       "sintatico": {
         "ast": null,
@@ -1339,6 +1442,21 @@
         },
         "total_erros": 0,
         "total_tokens": 21
+      },
+      "semantico": {
+        "avisos": [],
+        "erros": [],
+        "executado": false,
+        "mensagem": "A análise semântica não foi executada porque há erros sintáticos. Corrija-os primeiro: uma AST incompleta geraria diagnósticos sem sentido.",
+        "motivo": "sintatico",
+        "resumo": {
+          "por_regra": {},
+          "total_avisos": 0,
+          "total_erros": 0,
+          "total_simbolos": 0
+        },
+        "sucesso": false,
+        "tabelaSimbolos": []
       },
       "sintatico": {
         "ast": null,
@@ -1785,6 +1903,68 @@
         },
         "total_erros": 0,
         "total_tokens": 37
+      },
+      "semantico": {
+        "avisos": [],
+        "erros": [],
+        "executado": true,
+        "mensagem": "Análise semântica concluída sem erros.",
+        "resumo": {
+          "por_regra": {},
+          "total_avisos": 0,
+          "total_erros": 0,
+          "total_simbolos": 2
+        },
+        "sucesso": true,
+        "tabelaSimbolos": [
+          {
+            "atribuicoes": 1,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                0,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 1,
+            "nome": "x",
+            "sempre_definida": true,
+            "tipo": "inteiro",
+            "tipos": [
+              "inteiro"
+            ],
+            "usado": true,
+            "usos": 3
+          },
+          {
+            "atribuicoes": 2,
+            "coluna": 5,
+            "declaracao": {
+              "caminho": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 3,
+            "nome": "y",
+            "sempre_definida": true,
+            "tipo": "decimal | inteiro",
+            "tipos": [
+              "decimal",
+              "inteiro"
+            ],
+            "usado": false,
+            "usos": 0
+          }
+        ]
       },
       "sintatico": {
         "ast": {
@@ -3067,6 +3247,21 @@
         "total_erros": 1,
         "total_tokens": 11
       },
+      "semantico": {
+        "avisos": [],
+        "erros": [],
+        "executado": false,
+        "mensagem": "A análise semântica não foi executada porque há erros léxicos. Corrija-os primeiro: sem tokens válidos não há AST, e sem AST não há o que verificar.",
+        "motivo": "lexico",
+        "resumo": {
+          "por_regra": {},
+          "total_avisos": 0,
+          "total_erros": 0,
+          "total_simbolos": 0
+        },
+        "sucesso": false,
+        "tabelaSimbolos": []
+      },
       "sintatico": {
         "ast": null,
         "derivacao": null,
@@ -3315,6 +3510,43 @@
         },
         "total_erros": 0,
         "total_tokens": 19
+      },
+      "semantico": {
+        "avisos": [],
+        "erros": [],
+        "executado": true,
+        "mensagem": "Análise semântica concluída sem erros.",
+        "resumo": {
+          "por_regra": {},
+          "total_avisos": 0,
+          "total_erros": 0,
+          "total_simbolos": 1
+        },
+        "sucesso": true,
+        "tabelaSimbolos": [
+          {
+            "atribuicoes": 2,
+            "coluna": 1,
+            "declaracao": {
+              "caminho": [
+                0,
+                0
+              ],
+              "tipo": "Identificador"
+            },
+            "escopo": "global",
+            "inicializado": true,
+            "linha": 1,
+            "nome": "x",
+            "sempre_definida": true,
+            "tipo": "inteiro",
+            "tipos": [
+              "inteiro"
+            ],
+            "usado": true,
+            "usos": 2
+          }
+        ]
       },
       "sintatico": {
         "ast": {

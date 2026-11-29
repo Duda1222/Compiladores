@@ -1,7 +1,7 @@
 """Casos de teste documentados em docs/casos-de-teste.md (CT-01 a CT-18).
 
 Cada caso segue o modelo: ID, categoria, entrada, resultado esperado.
-Os casos semânticos (CT-S01, CT-S02) ficam pendentes até a Etapa 5.
+Os casos semânticos (CT-S01, CT-S02) foram ativados na Etapa 5.
 """
 
 import pytest
@@ -90,11 +90,17 @@ def test_ct16_codigo_vazio(cliente):
     assert status == 422
 
 
-@pytest.mark.skip(reason="CT-S01: análise semântica é a Etapa 5 (variável não definida)")
 def test_ct_s01_variavel_nao_definida(cliente):
-    ...
+    """Etapa 5: x = y + 1 é sintaticamente válido; o erro é semântico."""
+    status, j = analisar(cliente, "x = y + 1\n")
+    assert status == 200
+    assert j["sintatico"]["sucesso"] is True
+    assert j["semantico"]["erros"][0]["regra"] == "IDENTIFICADOR_NAO_DEFINIDO"
 
 
-@pytest.mark.skip(reason="CT-S02: análise semântica é a Etapa 5 (divisão por zero)")
 def test_ct_s02_divisao_por_zero(cliente):
-    ...
+    """Etapa 5: x = 10 / 0 é sintaticamente válido; o erro é semântico."""
+    status, j = analisar(cliente, "x = 10 / 0\n")
+    assert status == 200
+    assert j["sintatico"]["sucesso"] is True
+    assert j["semantico"]["erros"][0]["regra"] == "DIVISAO_POR_ZERO"

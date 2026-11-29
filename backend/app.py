@@ -7,10 +7,13 @@ Endpoints:
   POST /api/cascata   -> recebe duas versões do código e descreve, fase a fase,
                          como a alteração se propagou (Impacto em Cascata)
 
-Fluxo: entrada -> validação -> scanner (Etapa 3) -> parser (Etapa 4) -> resposta.
+Fluxo: entrada -> validação -> scanner (Etapa 3) -> parser (Etapa 4) ->
+analisador semântico (Etapa 5) -> resposta.
 Se o scanner encontrar erros léxicos, o parser NÃO é executado (decisão
 documentada em docs/sintatico.md): a resposta traz "sintatico.executado": false.
-A análise semântica será a Etapa 5.
+Do mesmo modo, com erro léxico ou sintático a análise semântica NÃO é
+executada (docs/semantica.md): a resposta traz "semantico.executado": false,
+e os erros das fases anteriores continuam sendo devolvidos.
 """
 
 import logging
@@ -20,6 +23,12 @@ from werkzeug.exceptions import HTTPException
 
 from cascata import analisar_cascata
 from scanner import analisar_lexico
+from semantico import (
+    MSG_NAO_EXECUTADO_LEXICO,
+    MSG_NAO_EXECUTADO_SINTATICO,
+    analisar_semantico,
+    resultado_semantico_nao_executado,
+)
 from sintatico import analisar_sintatico, resultado_nao_executado
 from validacao import validar_corpo, validar_corpo_cascata
 
@@ -62,11 +71,12 @@ def analisar():
         mensagem = f"Análise léxica concluída com {lexico.total_erros} erros léxicos."
 
     sintatico = _executar_parser(lexico)
+    semantico = _executar_semantico(lexico, sintatico)
 
     # Um programa com erros é uma resposta válida (HTTP 200): o pedido foi
     # processado e os campos "sucesso" dizem o que passou. Os campos planos da
     # Etapa 3 (sucesso, tokens, erros, avisos, resumo) foram mantidos; "lexico"
-    # e "sintatico" são o contrato da Etapa 4.
+    # e "sintatico" são o contrato da Etapa 4 e "semantico" o da Etapa 5.
     return jsonify(
         recebido=True,
         mensagem=mensagem,
@@ -80,6 +90,7 @@ def analisar():
             "resumo": resposta["resumo"],
         },
         sintatico=sintatico,
+        semantico=semantico,
         **resposta,
     )
 
@@ -113,6 +124,15 @@ def _executar_parser(lexico) -> dict:
     else:
         d["mensagem"] = f"Análise sintática concluída com {n} erros sintáticos."
     return d
+
+
+def _executar_semantico(lexico, sintatico) -> dict:
+    """Roda o analisador semântico somente se a AST existe e está completa."""
+    if not lexico.sucesso:
+        return resultado_semantico_nao_executado("lexico", MSG_NAO_EXECUTADO_LEXICO)
+    if not sintatico["sucesso"]:
+        return resultado_semantico_nao_executado("sintatico", MSG_NAO_EXECUTADO_SINTATICO)
+    return analisar_semantico(sintatico["ast"])
 
 
 @app.errorhandler(HTTPException)
