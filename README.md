@@ -15,7 +15,7 @@ Etapa 3: [passo a passo](docs/img/interface-passo-a-passo.png) · [erros léxico
 
 Oferecer uma "porta de entrada" para o compilador educacional: o estudante escreve ou escolhe um programa, solicita a análise e **vê como o scanner (analisador léxico) o transforma em tokens**, com categorias, lexemas e posições (linha e coluna), destaque colorido, explicação passo a passo e erros léxicos didáticos.
 
-**Estado atual:** a Etapa 4 acrescenta a **análise sintática** (parser) e a **AST** ao scanner da Etapa 3. O parser confere a estrutura do programa (`x = = 3 +` é rejeitado, com linha, coluna e explicação), constrói a AST e a interface a exibe como árvore. **A análise semântica (Etapa 5) ainda não foi implementada**: o parser aceita `y = x + 1` mesmo que `x` nunca tenha sido definido.
+**Estado atual:** a Etapa 4 acrescenta a **análise sintática** (parser) e a **AST** ao scanner da Etapa 3. O parser confere a estrutura do programa (`x = = 3 +` é rejeitado, com linha, coluna e explicação), constrói a AST e a interface a exibe como árvore. Na Etapa 5 entra a **análise semântica**: `y = x + 1` com `x` nunca definido passa no parser, mas é apontado como erro semântico, com tabela de símbolos, explicação, sugestão e ligação com o nó da AST. Detalhes em [docs/semantica.md](docs/semantica.md).
 
 Fluxo: ![Fluxo do compilador](docs/img/fluxo-compilador.png)
 
@@ -86,7 +86,7 @@ A comparação completa (11 ferramentas, 14 critérios, com a página ou seção
 | Erros léxicos em português, com linha, coluna e motivo, que não interrompem a análise | Há retorno de erros em outras ferramentas; aqui é em texto didático, e não só cor |
 | Documentação do escopo léxico, da gramática e da AST, tutorial inicial e registro de testes no repositório | **Não foi comparado** na matriz, então não se afirma diferença |
 
-**Importante:** "não aparece nas fontes lidas" não prova que não exista. A matriz usa só as informações dos artigos. Também **não há**, neste software, análise semântica (Etapa 5), geração de código, avaliação com estudantes nem medida de aprendizagem. A análise sintática e a AST (Etapa 4) usam uma abordagem clássica (descendente recursivo) e **não se reivindica novidade** nelas; o que se pode afirmar é que a AST foi verificada contra a do módulo `ast` do Python (ver [`docs/testes.md`](docs/testes.md)). Não se afirma que o software seja superior aos existentes.
+**Importante:** "não aparece nas fontes lidas" não prova que não exista. A matriz usa só as informações dos artigos. Também **não há**, neste software, geração de código, avaliação com estudantes nem medida de aprendizagem. A análise sintática e a AST (Etapa 4) usam uma abordagem clássica (descendente recursivo) e **não se reivindica novidade** nelas; o que se pode afirmar é que a AST foi verificada contra a do módulo `ast` do Python (ver [`docs/testes.md`](docs/testes.md)). Não se afirma que o software seja superior aos existentes.
 
 ## Tecnologias
 
@@ -109,6 +109,7 @@ A comparação completa (11 ferramentas, 14 critérios, com a página ou seção
 │   ├── scanner.py            # analisador léxico (Etapa 3)
 │   ├── sintatico.py          # analisador sintático / parser (Etapa 4)
 │   ├── arvore.py             # nós e formato da AST (Etapa 4)
+│   ├── semantico.py          # análise semântica e tabela de símbolos (Etapa 5)
 │   ├── cascata.py            # comparação de duas execuções (Impacto em Cascata)
 │   ├── tests/                # testes do scanner, dos endpoints e das validações (pytest)
 │   ├── requirements.txt
@@ -139,6 +140,7 @@ A comparação completa (11 ferramentas, 14 critérios, com a página ou seção
 │   ├── escopo-lexico.md      # tabela completa do escopo léxico
 │   ├── gramatica.md          # gramática EBNF, precedência, FIRST/FOLLOW (Etapa 4)
 │   ├── ast.md                # tipos de nó e formato JSON da AST (Etapa 4)
+│   ├── semantica.md          # escopo, regras, tabela de símbolos, contrato (Etapa 5)
 │   ├── sintatico.md          # estratégia do parser, erros, decisões, fluxograma (Etapa 4)
 │   ├── cascata.md            # Impacto em Cascata: identidade estável, barreira, contrato
 │   ├── fluxo.mmd             # fluxograma em Mermaid (fonte)
@@ -409,11 +411,11 @@ docker compose up --build -d
 
 **Resultados relevantes** (detalhes, falhas corrigidas e pendências em [`docs/testes.md`](docs/testes.md); executados em cópia limpa do repositório):
 
-- backend: **698** testes aprovados, 0 reprovados, 2 ignorados (398 do parser/AST, 30 do Impacto em Cascata, 21 do endpoint com análise sintática, 126 do scanner, 42 de verificação cruzada com o `tokenize`, 40 do endpoint da Etapa 3, 22 de validação, 1 de fixtures, 18 dos casos de teste documentados em [`docs/casos-de-teste.md`](docs/casos-de-teste.md); os 2 ignorados são casos semânticos da Etapa 5);
+- backend: **730** testes aprovados, 0 reprovados, 0 ignorados (inclui os testes da análise semântica: regras, endpoints e os casos CT-S01 e CT-S02, antes ignorados);
 - a AST foi comparada com a do módulo `ast` do Python: estrutura em **200** programas aleatórios e posições (início e fim de cada nó) em **100**;
-- frontend: **184** aprovados, 0 reprovados (20 de integração ignorados sem `BACKEND_URL`), dos quais 23 do Impacto em Cascata;
-- integração frontend ↔ backend real: **204** aprovados, 0 reprovados;
-- regressão das Etapas 1 a 3: todos os testes anteriores continuam passando, **sem alterá-los**;
+- frontend: **210** aprovados, 0 reprovados (23 de integração ignorados sem `BACKEND_URL`), dos quais 29 do Impacto em Cascata e 11 da interface semântica;
+- integração frontend ↔ backend real: **233** aprovados, 0 reprovados, 0 ignorados;
+- regressão das Etapas 1 a 4: todos os testes anteriores continuam passando, **sem alterá-los**;
 - smoke test: **43** verificações — as 33 anteriores (página inicial, arquivos estáticos, `/api/health`, `/api/hello`, scanner, parser e entradas inválidas), aprovadas em clone limpo em 18/11/2026, mais 10 do Impacto em Cascata (três arquivos estáticos e sete do contrato de `/api/cascata`), que foram executadas e aprovadas contra o backend real. **Ressalva:** o ambiente de desenvolvimento não tem acesso ao Docker Hub, então o frontend foi servido por um equivalente ao `frontend/nginx.conf` em vez do contêiner Nginx; o `docker compose up --build` continua pendente de uma execução em máquina com Docker Hub liberado (na Etapa 3 isso foi feito com Docker real: 24/24).
 
 ## Solução de problemas
@@ -424,7 +426,7 @@ docker compose up --build -d
 
 ## Limitações conhecidas
 
-- **Sem análise semântica** (Etapa 5): variáveis usadas sem atribuição, tipos e divisão por zero **não** são verificados.
+- **Semântica limitada ao subconjunto** (Etapa 5): sem funções, strings em expressões nem declarações, as regras são as 7 listadas em [docs/semantica.md](docs/semantica.md); a divisão por zero só é detectada quando o divisor é uma constante (`x = 0` seguido de `10 / x` não é detectado).
 - Se há **erro léxico**, o parser não roda: um programa com erro léxico e sintático mostra só o léxico até ser corrigido.
 - A recuperação de erros é simples (modo pânico por linha): depois de um erro, o resto da linha é descartado, então um segundo erro na mesma linha só aparece após corrigir o primeiro. Limite de 20 erros listados.
 - Uma comparação por expressão (`a < b < c` é rejeitado) e sem `and`/`or`/`not`, `elif`, `for`, funções, listas, strings, `%`, `//`, `**`, `+=`, atribuição encadeada. Não existem os nós `Funcao`, `ChamadaFuncao` e `Retorno`.
@@ -438,4 +440,4 @@ docker compose up --build -d
 
 ## Próximas etapas
 
-**Etapa 5:** análise semântica sobre a AST desta etapa (tabela de símbolos, variáveis definidas antes do uso, tipos numéricos inteiro × decimal, divisão por zero constante), encaixada no fluxo após o parser (ver o fluxograma acima).
+**Etapa 6 (se houver):** geração de código ou interpretação sobre a AST validada pela análise semântica. A fase semântica dentro do Impacto em Cascata (diferença de tabela de símbolos e diagnósticos antes/depois) ainda não foi feita.

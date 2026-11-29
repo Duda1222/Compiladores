@@ -22,7 +22,7 @@ Modelo de cada caso: **ID**, **categoria**, **entrada**, **resultado esperado**.
 | CT-16 | Limite | código vazio | HTTP 422 |
 | CT-17 | Combinado | `x = 1 @` / `y = (` | só o erro léxico aparece (o parser não roda) |
 | CT-18 | Limite | 26 `(` + `1` + 26 `)` | 1 erro sintático: parênteses aninhados demais (limite 25) |
-| CT-S01 | Semântico | `x = y + 1↵` | **pendente (Etapa 5)**: hoje é aceito sem avisos |
-| CT-S02 | Semântico | `x = 10 / 0↵` | **pendente (Etapa 5)**: hoje é aceito sem avisos |
+| CT-S01 | Semântico | `x = y + 1↵` | sintaxe ok; 1 erro semântico `IDENTIFICADOR_NAO_DEFINIDO` (1:5) |
+| CT-S02 | Semântico | `x = 10 / 0↵` | sintaxe ok; 1 erro semântico `DIVISAO_POR_ZERO` (1:10) |
 
-CT-S01 e CT-S02 estão marcados como `skip` nos testes: documentam a lacuna conhecida, não um comportamento esperado agora.
+CT-S01 e CT-S02 estavam pendentes na Etapa 4 e foram ativados na Etapa 5 (ver [`semantica.md`](semantica.md)).
