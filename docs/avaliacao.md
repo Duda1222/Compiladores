@@ -1,6 +1,6 @@
 # Avaliação do software (Tarefa 5)
 
-Protocolo, método, literatura e limitações. O PDF entregue na tarefa tem o mesmo conteúdo. Resultados do formulário com colegas: **pendentes de aplicação** (ver item 7.2); resultados dos testes funcionais: `resultados-testes-funcionais.md`.
+Protocolo, método, literatura e limitações. O PDF entregue na tarefa tem o mesmo conteúdo. Resultados do formulário com colegas: **ainda sem respostas suficientes** (ver item 7.2); resultados dos testes funcionais: `resultados-testes-funcionais.md`.
 
 
 ### 1. Contexto
@@ -74,10 +74,13 @@ O formulário é **curto de propósito** (5 perguntas, cerca de 2 minutos), para
 ## 7.1 Já medido: testes funcionais
 25 de 25 casos aprovados (item 5). Nenhuma falha foi encontrada nesta bateria; isso é um fato observado sobre estes casos.
 
-## 7.2 Formulário com colegas: **pendente de aplicação**
-**Os resultados do formulário ainda não existem**: dependem de colegas reais responderem. Quando as respostas chegarem, o comando `python scripts/analisar_avaliacao.py respostas.csv` gera automaticamente: escore SUS médio, mediana, mínimo, máximo e intervalo de confiança de 95% escolhido pelo número de respondentes conforme [1] (sem intervalo se houver 5 respostas ou menos); faixa segundo [2]; mediana, média e percentual de concordância (4 ou 5) de N1 e N2; acertos em T2 e T3; e as respostas abertas. As fórmulas foram testadas (SUS de 100, 0 e 50 em casos-limite).
+## 7.2 Formulário com colegas: respostas ainda insuficientes
 
-**Modelo de análise (preencher após a coleta), separando três coisas:**
+O formulário foi criado e preparado para aplicação, mas **até a data deste documento (30/11/2026) ainda não houve respostas suficientes para analisar**. Por isso este documento **não apresenta escore SUS, médias nem percentuais**: com tão poucas respostas (ou nenhuma), qualquer número descreveria uma ou duas pessoas e poderia induzir a conclusões que os dados não sustentam. A literatura consultada reforça a cautela: [4] também teve só 5 respondentes e optou por não apresentar resultados, e [1] mostra que com 5 respostas ou menos nenhum método simples dá um intervalo de confiança confiável.
+
+**Como a análise será feita quando as respostas chegarem.** O comando `python scripts/analisar_avaliacao.py respostas.csv` gera automaticamente: escore SUS médio, mediana, mínimo e máximo; intervalo de confiança de 95% escolhido pelo número de respondentes conforme [1] (sem intervalo se houver 5 respostas ou menos); faixa segundo [2]; mediana, média e percentual de concordância (4 ou 5) de N1 e N2; acertos em T2 e T3; e as respostas abertas. As fórmulas já foram testadas com casos-limite (SUS de 100, 0 e 50) e com um arquivo de dados sintéticos, que serve só para testar o cálculo e não é resultado de avaliação.
+
+**Modelo de análise (a preencher quando houver respostas), separando três coisas:**
 
 | Tipo | O que entra | Exemplo de redação |
 | --- | --- | --- |
