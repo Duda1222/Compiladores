@@ -1,21 +1,16 @@
-# Formulário de avaliação (texto completo)
+# Formulário de avaliação (versão curta)
 
-Versão legível do formulário anônimo. Para criar o Google Forms automaticamente, use `docs/formulario/criar_formulario.gs` (instruções no próprio arquivo). Não há campo de nome nem de e-mail.
+Formulário anônimo de 5 perguntas, cerca de 2 minutos, sem login. Para criar ou atualizar o Google Forms, use `docs/formulario/criar_formulario.gs`. O consentimento fica no texto de abertura ("ao responder, você concorda em participar"); não há campo de nome nem de e-mail.
 
-**Consentimento (obrigatório):** participação voluntária e anônima, sem dados pessoais, desistência a qualquer momento, uso apenas acadêmico e agrupado.
+| # | Pergunta | Tipo | Gabarito |
+| --- | --- | --- | --- |
+| T2 | Digitar `x = y + 1`, clicar em "Ver este nó na árvore" e dizer qual nó ficou destacado | múltipla escolha | Identificador y |
+| T3 | No Impacto em Cascata, trocar `x + 1` por `x + 2` e dizer qual nó mudou no painel "Antes e depois" | múltipla escolha | Numero (de 1 para 2) |
+| N1, N2 | N1: "Consegui dizer qual parte da árvore corresponde ao erro semântico." N2: "O painel 'Antes e depois' me ajudou a ver o que mudou na árvore." | grade, 1 a 5 | |
+| SUS1 a SUS10 | Escala SUS em português do Brasil (Lourenço, Carmona e Lopes, 2022, Tabela 1) | grade, 1 a 5 | |
+| A1 | Algo que ajudou, confundiu ou faltou? | texto, opcional | |
 
-**Perfil:** P1 (ponto do curso: ainda não cursei / cursando / já cursei / outro); P2 (uso de Python: nunca / algumas vezes / frequência).
-
-**Tarefas observáveis (múltipla escolha, com gabarito):**
-
-| ID | Tarefa | Resposta correta |
-| --- | --- | --- |
-| T1 | Digitar `x = y + 1` e dizer que tipo de erro foi apontado | Erro semântico |
-| T2 | Clicar em "Ver este nó na árvore" e dizer qual nó ficou destacado | Identificador y |
-| T3 | No Impacto em Cascata, trocar `x + 1` por `x + 2` e dizer qual nó mudou no painel "Antes e depois" | Numero (de 1 para 2) |
-
-**SUS em português do Brasil (itens 1 a 10, escala de 1 a 5):** versão de Lourenço, Carmona e Lopes (2022), conforme a Tabela 1 do artigo.
-
+**SUS (itens 1 a 10):**
 1. Eu acho que gostaria de usar esse sistema frequentemente.
 2. Eu achei esse sistema desnecessariamente complexo.
 3. Eu achei esse sistema fácil de usar.
@@ -27,13 +22,8 @@ Versão legível do formulário anônimo. Para criar o Google Forms automaticame
 9. Eu me senti muito seguro usando o sistema.
 10. Eu precisei aprender muitas coisas antes que pudesse utilizar esse sistema.
 
-**Perguntas sobre a novidade (1 a 5, "discordo totalmente" a "concordo totalmente"):**
+**Pergunta de avaliação da novidade:** N1 (confrontada com T2) e N2 (confrontada com T3).
 
-- **N1 (pergunta de avaliação principal):** Consegui dizer qual parte da árvore corresponde ao erro semântico mostrado.
-- N2: O painel "Antes e depois" me ajudou a ver o que mudou na árvore ao editar o código.
-- N3: A explicação "Como corrigir" me ajudou a entender o erro semântico.
-- N4: As mensagens deixam claro se o erro é léxico, sintático ou semântico.
+**O que foi cortado e por quê:** perfil do respondente, a tarefa T1, as perguntas N3 e N4 e um dos campos abertos, para o formulário caber em cerca de 2 minutos. Consequência: não dá para comparar por experiência prévia (limitação registrada em `avaliacao.md`).
 
-**Abertas (opcionais):** A1 (o que mais ajudou) e A2 (o que confundiu, faltou ou poderia melhorar).
-
-Depois de coletar, exporte as respostas em CSV (Respostas > ícone da planilha > Arquivo > Baixar > .csv) e rode `python scripts/analisar_avaliacao.py respostas.csv`. O script procura as colunas pelo começo do título (SUS1 a SUS10, N1 a N4, T1 a T3, A1, A2), corrige T1 a T3 pelo gabarito acima e calcula o escore SUS, medianas, médias e percentuais.
+**Depois de coletar:** Respostas > ícone da planilha > Baixar .csv, e `python scripts/analisar_avaliacao.py respostas.csv`. O script lê as colunas de grade no formato do Forms (`Título [SUS1. ...]`), corrige T2 e T3 pelo gabarito e calcula SUS, medianas e acertos.

@@ -20,12 +20,11 @@ SUS_ITENS = [f"SUS{i}" for i in range(1, 11)]
 LIKERT = {
     "N1": "Consegui dizer qual parte da árvore corresponde ao erro semântico",
     "N2": "O painel 'Antes e depois' me ajudou a ver o que mudou na árvore",
-    "N3": "A explicação 'Como corrigir' me ajudou a entender o erro",
-    "N4": "As mensagens deixam claro se o erro é léxico, sintático ou semântico",
+    "N3": "A explicação 'Como corrigir' me ajudou a entender o erro (versão longa do formulário)",
+    "N4": "As mensagens deixam claro se o erro é léxico, sintático ou semântico (versão longa)",
 }
 # Gabarito das tarefas de múltipla escolha (texto exato da opção do formulário).
 GABARITO = {
-    "T1": "Erro semântico",
     "T2": "Identificador y",
     "T3": "Numero (de 1 para 2)",
 }
@@ -87,8 +86,11 @@ def intervalo_confianca(valores: list[float], n_boot: int = 10000, semente: int 
 
 
 def _coluna(cabecalho: list[str], prefixo: str) -> int:
+    """Acha a coluna pelo começo do título (pergunta simples) ou pela linha de
+    uma grade, que o Forms exporta como 'Título da grade [SUS1. texto]'."""
     for i, c in enumerate(cabecalho):
-        if c.strip().startswith(prefixo):
+        c = c.strip()
+        if c.startswith(prefixo + ".") or c.startswith(prefixo + " ") or f"[{prefixo}." in c:
             return i
     raise KeyError(f"coluna não encontrada: {prefixo}")
 
@@ -124,7 +126,10 @@ def analisar(caminho: Path) -> str:
     out += ["## Pergunta da novidade e itens complementares (1 a 5)", "",
             "| Item | n | Mediana | Média | % que concorda (4 ou 5) |", "| --- | --- | --- | --- | --- |"]
     for chave, texto in LIKERT.items():
-        i = _coluna(cab, chave)
+        try:
+            i = _coluna(cab, chave)
+        except KeyError:
+            continue
         v = [int(l[i]) for l in dados if l[i].strip()]
         if v:
             conc = 100 * sum(1 for x in v if x >= 4) / len(v)
@@ -142,7 +147,7 @@ def analisar(caminho: Path) -> str:
         out.append(f"| {t} | {ac} de {len(v)} | {100 * ac / len(v):.0f}% |")
 
     # Abertas
-    for chave, titulo in [("A1", "O que mais ajudou"), ("A2", "O que confundiu ou faltou")]:
+    for chave, titulo in [("A1", "Comentários"), ("A2", "O que confundiu ou faltou")]:
         try:
             i = _coluna(cab, chave)
         except KeyError:

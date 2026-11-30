@@ -30,9 +30,9 @@ O método é **misto e leve**, combinando quatro instrumentos, cada um responden
 | Instrumento | Pergunta que responde | Por que este |
 | --- | --- | --- |
 | Testes funcionais estruturados (25 casos) | O software faz o que promete com entradas válidas e inválidas? | Verifica corretude sem depender de pessoas; roda de novo a cada mudança. |
-| Tarefas observáveis T1 a T3 (acerto/erro) | O aluno consegue *fazer* algo com a novidade? | Hundhausen et al. [3]: o uso ativo prevê melhor o efeito do que a opinião. |
+| Tarefas observáveis T2 e T3 (acerto/erro) | O aluno consegue *fazer* algo com a novidade? | Hundhausen et al. [3]: o uso ativo prevê melhor o efeito do que a opinião. |
 | SUS em português (10 itens) | A interface é percebida como usável? | Lourenço et al. [2]: versão brasileira adaptada e com confiabilidade aceitável (alfa de Cronbach de 0,76). Clark et al. [1]: como relatar o escore com poucas respostas. |
-| Perguntas Likert N1 a N4 e abertas A1 e A2 | A novidade foi percebida como útil? O que confundiu? | Mede a hipótese da novidade e capta o que a escala não prevê. |
+| Perguntas Likert N1 e N2 e um campo aberto (A1) | A novidade foi percebida como útil? O que confundiu? | Mede a hipótese da novidade e capta o que a escala não prevê. |
 
 **Por que não pré e pós-teste:** exigiria uma turma, um conteúdo de prova e um intervalo de tempo que o prazo não permite, e [3] alerta que o pré-teste pode ensinar parte do conteúdo. **Por que não avaliação heurística nem *think-aloud*:** pedem avaliadores treinados ou sessões individuais; ficam como trabalho futuro.
 
@@ -41,7 +41,7 @@ O método é **misto e leve**, combinando quatro instrumentos, cada um responden
 **Novidade:** o erro semântico aponta o nó da árvore que o aluno acabou de ver, e o painel mostra a árvore **antes e depois** de uma edição.
 
 **Pergunta principal (N1, escala de 1 a 5):** "Consegui dizer qual parte da árvore corresponde ao erro semântico mostrado."
-**Complementares:** N2 ("O painel 'Antes e depois' me ajudou a ver o que mudou na árvore"), N3 (utilidade do "Como corrigir") e N4 (clareza entre erro léxico, sintático e semântico). Cada uma é confrontada com a tarefa correspondente: **N1 com T2** e **N2 com T3**. Se a pessoa diz que conseguiu (N1 alto) mas errou T2, essa diferença é um achado, não um erro de coleta.
+**Complementar:** N2 ("O painel 'Antes e depois' me ajudou a ver o que mudou na árvore"). Cada pergunta é confrontada com a tarefa correspondente: **N1 com T2** e **N2 com T3**. Se a pessoa diz que conseguiu (N1 alto) mas errou T2, essa diferença é um achado, não um erro de coleta.
 
 **Hipótese (não resultado):** a maioria dos participantes acerta T2 e T3 e concorda (4 ou 5) com N1 e N2. A hipótese pode ser refutada.
 
@@ -63,7 +63,7 @@ Além disso, a suíte automatizada do projeto roda 730 testes de backend e 233 d
 
 ## 6. Formulário com colegas
 
-O formulário é anônimo (sem nome nem e-mail), com termo de consentimento, perfil mínimo (P1, P2), as três tarefas, a SUS em português, N1 a N4 e dois campos abertos. O texto completo está em `docs/formulario-avaliacao.md` e o arquivo `docs/formulario/criar_formulario.gs` cria o Google Forms com um clique no Google Apps Script.
+O formulário é **curto de propósito** (5 perguntas, cerca de 2 minutos), para que colegas realmente respondam: duas tarefas de múltipla escolha (T2 e T3), uma grade com N1 e N2, uma grade com os 10 itens da SUS em português e um comentário opcional. É anônimo (sem nome, e-mail nem login), e o consentimento está no texto de abertura ("ao responder, você concorda em participar"). Ficaram de fora o perfil do respondente (curso e experiência) e as perguntas N3 e N4 da versão longa, e isso é uma limitação (item 8): não dá para comparar quem já cursou Compiladores com quem não cursou. O texto completo está em `docs/formulario-avaliacao.md` e o arquivo `docs/formulario/criar_formulario.gs` cria o Google Forms com um clique no Google Apps Script.
 
 **Privacidade:** nenhum dado pessoal é pedido; a participação é voluntária e pode ser interrompida; as respostas são tratadas de forma agrupada e usadas apenas no trabalho.
 
@@ -75,7 +75,7 @@ O formulário é anônimo (sem nome nem e-mail), com termo de consentimento, per
 25 de 25 casos aprovados (item 5). Nenhuma falha foi encontrada nesta bateria; isso é um fato observado sobre estes casos.
 
 ## 7.2 Formulário com colegas: **pendente de aplicação**
-**Os resultados do formulário ainda não existem**: dependem de colegas reais responderem. Quando as respostas chegarem, o comando `python scripts/analisar_avaliacao.py respostas.csv` gera automaticamente: escore SUS médio, mediana, mínimo, máximo e intervalo de confiança de 95% escolhido pelo número de respondentes conforme [1] (sem intervalo se houver 5 respostas ou menos); faixa segundo [2]; mediana, média e percentual de concordância (4 ou 5) de N1 a N4; acertos em T1 a T3; e as respostas abertas. As fórmulas foram testadas (SUS de 100, 0 e 50 em casos-limite).
+**Os resultados do formulário ainda não existem**: dependem de colegas reais responderem. Quando as respostas chegarem, o comando `python scripts/analisar_avaliacao.py respostas.csv` gera automaticamente: escore SUS médio, mediana, mínimo, máximo e intervalo de confiança de 95% escolhido pelo número de respondentes conforme [1] (sem intervalo se houver 5 respostas ou menos); faixa segundo [2]; mediana, média e percentual de concordância (4 ou 5) de N1 e N2; acertos em T2 e T3; e as respostas abertas. As fórmulas foram testadas (SUS de 100, 0 e 50 em casos-limite).
 
 **Modelo de análise (preencher após a coleta), separando três coisas:**
 
@@ -91,9 +91,10 @@ O formulário é anônimo (sem nome nem e-mail), com termo de consentimento, per
 - **Viés de gentileza:** colegas tendem a avaliar bem o trabalho de quem conhecem. Mitigação: anonimato, tarefas com gabarito (que não dependem de gentileza) e comparar a nota com os acertos.
 - **Validade interna:** sem grupo de controle nem pré-teste; **não é possível afirmar que o software melhora a aprendizagem**, apenas descrever usabilidade percebida e capacidade de realizar tarefas.
 - **Intervalo de confiança frágil:** com 5 respondentes ou menos o script não calcula intervalo, porque [1] mostra que nenhum método simples é confiável; com 6 a 8 o intervalo é largo.
-- **Validade de construto:** a SUS mede usabilidade, não compreensão do conteúdo; N1 a N4 são itens criados por nós e **não validados**.
+- **Validade de construto:** a SUS mede usabilidade, não compreensão do conteúdo; N1 e N2 são itens criados por nós e **não validados**.
 - **Ambiente:** cada pessoa usa seu navegador e tela; não há controle de ruído.
-- **Tarefas curtas e fechadas:** T1 a T3 usam exemplos escolhidos pela autora e múltipla escolha; um acerto pode ser palpite (25% a 33% de chance).
+- **Tarefas curtas e fechadas:** T2 e T3 usam exemplos escolhidos pela autora e múltipla escolha; um acerto pode ser palpite (25% a 33% de chance).
+- **Sem perfil do respondente:** o formulário curto não pergunta se a pessoa já cursou Compiladores; não dá para separar resultados por experiência.
 - **Autoavaliação dos testes funcionais:** os casos foram escritos pela mesma pessoa que implementou o software.
 - **Conclusão de novidade limitada:** nas fontes lidas não apareceu uma ferramenta que una diagnóstico semântico ligado ao nó da AST e comparação antes/depois da árvore; isso é uma hipótese, não prova de ineditismo.
 
@@ -102,7 +103,7 @@ O formulário é anônimo (sem nome nem e-mail), com termo de consentimento, per
 1. **Preparar:** confirmar que o software está no ar (link) e que os 25 testes funcionais passam (`python scripts/testes_funcionais.py`).
 2. **Criar o formulário:** rodar `criar_formulario.gs` e colar o link do software na descrição.
 3. **Recrutar** de 8 a 15 colegas por mais de um canal, explicando que é voluntário e anônimo.
-4. **Aplicar:** cada pessoa abre o software em uma aba e o formulário em outra e responde em 10 a 12 minutos, sem ajuda da autora (se perguntarem algo, anotar a dúvida como achado, sem explicar).
+4. **Aplicar:** cada pessoa abre o software em uma aba e o formulário em outra e responde em cerca de 2 minutos, sem ajuda da autora (se perguntarem algo, anotar a dúvida como achado, sem explicar).
 5. **Exportar** o CSV e rodar `python scripts/analisar_avaliacao.py`.
 6. **Analisar** separando fato, percepção e interpretação (item 7.2) e registrar as respostas abertas sem retocá-las.
 7. **Relatar** os limites do item 8 junto de cada conclusão. Se houver menos de 5 respostas, dizer isso explicitamente (como em [4]) em vez de omitir.

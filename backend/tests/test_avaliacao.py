@@ -58,10 +58,14 @@ def test_ic_n_9_ou_mais_usa_t_e_respeita_os_limites():
     assert hi <= 100 and lo < hi
 
 
-def test_analise_completa_de_csv_sintetico(tmp_path):
-    cab = [f"SUS{i}. item" for i in range(1, 11)] + ["N1. a", "N2. b", "N3. c", "N4. d", "T1. x", "A1. o que ajudou", "A2. o que confundiu"]
-    linhas = [[5, 1, 5, 1, 5, 1, 5, 1, 5, 1, 5, 4, 4, 5, "Erro semântico", "ok", ""],
-              [4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 4, 3, 4, "Erro sintático", "", "tabela"]]
+def test_analise_completa_de_csv_sintetico_no_formato_de_grade(tmp_path):
+    """Cabeçalho no formato que o Google Forms exporta para grades."""
+    cab = ["T2. Digite x = y + 1 ...", "T3. No Impacto em Cascata ..."]
+    cab += [f"Sobre as novidades (1 = ...) [N{i}. texto]" for i in (1, 2)]
+    cab += [f"Usabilidade (1 = ...) [SUS{i}. texto]" for i in range(1, 11)]
+    cab += ["A1. Algo que ajudou?"]
+    linhas = [["Identificador y", "Numero (de 1 para 2)", 5, 4] + [5, 1, 5, 1, 5, 1, 5, 1, 5, 1] + ["ok"],
+              ["Programa", "Numero (de 1 para 2)", 4, 3] + [4, 2, 4, 2, 4, 2, 4, 2, 4, 2] + [""]]
     p = tmp_path / "r.csv"
     with open(p, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -70,4 +74,13 @@ def test_analise_completa_de_csv_sintetico(tmp_path):
     texto = aa.analisar(p)
     assert "Respondentes: **2**" in texto
     assert "Média: **87.5**" in texto
-    assert "1 de 2" in texto
+    assert "| T2 | 1 de 2 | 50% |" in texto
+    assert "| T3 | 2 de 2 | 100% |" in texto
+    assert "N1:" in texto and "N2:" in texto
+    assert "N3" not in texto
+
+
+def test_sus1_nao_se_confunde_com_sus10():
+    cab = ["Usabilidade [SUS10. x]", "Usabilidade [SUS1. y]"]
+    assert aa._coluna(cab, "SUS1") == 1
+    assert aa._coluna(cab, "SUS10") == 0
