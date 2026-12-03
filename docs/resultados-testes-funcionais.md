@@ -1,6 +1,6 @@
 # Resultados dos testes funcionais (Tarefa 5)
 
-Execução de 2026-11-29 com `python scripts/testes_funcionais.py`, contra: http://localhost:5000.
+Execução de 2026-12-02 com `python scripts/testes_funcionais.py`, contra: cliente de teste do Flask (sem rede).
 Cada linha traz o resultado **obtido** na execução, não o esperado copiado.
 
 **Resumo:** 25 de 25 casos aprovados, nenhum reprovado.

@@ -19,7 +19,7 @@ Oferecer uma "porta de entrada" para o compilador educacional: o estudante escre
 
 Fluxo: ![Fluxo do compilador](docs/img/fluxo-compilador.png)
 
-Para quem está começando, veja o [tutorial](docs/tutorial.md). Documentação da Etapa 5: [análise semântica](docs/semantica.md) · [avaliação (Tarefa 5)](docs/avaliacao.md) · [testes funcionais](docs/resultados-testes-funcionais.md) · [formulário](docs/formulario-avaliacao.md). Documentação da Etapa 4: [gramática](docs/gramatica.md) · [AST](docs/ast.md) · [estratégia do parser, erros e decisões](docs/sintatico.md) · [registro de testes](docs/testes.md) · [casos de teste](docs/casos-de-teste.md) · [proposta, fluxograma e plano de avaliação](docs/proposta-etapa4.md) · [questionário de avaliação](docs/questionario-avaliacao.md).
+Para quem está começando, veja o [tutorial](docs/tutorial.md). Documentação da Etapa 5: [análise semântica](docs/semantica.md) · [avaliação (Tarefa 5)](docs/avaliacao.md) · [testes funcionais](docs/resultados-testes-funcionais.md) · [formulário](docs/formulario-avaliacao.md) · [resultados da avaliação](docs/resultados-avaliacao.md). Documentação da Etapa 4: [gramática](docs/gramatica.md) · [AST](docs/ast.md) · [estratégia do parser, erros e decisões](docs/sintatico.md) · [registro de testes](docs/testes.md) · [casos de teste](docs/casos-de-teste.md) · [proposta, fluxograma e plano de avaliação](docs/proposta-etapa4.md) · [questionário de avaliação](docs/questionario-avaliacao.md).
 
 ## Linguagem escolhida e subconjunto
 
@@ -86,7 +86,7 @@ A comparação completa (11 ferramentas, 14 critérios, com a página ou seção
 | Erros léxicos em português, com linha, coluna e motivo, que não interrompem a análise | Há retorno de erros em outras ferramentas; aqui é em texto didático, e não só cor |
 | Documentação do escopo léxico, da gramática e da AST, tutorial inicial e registro de testes no repositório | **Não foi comparado** na matriz, então não se afirma diferença |
 
-**Importante:** "não aparece nas fontes lidas" não prova que não exista. A matriz usa só as informações dos artigos. Também **não há**, neste software, geração de código, avaliação com estudantes nem medida de aprendizagem. A análise sintática e a AST (Etapa 4) usam uma abordagem clássica (descendente recursivo) e **não se reivindica novidade** nelas; o que se pode afirmar é que a AST foi verificada contra a do módulo `ast` do Python (ver [`docs/testes.md`](docs/testes.md)). Não se afirma que o software seja superior aos existentes.
+**Importante:** "não aparece nas fontes lidas" não prova que não exista. A matriz usa só as informações dos artigos. Também **não há**, neste software, geração de código nem medida de aprendizagem (há uma avaliação de usabilidade com 26 colegas, ver `docs/resultados-avaliacao.md`). A análise sintática e a AST (Etapa 4) usam uma abordagem clássica (descendente recursivo) e **não se reivindica novidade** nelas; o que se pode afirmar é que a AST foi verificada contra a do módulo `ast` do Python (ver [`docs/testes.md`](docs/testes.md)). Não se afirma que o software seja superior aos existentes.
 
 ## Tecnologias
 
@@ -435,7 +435,7 @@ docker compose up --build -d
 - Strings, listas, vírgula, ponto e vírgula, `%`, `**`, `//`, `+=`, identificadores com acento e continuação de linha com `\` **não** são reconhecidos (erro léxico). Tabulação na indentação é rejeitada (use espaços).
 - O editor é um campo de texto simples, sem realce em tempo real nem numeração de linhas.
 - Não há teste automatizado em navegador real (a interface é testada em jsdom e conferida manualmente em Chromium, no desktop e em largura de celular).
-- Não há avaliação com estudantes: **não se afirma** ganho de aprendizagem.
+- A avaliação com 26 colegas (SUS 69,8, faixa "boa") mede usabilidade percebida; o desempenho nas tarefas foi baixo (T2 42%, T3 31%). **Não se afirma** ganho de aprendizagem (ver [`docs/resultados-avaliacao.md`](docs/resultados-avaliacao.md)).
 - Não é um aplicativo móvel; apenas a página web é responsiva.
 
 ## Próximas etapas

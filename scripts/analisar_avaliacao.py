@@ -25,6 +25,7 @@ LIKERT = {
 }
 # Gabarito das tarefas de múltipla escolha (texto exato da opção do formulário).
 GABARITO = {
+    "T1": "Erro semântico",  # só existe na versão longa do formulário
     "T2": "Identificador y",
     "T3": "Numero (de 1 para 2)",
 }
@@ -122,6 +123,16 @@ def analisar(caminho: Path) -> str:
              "- IC 95% não calculado: com 5 respostas ou menos nenhum método simples é confiável (Clark et al., 2021). Relate média e valores individuais."),
             f"- Atenção: com n = {n}, os resultados descrevem este grupo e não permitem generalizar.", ""]
 
+    # Qualidade das respostas: SUS com todas as 10 respostas iguais (ex.: tudo 5)
+    # contradiz os itens invertidos e sugere resposta sem leitura.
+    iguais = [i for i, l in enumerate(dados) if len({int(l[c]) for c in idx}) == 1]
+    out += [f"- Respostas com as 10 do SUS iguais (possível resposta sem leitura): {len(iguais)} de {n}."]
+    if iguais and len(iguais) < n:
+        resto = [e for i, e in enumerate(escores) if i not in iguais]
+        out += [f"- Sensibilidade: média sem essas respostas = {statistics.fmean(resto):.1f} (n = {len(resto)}).", ""]
+    else:
+        out += [""]
+
     # Likert da novidade
     out += ["## Pergunta da novidade e itens complementares (1 a 5)", "",
             "| Item | n | Mediana | Média | % que concorda (4 ou 5) |", "| --- | --- | --- | --- | --- |"]
@@ -146,8 +157,34 @@ def analisar(caminho: Path) -> str:
         ac = sum(1 for x in v if x == GABARITO[t].lower())
         out.append(f"| {t} | {ac} de {len(v)} | {100 * ac / len(v):.0f}% |")
 
+    # Percepção x desempenho: quem diz que conseguiu, de fato acertou a tarefa?
+    def _acertou(chave, linha):
+        return linha[_coluna(cab, chave)].strip().lower() == GABARITO[chave].lower()
+
+    def _cruzar(rotulo_n, chave_n, chave_t, rotulo_t):
+        try:
+            cn, ct = _coluna(cab, chave_n), _coluna(cab, chave_t)
+        except KeyError:
+            return []
+        alto = [(int(l[cn]) >= 4, _acertou(chave_t, l)) for l in dados if l[cn].strip() and l[ct].strip()]
+        a = [t for c, t in alto if c]
+        b = [t for c, t in alto if not c]
+        fa = f"{sum(a)} de {len(a)}" if a else "sem respostas"
+        fb = f"{sum(b)} de {len(b)}" if b else "sem respostas"
+        return [f"| {rotulo_n} x {rotulo_t} | {fa} | {fb} |"]
+
+    cruz = _cruzar("N1", "N1", "T2", "T2") + _cruzar("N2", "N2", "T3", "T3")
+    if cruz:
+        out += ["", "## Percepção x desempenho", "",
+                "| Cruzamento | Acertou a tarefa entre quem concorda (4 ou 5) | Acertou a tarefa entre quem não concorda (1 a 3) |",
+                "| --- | --- | --- |"] + cruz
+        presentes = [t for t in TAREFAS if any(c.strip().startswith(t + ".") for c in cab)]
+        acertos = [sum(_acertou(t, l) for t in presentes) for l in dados]
+        dist = ", ".join(f"{k} acertos: {acertos.count(k)}" for k in range(len(presentes) + 1))
+        out += ["", f"Acertos por pessoa nas {len(presentes)} tarefas: {dist}."]
+
     # Abertas
-    for chave, titulo in [("A1", "Comentários"), ("A2", "O que confundiu ou faltou")]:
+    for chave, titulo in [("A1", "A1 (o que ajudou / comentários)"), ("A2", "A2 (o que confundiu ou faltou)")]:
         try:
             i = _coluna(cab, chave)
         except KeyError:

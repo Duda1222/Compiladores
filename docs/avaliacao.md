@@ -1,9 +1,8 @@
 # Avaliação do software (Tarefa 5)
 
-Protocolo, método, literatura e limitações. O PDF entregue na tarefa tem o mesmo conteúdo. Resultados do formulário com colegas: **ainda sem respostas suficientes** (ver item 7.2); resultados dos testes funcionais: `resultados-testes-funcionais.md`.
+Protocolo, método, literatura, resultados e limitações. O PDF entregue na tarefa tem o mesmo conteúdo. Dados brutos tratados: `resultados-avaliacao.md` (gerado por `scripts/analisar_avaliacao.py`); testes funcionais: `resultados-testes-funcionais.md`.
 
-
-### 1. Contexto
+## 1. Contexto
 
 O software educacional deste projeto analisa um programa em um subconjunto de Python em três fases (léxica, sintática e semântica) e mostra cada uma na tela: tokens, árvore sintática (AST), tabela de símbolos e diagnósticos. O diferencial é o **Impacto em Cascata**: o aluno edita o programa e vê até onde a mudança chegou, fase a fase, com a árvore **antes e depois** lado a lado. Na Etapa 5, cada erro semântico aponta o **nó da AST** onde ocorre, e um botão leva o aluno até ele.
 
@@ -30,9 +29,9 @@ O método é **misto e leve**, combinando quatro instrumentos, cada um responden
 | Instrumento | Pergunta que responde | Por que este |
 | --- | --- | --- |
 | Testes funcionais estruturados (25 casos) | O software faz o que promete com entradas válidas e inválidas? | Verifica corretude sem depender de pessoas; roda de novo a cada mudança. |
-| Tarefas observáveis T2 e T3 (acerto/erro) | O aluno consegue *fazer* algo com a novidade? | Hundhausen et al. [3]: o uso ativo prevê melhor o efeito do que a opinião. |
+| Tarefas observáveis T1 a T3 (acerto/erro) | O aluno consegue *fazer* algo com a novidade? | Hundhausen et al. [3]: o uso ativo prevê melhor o efeito do que a opinião. |
 | SUS em português (10 itens) | A interface é percebida como usável? | Lourenço et al. [2]: versão brasileira adaptada e com confiabilidade aceitável (alfa de Cronbach de 0,76). Clark et al. [1]: como relatar o escore com poucas respostas. |
-| Perguntas Likert N1 e N2 e um campo aberto (A1) | A novidade foi percebida como útil? O que confundiu? | Mede a hipótese da novidade e capta o que a escala não prevê. |
+| Perguntas Likert N1 a N4 e abertas A1 e A2 | A novidade foi percebida como útil? O que confundiu? | Mede a hipótese da novidade e capta o que a escala não prevê. |
 
 **Por que não pré e pós-teste:** exigiria uma turma, um conteúdo de prova e um intervalo de tempo que o prazo não permite, e [3] alerta que o pré-teste pode ensinar parte do conteúdo. **Por que não avaliação heurística nem *think-aloud*:** pedem avaliadores treinados ou sessões individuais; ficam como trabalho futuro.
 
@@ -41,9 +40,9 @@ O método é **misto e leve**, combinando quatro instrumentos, cada um responden
 **Novidade:** o erro semântico aponta o nó da árvore que o aluno acabou de ver, e o painel mostra a árvore **antes e depois** de uma edição.
 
 **Pergunta principal (N1, escala de 1 a 5):** "Consegui dizer qual parte da árvore corresponde ao erro semântico mostrado."
-**Complementar:** N2 ("O painel 'Antes e depois' me ajudou a ver o que mudou na árvore"). Cada pergunta é confrontada com a tarefa correspondente: **N1 com T2** e **N2 com T3**. Se a pessoa diz que conseguiu (N1 alto) mas errou T2, essa diferença é um achado, não um erro de coleta.
+**Complementares:** N2 ("O painel 'Antes e depois' me ajudou a ver o que mudou na árvore"), N3 (utilidade do "Como corrigir") e N4 (clareza entre erro léxico, sintático e semântico). Cada pergunta de percepção é confrontada com a tarefa correspondente: **N1 com T2** e **N2 com T3**. Se a pessoa diz que conseguiu (N1 alto) mas errou T2, essa diferença é um achado, não um erro de coleta.
 
-**Hipótese (não resultado):** a maioria dos participantes acerta T2 e T3 e concorda (4 ou 5) com N1 e N2. A hipótese pode ser refutada.
+**Hipóteses definidas antes da coleta (podiam ser refutadas):** (H1) a maioria dos participantes acerta T2 e T3; (H2) a maioria concorda (4 ou 5) com N1 e N2. **Resultado:** H2 foi confirmada (65% e 69%); H1 **não** foi (42% e 31%). Detalhes no item 7.2.
 
 ## 5. Testes funcionais (executados)
 
@@ -63,22 +62,56 @@ Além disso, a suíte automatizada do projeto roda 730 testes de backend e 233 d
 
 ## 6. Formulário com colegas
 
-O formulário é **curto de propósito** (5 perguntas, cerca de 2 minutos), para que colegas realmente respondam: duas tarefas de múltipla escolha (T2 e T3), uma grade com N1 e N2, uma grade com os 10 itens da SUS em português e um comentário opcional. É anônimo (sem nome, e-mail nem login), e o consentimento está no texto de abertura ("ao responder, você concorda em participar"). Ficaram de fora o perfil do respondente (curso e experiência) e as perguntas N3 e N4 da versão longa, e isso é uma limitação (item 8): não dá para comparar quem já cursou Compiladores com quem não cursou. O texto completo está em `docs/formulario-avaliacao.md` e o arquivo `docs/formulario/criar_formulario.gs` cria o Google Forms com um clique no Google Apps Script.
+O formulário aplicado é anônimo (sem nome, e-mail nem login) e tem **22 perguntas**: consentimento, perfil mínimo (P1, P2), as três tarefas (T1, T2, T3), a SUS em português (10 itens), N1 a N4 e dois campos abertos (A1, A2). Foi criado no Google Forms por um script (`docs/formulario/criar_formulario.gs`), e o texto completo está em `docs/formulario-avaliacao.md` e no PDF do formulário entregue junto.
 
-**Privacidade:** nenhum dado pessoal é pedido; a participação é voluntária e pode ser interrompida; as respostas são tratadas de forma agrupada e usadas apenas no trabalho.
+**Privacidade:** nenhum dado pessoal é pedido; a participação é voluntária e pode ser interrompida; as respostas são tratadas de forma agrupada e usadas apenas no trabalho. A exportação do Google Forms traz só o carimbo de data e hora, que não é usado na análise.
 
-**Amostra-alvo:** de 8 a 15 colegas (mínimo aceitável: 5), de preferência misturando quem já cursou Compiladores e quem não cursou. Lição de [4]: convidar por mais de um canal e não depender de uma só turma.
+**Sobre o tamanho:** uma versão curta (5 perguntas) foi preparada (`criar_formulario_curta.gs`), mas a coleta foi feita com a versão longa. **Aplicação real:** 26 respostas entre 09h09 e 14h21 de 02/12/2026.
 
 ## 7. Resultados e análise
 
-## 7.1 Já medido: testes funcionais
+### 7.1 Já medido: testes funcionais
 25 de 25 casos aprovados (item 5). Nenhuma falha foi encontrada nesta bateria; isso é um fato observado sobre estes casos.
 
-## 7.2 Formulário com colegas: respostas ainda insuficientes
+### 7.2 Formulário com colegas (26 respostas)
 
-O formulário foi criado e preparado para aplicação, mas **até a data deste documento (30/11/2026) ainda não houve respostas suficientes para analisar**. Por isso este documento **não apresenta escore SUS, médias nem percentuais**: com tão poucas respostas (ou nenhuma), qualquer número descreveria uma ou duas pessoas e poderia induzir a conclusões que os dados não sustentam. A literatura consultada reforça a cautela: [4] também teve só 5 respondentes e optou por não apresentar resultados, e [1] mostra que com 5 respostas ou menos nenhum método simples dá um intervalo de confiança confiável.
+Os dados abaixo saem do CSV exportado do Google Forms, processado por `python scripts/analisar_avaliacao.py`. Os números são **fatos observados**; a leitura vem depois, no item 7.3.
 
-**Como a análise será feita quando as respostas chegarem.** O comando `python scripts/analisar_avaliacao.py respostas.csv` gera automaticamente: escore SUS médio, mediana, mínimo e máximo; intervalo de confiança de 95% escolhido pelo número de respondentes conforme [1] (sem intervalo se houver 5 respostas ou menos); faixa segundo [2]; mediana, média e percentual de concordância (4 ou 5) de N1 e N2; acertos em T2 e T3; e as respostas abertas. As fórmulas já foram testadas com casos-limite (SUS de 100, 0 e 50) e com um arquivo de dados sintéticos, que serve só para testar o cálculo e não é resultado de avaliação.
+**Quem respondeu.** 26 pessoas, todas marcaram "estou cursando Compiladores". Experiência com Python: 2 nunca usaram, 19 já usaram algumas vezes e 5 usam com frequência.
+
+**Usabilidade (SUS).** Média **69,8** (mediana 67,5; mínimo 42,5; máximo 100). Pela faixa de [2], 53 a 73,5 é "boa". Intervalo de confiança de 95% da média (distribuição t, conforme a regra de [1] para 9 respondentes ou mais): **61,7 a 77,9**. Quatro respostas têm os 10 itens do SUS idênticos, o que contradiz os itens invertidos e sugere resposta sem leitura; sem elas a média é 73,4 (n = 22), na mesma faixa. Médias por item: nos cinco itens positivos entre 3,85 e 4,23; nos cinco negativos entre 2,15 e 2,62.
+
+**Novidade (escala de 1 a 5).**
+
+| Item | Mediana | Média | Concordam (4 ou 5) |
+| --- | --- | --- | --- |
+| N1: consegui dizer qual parte da árvore corresponde ao erro semântico | 4 | 3,85 | 17 de 26 (65%) |
+| N2: o painel "Antes e depois" me ajudou a ver o que mudou | 4 | 3,96 | 18 de 26 (69%) |
+| N3: o "Como corrigir" me ajudou a entender o erro | 4 | 4,15 | 18 de 26 (69%) |
+| N4: as mensagens deixam claro o tipo de erro | 5 | 4,19 | 18 de 26 (69%) |
+
+**Tarefas.**
+
+| Tarefa | Acertos | Marcaram "Não consegui" | Acerto entre quem tentou |
+| --- | --- | --- | --- |
+| T1: tipo de erro de `x = y + 1` | 7 de 26 (27%) | não havia a opção | não se aplica |
+| T2: nó destacado pelo botão "Ver este nó na árvore" | 11 de 26 (42%) | 9 | 11 de 17 (65%) |
+| T3: nó que mudou no "Antes e depois" | 8 de 26 (31%) | 12 | 8 de 14 (57%) |
+
+Em T1, as 19 respostas erradas foram: erro léxico (9), nenhum erro (6) e erro sintático (4). Por pessoa, nas três tarefas: 11 pessoas acertaram nenhuma, 7 acertaram uma, 5 acertaram duas e 3 acertaram as três.
+
+**Percepção x desempenho.** Entre quem concordou com N1 (4 ou 5), 7 de 17 acertaram T2; entre quem não concordou, 4 de 9. Entre quem concordou com N2, 4 de 18 acertaram T3; entre quem não concordou, 4 de 8.
+
+**Respostas abertas** (uma em cada campo): "As mensagens com a regra violada, o 'por quê' e o 'como corrigir', e o botão que leva ao nó da árvore" (o que ajudou) e "A página fica longa e com muita informação de uma vez; dividir em abas ou recolher seções deixaria mais leve" (o que confundiu).
+
+### 7.3 Interpretação fundamentada
+
+- **A percepção foi positiva e o desempenho foi baixo.** A usabilidade ficou na faixa "boa" e dois terços concordaram que a novidade ajudou, mas só 42% acertaram T2 e 31% acertaram T3, e 11 de 26 pessoas não acertaram nenhuma tarefa. Isso contraria a hipótese H1. Não é possível afirmar, com estes dados, que a novidade ajuda o aluno a *fazer* a tarefa; só que ele *diz* que ajuda.
+- **A percepção não acompanhou o desempenho.** Quem concordou com N1 acertou T2 quase na mesma proporção de quem não concordou (7 de 17 contra 4 de 9), e quem concordou com N2 acertou menos T3 (4 de 18) do que quem não concordou (4 de 8). Com grupos tão pequenos, a diferença não permite concluir nada além de que as duas medidas não andaram juntas. Isso é coerente com o alerta de [3]: o que o aluno faz com a visualização prevê mais o efeito do que a opinião dele sobre ela.
+- **O erro em T1 sugere que o problema pode estar antes da novidade.** Treze pessoas responderam "léxico", "sintático" ou "nenhum erro" para um programa que o software marca como erro semântico. Os dados não dizem por quê. As hipóteses plausíveis, não testadas aqui, são: parte das pessoas respondeu sem executar o software (o protocolo não registrou se cada uma o usou por conta própria ou viu a tela de outra pessoa); a tela longa escondeu a mensagem (um comentário aponta que a página tem informação demais); ou a diferença entre os tipos de erro não ficou clara. Para T2 e T3, 9 e 12 pessoas escolheram "Não consegui", o que também pode indicar dificuldade de encontrar o botão e o painel.
+- **Respostas sem leitura inflam a percepção.** Quatro pessoas marcaram os 10 itens do SUS iguais. Concordar com tudo é um viés conhecido em questionários; a média sem elas fica em 73,4, então o resultado do SUS é robusto a isso.
+- **O que se pode afirmar:** neste grupo de 26 colegas da mesma disciplina, a usabilidade percebida foi boa (SUS 69,8; IC 61,7 a 77,9) e a maioria disse que as novidades ajudam. **O que não se pode afirmar:** que elas melhoram a aprendizagem ou a capacidade de localizar um erro na árvore; os dados de desempenho apontam no sentido contrário.
+- **O que fazer a seguir:** reduzir a quantidade de informação por tela (recolher seções, como sugeriu um colega), tornar o botão "Ver este nó na árvore" mais visível, guiar a primeira tarefa e repetir a avaliação registrando se cada pessoa usou o software.
 
 **Modelo de análise (a preencher quando houver respostas), separando três coisas:**
 
@@ -90,14 +123,17 @@ O formulário foi criado e preparado para aplicação, mas **até a data deste d
 
 ## 8. Limitações e ameaças à validade
 
-- **Amostra pequena e de conveniência** (colegas): não representa estudantes em geral; descreve este grupo. Mesmo limite dos autores de [2] e [4].
+- **Amostra de conveniência e homogênea:** 26 colegas, todos cursando a mesma disciplina; não representa estudantes em geral e não permite comparar quem já cursou e quem não cursou. Mesmo limite dos autores de [2] e [4].
+- **Condição de uso não registrada:** não se sabe se cada pessoa usou o software diretamente ou acompanhou outra pessoa; isso afeta a leitura de T1, T2 e T3.
+- **Respostas sem leitura:** 4 de 26 marcaram o SUS inteiro igual; foram mantidas na análise, com a sensibilidade informada.
+- **Desempenho medido por múltipla escolha:** acertar T2 ou T3 ao acaso tem chance de 20% a 25% (cinco opções em T2 e quatro em T3, mais "Não consegui"); os acertos incluem palpites.
+- **Hipótese de H1 refutada, mas por causa incerta:** o baixo acerto pode vir da novidade, do formulário (muito longo, 22 perguntas) ou do modo de aplicação; os dados não separam essas causas.
 - **Viés de gentileza:** colegas tendem a avaliar bem o trabalho de quem conhecem. Mitigação: anonimato, tarefas com gabarito (que não dependem de gentileza) e comparar a nota com os acertos.
 - **Validade interna:** sem grupo de controle nem pré-teste; **não é possível afirmar que o software melhora a aprendizagem**, apenas descrever usabilidade percebida e capacidade de realizar tarefas.
 - **Intervalo de confiança frágil:** com 5 respondentes ou menos o script não calcula intervalo, porque [1] mostra que nenhum método simples é confiável; com 6 a 8 o intervalo é largo.
 - **Validade de construto:** a SUS mede usabilidade, não compreensão do conteúdo; N1 e N2 são itens criados por nós e **não validados**.
 - **Ambiente:** cada pessoa usa seu navegador e tela; não há controle de ruído.
 - **Tarefas curtas e fechadas:** T2 e T3 usam exemplos escolhidos pela autora e múltipla escolha; um acerto pode ser palpite (25% a 33% de chance).
-- **Sem perfil do respondente:** o formulário curto não pergunta se a pessoa já cursou Compiladores; não dá para separar resultados por experiência.
 - **Autoavaliação dos testes funcionais:** os casos foram escritos pela mesma pessoa que implementou o software.
 - **Conclusão de novidade limitada:** nas fontes lidas não apareceu uma ferramenta que una diagnóstico semântico ligado ao nó da AST e comparação antes/depois da árvore; isso é uma hipótese, não prova de ineditismo.
 
@@ -106,10 +142,10 @@ O formulário foi criado e preparado para aplicação, mas **até a data deste d
 1. **Preparar:** confirmar que o software está no ar (link) e que os 25 testes funcionais passam (`python scripts/testes_funcionais.py`).
 2. **Criar o formulário:** rodar `criar_formulario.gs` e colar o link do software na descrição.
 3. **Recrutar** de 8 a 15 colegas por mais de um canal, explicando que é voluntário e anônimo.
-4. **Aplicar:** cada pessoa abre o software em uma aba e o formulário em outra e responde em cerca de 2 minutos, sem ajuda da autora (se perguntarem algo, anotar a dúvida como achado, sem explicar).
+4. **Aplicar:** cada pessoa abre o software em uma aba e o formulário em outra e responde (a versão longa leva cerca de 10 minutos), sem ajuda da autora (se perguntarem algo, anotar a dúvida como achado, sem explicar).
 5. **Exportar** o CSV e rodar `python scripts/analisar_avaliacao.py`.
 6. **Analisar** separando fato, percepção e interpretação (item 7.2) e registrar as respostas abertas sem retocá-las.
-7. **Relatar** os limites do item 8 junto de cada conclusão. Se houver menos de 5 respostas, dizer isso explicitamente (como em [4]) em vez de omitir.
+7. **Relatar** os limites do item 8 junto de cada conclusão. Se houvesse menos de 5 respostas, dizer isso explicitamente (como em [4]) em vez de omitir; neste caso houve 26.
 
 ## 10. Referências
 

@@ -84,3 +84,16 @@ def test_sus1_nao_se_confunde_com_sus10():
     cab = ["Usabilidade [SUS10. x]", "Usabilidade [SUS1. y]"]
     assert aa._coluna(cab, "SUS1") == 1
     assert aa._coluna(cab, "SUS10") == 0
+
+
+def test_cruzamento_percepcao_x_desempenho(tmp_path):
+    cab = ["T2. a", "N1. b"] + [f"SUS{i}. x" for i in range(1, 11)]
+    ok = [3] * 10
+    linhas = [["Identificador y", 5] + ok, ["Programa", 5] + ok, ["Identificador y", 2] + ok]
+    p = tmp_path / "r.csv"
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(cab)
+        w.writerows(linhas)
+    texto = aa.analisar(p)
+    assert "| N1 x T2 | 1 de 2 | 1 de 1 |" in texto
