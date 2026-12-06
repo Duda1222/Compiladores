@@ -155,3 +155,8 @@ Conferida em Chromium (Playwright) com a pilha emulada: telas inicial, com bloco
 - Não há teste automatizado de navegador real (Playwright/Selenium) no repositório; a interface é testada em jsdom e verificada manualmente.
 - Os testes de implantação dependem de rodar o Docker manualmente (não há CI configurado).
 - Não há análise sintática/semântica, então não há testes dessas fases (Etapas 4 e 5).
+
+
+## Atualização (06/12/2026)
+
+A autora informou que executou `docker compose up --build` na própria máquina, com acesso ao Docker Hub. Os detalhes (sistema operacional, versões do Docker e do Docker Compose e resultado) devem ser registrados aqui pela autora; a ressalva anterior sobre o ambiente sem acesso ao Docker Hub vale apenas para as execuções feitas no ambiente de desenvolvimento.
